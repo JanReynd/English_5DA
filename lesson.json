@@ -1,0 +1,104 @@
+{
+  "year": 5,
+  "lessons": [
+    {
+      "id": "time-and-again",
+      "title": "Time and again",
+      "description": "Explore time expressions, adjective opposites and word formation in Unit 1.",
+      "semester": 1,
+      "categories": [
+        "Writing",
+        "Vocabulary",
+        "Unit"
+      ],
+      "url": "time-and-again.html",
+      "style": {
+        "art": "loep"
+      }
+    },
+    {
+      "id": "irregular-verbs-lab",
+      "title": "Irregular Verbs Lab",
+      "description": "Practise verb forms and take on a role for a short group report.",
+      "semester": 1,
+      "categories": [
+        "Speaking",
+        "Group Activity",
+        "Presentation",
+        "Grammar"
+      ],
+      "url": "irregular-verbs-lab.html"
+    },
+    {
+      "id": "wwi-tenses",
+      "title": "12 Tenses · WWI English Workshop",
+      "description": "Choose tenses in context, correct sentences and exchange information with a partner.",
+      "semester": 1,
+      "categories": [
+        "Speaking",
+        "Writing",
+        "Grammar",
+        "Group Activity",
+        "Unit"
+      ],
+      "url": "wwi-tenses.html"
+    },
+    {
+      "id": "unit-4",
+      "title": "Unit 4",
+      "description": "Unit 4",
+      "semester": 2,
+      "categories": [
+        "Unit"
+      ],
+      "url": "unit4/index.html",
+      "style": {
+        "art": "binder",
+        "color": "#c4ddff"
+      }
+    },
+    {
+      "id": "unit-5",
+      "title": "Unit 5",
+      "description": "Unit 5",
+      "semester": 2,
+      "categories": [
+        "Unit"
+      ],
+      "url": "unit5/index.html",
+      "style": {
+        "art": "binder",
+        "color": "#c1e8d2"
+      }
+    },
+    {
+      "id": "unit-6",
+      "title": "Unit 6",
+      "description": "Unit 6",
+      "semester": 2,
+      "categories": [
+        "Unit"
+      ],
+      "url": "unit6/index.html",
+      "style": {
+        "art": "binder",
+        "color": "#d7e9a6"
+      }
+    },
+    {
+      "id": "unit-3",
+      "title": "Unit 3",
+      "description": "Unit 3",
+      "semester": 1,
+      "categories": [
+        "Unit"
+      ],
+      "url": "unit3/index.html",
+      "style": {
+        "art": "binder",
+        "color": "#a9e3dd"
+      }
+    }
+  ],
+  "categoryStyles": {}
+}

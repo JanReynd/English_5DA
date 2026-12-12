@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Truth – Unit 3 True enough</title>
+<meta name="claude:search" content="An interactive English workbook app styled as a British newspaper, for secondary pupils studying tabloids and broadsheets, newspaper vocabulary, clauses of purpose and reason, the passive and conspiracy theories. Pupils sort, match, fill gaps, read an article with multiple-choice questions, write a fake news story, prepare a group discussion and take an exit quiz, with a progress bar, scoreboard and PDF export. Also known as an EFL e-learning module or digital worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident British newsroom; serious broadsheet calm, with loud tabloid pages for the playful tasks.
+   IDEA: the app is one newspaper edition; every section is a page, every exercise a column with its own byline.
+   PICTURE: a front page with a stack of papers under a red-rimmed magnifying glass: fact or fake?
+   COLOUR and TYPE: newsprint white, printer's black, tabloid red; ink-blue for broadsheet pages. Blackletter masthead, Newsreader text, Anton for tabloid shouting, Archivo Narrow for labels.
+   LAYOUT: masthead band, sticky progress strip, one page at a time in ruled columns; stacks to one column under 760px. */
+:root{color-scheme:light dark;
+--paper:light-dark(#f7f5f0,#121316);--sheet:light-dark(#fffefb,#1a1c20);--tint:light-dark(#ece8de,#23262b);
+--ink:light-dark(#141414,#ece9e2);--muted:light-dark(#57544d,#aaa69c);--hair:light-dark(#d4cdbf,#363a41);
+--red:light-dark(#cf1019,#ff5359);--redbg:light-dark(#fde8e8,#3a1517);--blue:light-dark(#173c66,#9cc0ee);--bluebg:light-dark(#e6edf6,#16243a);
+--ok:light-dark(#17703a,#63d48f);--okbg:light-dark(#e3f3e8,#13301e);--hl:light-dark(#ffe14d,#6b5a00);
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--label:"Archivo Narrow","Arial Narrow",Arial,sans-serif;--shout:"Anton",Impact,"Arial Black",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.btn{font-family:var(--label);font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lbl{font-family:var(--label);font-size:14px;font-weight:600;color:var(--muted)}
+input[type=text],input[type=password],textarea,select{font-size:16px;background:var(--sheet);border:1.5px solid var(--hair);border-radius:2px;padding:8px 10px;min-height:44px}
+textarea{width:100%;min-height:140px;resize:vertical;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<style>
+.mast{background:var(--sheet);border-bottom:1px solid var(--hair)}
+.ears{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:16px;padding-top:14px}
+.ear{font-family:var(--label);font-size:13px;color:var(--muted);border:1px solid var(--hair);padding:6px 10px;max-width:220px;line-height:1.3}
+.ear b{display:block;color:var(--ink);font-size:14px}
+.ear.r{justify-self:end;text-align:right}
+.mname{font-family:"UnifrakturCook","Old English Text MT",serif;font-size:clamp(40px,8vw,92px);line-height:.95;text-align:center;letter-spacing:.5px;margin:0}
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);margin-top:10px;padding:6px 0;font-family:var(--label);font-size:14px;font-weight:600}
+@media(max-width:640px){.ears{grid-template-columns:1fr}.ear{display:none}}
+</style>
+<header class="mast">
+  <div class="wrap">
+    <div class="ears">
+      <div class="ear"><b>Weather</b>Foggy, with a strong chance of fake news</div>
+      <h1 class="mname">The Daily Truth</h1>
+      <div class="ear r"><b>Price</b>Your full attention · Engels, 3de graad D/A</div>
+    </div>
+    <div class="dateline"><span id="today">Edition</span><span>Unit 3 · True enough</span><span>Tabloids · Purpose &amp; reason · The passive · Conspiracy theories</span></div>
+  </div>
+</header>
+
+<!-- ============ STICKY STATUS STRIP + NAV ============ -->
+<style>
+.strip{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:8px 0}
+.who{font-family:var(--label);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.meter{height:12px;background:var(--tint);border:1px solid var(--hair);position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--red);width:0;transition:width .6s ease}
+.mtxt{font-family:var(--label);font-size:14px;font-weight:600;white-space:nowrap}
+.score{font-family:var(--shout);font-size:22px;letter-spacing:.5px;white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;border-top:1px solid var(--hair)}
+.nav a{flex:none;font-family:var(--label);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);padding:10px 12px;border-bottom:4px solid transparent;display:flex;align-items:center;gap:6px;min-height:44px}
+.nav a[aria-current=page]{border-bottom-color:var(--red)}
+.nav a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}
+.nav a .dot.half{background:linear-gradient(90deg,var(--red) 50%,transparent 50%);border-color:var(--red)}
+.nav a .dot.full{background:var(--ok);border-color:var(--ok)}
+@media(max-width:640px){.stat{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.meter{grid-column:1/-1;order:3}.mtxt{display:none}}
+</style>
+<div class="strip" id="strip">
+  <div class="wrap">
+    <div class="stat">
+      <span class="who" id="who">Reporter: not signed in</span>
+      <div class="meter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" id="meter"><i id="meterbar"></i></div>
+      <span class="mtxt" id="mtxt">0 of 21 tasks done</span>
+      <span class="score" id="scoretop">0 / 150</span>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+  </div>
+</div>
+
+<!-- ============ SHARED PAGE & EXERCISE STYLES ============ -->
+<style>
+main{padding-bottom:60px}
+.page{display:none;padding-top:28px}
+.page.on{display:block}
+.kick{font-family:var(--label);font-weight:700;font-size:15px;color:var(--red);margin:0 0 6px}
+.page[data-style=broad] .kick{color:var(--blue)}
+.ph{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:24px}
+.ph h2{font-size:clamp(32px,4.6vw,52px)}
+.page[data-style=tab] .ph h2{font-family:var(--shout);font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1}
+.ph p{margin:0;color:var(--muted)}
+.ex{background:var(--sheet);border:1px solid var(--hair);border-top:4px solid var(--ink);padding:20px clamp(14px,2.4vw,28px) 18px;margin:0 0 26px}
+.page[data-style=tab] .ex{border-top-color:var(--red)}
+.page[data-style=broad] .ex{border-top-color:var(--blue)}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;border-bottom:1px solid var(--hair);padding-bottom:10px;margin-bottom:12px}
+.exn{font-family:var(--shout);font-size:22px;color:var(--red)}
+.page[data-style=broad] .exn{color:var(--blue)}
+.exh h3{font-size:24px;flex:1 1 260px}
+.lpd{font-family:var(--label);font-size:13px;font-weight:700;border:1.5px solid currentColor;color:var(--muted);padding:2px 8px;border-radius:20px;white-space:nowrap}
+.ins{margin:0 0 14px;font-style:italic}
+.exf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-top:1px solid var(--hair);margin-top:16px;padding-top:14px}
+.pill{font-family:var(--label);font-weight:700;font-size:15px}
+.pill.good{color:var(--ok)}
+.fb{font-size:15px;color:var(--muted)}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important}
+.no{background:var(--redbg)!important;border-color:var(--red)!important}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.note{font-family:var(--label);font-size:14px;color:var(--muted)}
+.box{border:1px solid var(--hair);background:var(--tint);padding:12px 14px;font-family:var(--label);font-size:15px;line-height:1.7}
+.box b{font-weight:700}
+.wc{font-family:var(--label);font-size:14px;color:var(--muted);margin-top:4px}
+@media(max-width:760px){.ph,.cols{grid-template-columns:1fr}}
+/* mc */
+.mcq{list-style:none;padding:0;margin:0;counter-reset:q;display:grid;gap:16px}
+.mcq>li{counter-increment:q;border-left:3px solid var(--hair);padding:4px 0 4px 14px}
+.mcq>li.ok,.mcq>li.no{background:transparent!important}
+.mcq>li.ok{border-left-color:var(--ok)!important}.mcq>li.no{border-left-color:var(--red)!important}
+.q{margin:0 0 8px;font-weight:600}
+.q::before{content:counter(q) ". ";font-family:var(--label);color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--hair);background:var(--paper);padding:8px 12px;min-height:44px;cursor:pointer;border-radius:2px;font-size:16px}
+.opt input{accent-color:var(--red);width:18px;height:18px;margin:0}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.why{margin:6px 0 0;font-size:15px;color:var(--muted);display:none}
+li.ok .why,li.no .why{display:block}
+li.no .why::before{content:"✗ ";color:var(--red);font-weight:700}
+li.ok .why::before{content:"✓ ";color:var(--ok);font-weight:700}
+input:disabled{opacity:.7}
+/* gap */
+.gaptext{line-height:2.4}
+.gapw{white-space:normal}.gapw input{max-width:calc(100vw - 80px)}
+.gapw input{width:15ch;min-height:36px;padding:3px 8px;margin:0 2px}
+.gapw input.wide{width:18ch}
+.gapw .gn{font-family:var(--label);font-size:12px;font-weight:700;color:var(--muted);vertical-align:super}
+.hint{font-family:var(--label);font-size:14px;color:var(--muted);font-style:normal}
+/* select list */
+.sel{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sel li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;border:1px solid var(--hair);padding:8px 10px;background:var(--paper)}
+.sel select{width:100%}
+@media(max-width:600px){.sel li{grid-template-columns:1fr}}
+/* rewrite */
+.rw{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:r}
+.rw li{counter-increment:r;border:1px solid var(--hair);padding:10px 12px;background:var(--paper)}
+.rw p{margin:0 0 6px}
+.rw p::before{content:counter(r) ". ";font-family:var(--label);color:var(--muted)}
+.rw input{width:100%}
+.rw .model{display:none;margin-top:6px;font-size:15px;color:var(--ok)}
+.rw li.show .model{display:block}
+.chal{font-family:var(--label);font-size:12px;font-weight:700;background:var(--hl);color:#141414;padding:1px 6px;margin-left:6px}
+</style>
+
+<main class="wrap" id="main">
+
+<!-- ============ FRONT PAGE ============ -->
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);gap:0;border-bottom:1px solid var(--ink)}
+.lead>*{padding:0 22px}
+.lead>*+*{border-left:1px solid var(--hair)}
+.lead>:first-child{padding-left:0}.lead>:last-child{padding-right:0}
+.lead h2{font-size:clamp(34px,4.4vw,50px);margin-bottom:12px}
+.lead .stand{font-size:19px;font-style:italic;margin:0 0 16px}
+.sign{display:grid;gap:10px;margin:16px 0 22px}
+.sign label{display:grid;gap:4px}
+.pic{position:relative;min-height:340px}
+.pic svg{width:100%;height:auto;display:block}
+.cap{font-family:var(--label);font-size:14px;color:var(--muted);border-top:1px solid var(--hair);padding-top:6px;margin-top:6px}
+.idx{list-style:none;padding:0;margin:0}
+.idx li{border-bottom:1px dotted var(--hair)}
+.idx a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;text-decoration:none;color:var(--ink);font-family:var(--label);font-weight:600;font-size:16px;min-height:44px;align-items:center}
+.idx a span:last-child{color:var(--muted);font-weight:500;font-size:14px}
+.goals{margin-top:26px}
+.goals h3{font-size:26px;margin-bottom:10px}
+.gtab{width:100%;border-collapse:collapse;font-size:16px}
+.gtab th,.gtab td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+.gtab th{font-family:var(--label);font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.gtab td:last-child{font-family:var(--label);font-weight:700;white-space:nowrap}
+@media(max-width:900px){.lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lead>:last-child{grid-column:1/-1;border-left:0;padding:18px 0 0;border-top:1px solid var(--hair)}}
+@media(max-width:600px){.lead{grid-template-columns:1fr}.lead>*{padding:0!important;border-left:0!important}.pic{order:-1;min-height:0}.lead>*+*{margin-top:16px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7.5em!important;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-family:var(--label);color:var(--muted);font-weight:600}.stack td:empty{display:none}}
+</style>
+<section class="page" id="front" data-style="broad">
+  <div class="lead">
+    <div>
+      <p class="kick">Front page</p>
+      <h2>Fact or fake? Welcome to the newsroom</h2>
+      <p class="stand">This edition trains you to read newspapers like a pro, explain <em>why</em> things happen, and keep a cool head when someone says the moon landing was filmed in a studio.</p>
+      <form class="sign" id="signform">
+        <label><span class="lbl">Your name</span><input type="text" id="pname" autocomplete="name" placeholder="First name and surname"></label>
+        <label><span class="lbl">Your class</span><input type="text" id="pclass" placeholder="e.g. 6 ECMT"></label>
+        <button class="btn red" type="submit">Start my shift</button>
+      </form>
+      <p class="note">Your work is saved in this browser automatically. At the end, download everything as one PDF on the Scoreboard page.</p>
+    </div>
+    <div class="pic">
+      <svg viewBox="0 0 520 400" role="img" aria-label="A stack of newspapers under a red magnifying glass that asks: fact or fake?">
+        <defs>
+          <clipPath id="lens"><circle cx="318" cy="176" r="96"/></clipPath>
+          <g id="lines"><rect width="120" height="4" rx="1"/><rect y="11" width="132" height="4" rx="1"/><rect y="22" width="110" height="4" rx="1"/><rect y="33" width="128" height="4" rx="1"/><rect y="44" width="90" height="4" rx="1"/></g>
+        </defs>
+        <ellipse cx="250" cy="372" rx="215" ry="16" fill="var(--ink)" opacity=".12"/>
+        <g transform="rotate(-7 250 230)"><rect x="70" y="92" width="340" height="270" fill="var(--tint)" stroke="var(--hair)"/></g>
+        <g transform="rotate(4 250 230)"><rect x="80" y="86" width="340" height="270" fill="var(--sheet)" stroke="var(--hair)"/>
+          <rect x="80" y="86" width="340" height="40" fill="var(--red)"/><text x="98" y="117" font-family="Anton,Impact,sans-serif" font-size="27" fill="#fff">THE DAILY BLAST</text></g>
+        <g transform="rotate(-1.5 250 230)">
+          <rect x="60" y="70" width="360" height="290" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="240" y="104" text-anchor="middle" font-family="UnifrakturCook,serif" font-size="30" fill="var(--ink)">The Daily Truth</text>
+          <rect x="76" y="114" width="328" height="1.5" fill="var(--ink)"/><rect x="76" y="118" width="328" height="1" fill="var(--ink)"/>
+          <text x="78" y="152" font-family="Anton,Impact,sans-serif" font-size="30" fill="var(--ink)">BIRDS AREN’T REAL?</text>
+          <rect x="78" y="166" width="150" height="104" fill="var(--bluebg)" stroke="var(--hair)"/>
+          <path d="M98 240 q22-40 48-18 q16-30 40 2 q14-8 24 10 v36 h-112z" fill="var(--blue)" opacity=".5"/>
+          <path d="M160 196 l16-6 l-4 8 l10 2 l-16 6z" fill="var(--ink)"/>
+          <g fill="var(--muted)" opacity=".7"><use href="#lines" x="244" y="170"/><use href="#lines" x="244" y="226"/><use href="#lines" x="80" y="286"/><use href="#lines" x="244" y="286"/></g>
+          <rect x="78" y="276" width="150" height="3" fill="var(--hair)"/>
+        </g>
+        <g clip-path="url(#lens)">
+          <circle cx="318" cy="176" r="96" fill="var(--sheet)"/>
+          <circle cx="318" cy="176" r="96" fill="var(--hl)" opacity=".18"/>
+          <text x="318" y="160" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="44" fill="var(--ink)">FACT</text>
+          <text x="318" y="202" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="26" fill="var(--muted)">or</text>
+          <text x="318" y="248" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="44" fill="var(--red)">FAKE?</text>
+          <path d="M240 120 a96 96 0 0 1 70 -38" stroke="#fff" stroke-width="10" fill="none" opacity=".55" stroke-linecap="round"/>
+        </g>
+        <circle cx="318" cy="176" r="96" fill="none" stroke="var(--ink)" stroke-width="16"/>
+        <circle cx="318" cy="176" r="96" fill="none" stroke="var(--red)" stroke-width="8"/>
+        <g transform="rotate(42 318 176)"><rect x="410" y="164" width="34" height="24" fill="var(--ink)"/><rect x="442" y="160" width="74" height="32" rx="10" fill="var(--red)"/><rect x="450" y="166" width="58" height="5" rx="2" fill="#fff" opacity=".35"/></g>
+        <g transform="rotate(-12 120 330)"><rect x="66" y="306" width="128" height="40" fill="none" stroke="var(--red)" stroke-width="3"/><text x="130" y="333" text-anchor="middle" font-family="Archivo Narrow,Arial,sans-serif" font-weight="700" font-size="19" fill="var(--red)">FACT-CHECKED</text></g>
+      </svg>
+      <p class="cap">Today’s question: how do you tell a real story from a made-up one? Illustration: The Daily Truth.</p>
+    </div>
+    <div>
+      <p class="kick">In this edition</p>
+      <ul class="idx" id="idx"></ul>
+    </div>
+  </div>
+  <div class="goals">
+    <h3>By the end of this edition, you can…</h3>
+    <table class="gtab stack">
+      <thead><tr><th>Learning goal</th><th>Where</th><th>Leerplan</th></tr></thead>
+      <tbody>
+        <tr><td>explain the difference between tabloids and broadsheets, and name the parts of a newspaper article</td><td>A</td><td>LPD 1, 2, 6, 8</td></tr>
+        <tr><td>use newspaper and conspiracy-theory vocabulary in context and pronounce it correctly</td><td>B</td><td>LPD 8, 10</td></tr>
+        <tr><td>explain why something happens with clauses of purpose and reason</td><td>C, E</td><td>LPD 9</td></tr>
+        <tr><td>recognise and form the passive in different tenses</td><td>P</td><td>LPD 9</td></tr>
+        <tr><td>find the main idea and the important details in an article about conspiracy theories</td><td>D</td><td>LPD 1, 2</td></tr>
+        <tr><td>write a creative, tabloid-style fake news article</td><td>E</td><td>LPD 3, 4+</td></tr>
+        <tr><td>take part in a group talk show and react to a conspiracy theory kindly and with facts</td><td>F</td><td>LPD 5, 3, 10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ A · PRESS ROOM ============ -->
+<style>
+.mocks{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-bottom:16px}
+.mock{background:#fffefb;color:#141414;border:1px solid #bdb5a6;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);padding:14px;font-size:13px;line-height:1.4;position:relative}
+.hs{position:absolute;z-index:2;width:28px;height:28px;border-radius:50%;background:#cf1019;color:#fff;font:700 15px/28px var(--label);text-align:center;box-shadow:0 0 0 3px #fffefb}
+.rel{position:relative}
+.mk-mh{font-family:"UnifrakturCook",serif;font-size:34px;text-align:center;line-height:1}
+.mk-dl{display:flex;justify-content:space-between;border-top:2px solid #141414;border-bottom:1px solid #141414;font:600 11px var(--label);padding:3px 0;margin:6px 0 10px}
+.mk-hl{font:800 25px/1.05 var(--serif);margin:0 0 6px}
+.mk-by{font:600 12px var(--label);color:#57544d;margin:0 0 8px}
+.mk-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.mk-grid p{margin:0 0 6px;text-align:justify;hyphens:auto}
+.mk-cap{font:italic 12px var(--serif);color:#57544d;margin:4px 0 8px;border-bottom:1px solid #d4cdbf;padding-bottom:6px}
+.mk-q{padding-right:24px!important;border-top:3px solid #141414;border-bottom:1px solid #141414;font:italic 600 15px/1.25 var(--serif);padding:6px 0;margin:0 0 8px}
+.mk-tab{width:100%;border-collapse:collapse;font:12px var(--label)}
+.mk-tab td,.mk-tab th{border-bottom:1px solid #d4cdbf;padding:2px 3px;text-align:left}
+.mk-tab td:last-child,.mk-tab th:last-child{text-align:right}
+.mk-fig{font:700 11px var(--label);margin:0 0 2px}
+.blast{background:#fffefb;padding:0;display:flex;flex-direction:column}
+.bl-mh{background:#cf1019;color:#fff;font:400 34px/1 var(--shout);padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.bl-mh small{font:700 11px var(--label);background:#fff;color:#cf1019;padding:2px 6px}
+.bl-body{padding:10px 12px;position:relative;flex:1}
+.bl-ex{position:absolute;right:10px;top:10px;background:#ffe14d;color:#141414;font:400 15px var(--shout);padding:8px;transform:rotate(8deg);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;text-align:center;line-height:1}
+.bl-hl{font:400 58px/0.9 var(--shout);margin:2px 0 6px}
+.bl-sub{font:800 17px/1.1 var(--serif);margin:0 0 8px}
+.bl-strip{background:#141414;color:#fff;font:700 12px var(--label);padding:6px 12px}
+@media(max-width:860px){.mocks{grid-template-columns:1fr}}
+@media(max-width:480px){.mk-grid{grid-template-columns:1fr}.mk-hl{font-size:21px}}
+/* sort */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;border:1.5px dashed var(--hair);padding:10px;margin-bottom:14px}
+.sortcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.scol{border:2px solid var(--ink);min-height:180px;background:var(--paper);cursor:pointer}
+.scol h4{font-size:20px;padding:8px 12px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.scol[data-col=b] h4{font-family:"UnifrakturCook",serif;font-weight:700}
+.scol[data-col=t] h4{font-family:var(--shout);font-weight:400;background:var(--red);color:#fff;border-color:var(--red)}
+.scol .in{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.chip{font-family:var(--label);font-weight:600;font-size:15px;border:1.5px solid var(--ink);background:var(--sheet);padding:8px 12px;min-height:44px;cursor:grab;border-radius:22px}
+.chip.sel{background:var(--ink);color:var(--paper)}
+.scol.drop{background:var(--tint)}
+@media(max-width:520px){.sortcols{grid-template-columns:1fr}}
+</style>
+<section class="page" id="press" data-style="broad">
+  <div class="ph"><div><p class="kick">Section A · File 1</p><h2>The Press Room: tabloids versus broadsheets</h2></div><p>Two kinds of paper, two ways of telling the news. Learn to spot them in one glance and name every part of a front page.</p></div>
+
+  <div data-ex="A1"></div>
+
+  <div class="mocks" aria-label="Two fictional front pages">
+    <div class="mock" id="ledger">
+      <div class="mk-mh">The Morning Ledger</div>
+      <div class="mk-dl"><span>Tuesday 10 December</span><span>Est. 1868</span><span>£2.80</span></div>
+      <div class="rel"><span class="hs" style="left:-6px;top:-4px">4</span><h3 class="mk-hl" style="padding-left:28px">Coastal towns unveil £2bn plan to hold back the rising sea</h3></div>
+      <div class="rel"><span class="hs" style="left:-6px;top:-6px">7</span><p class="mk-by" style="padding-left:28px">By Amira Hassan, Environment Correspondent</p></div>
+      <div class="mk-grid">
+        <div>
+          <div class="rel"><span class="hs" style="left:6px;top:6px">1</span>
+            <svg viewBox="0 0 240 120" style="width:100%;display:block" aria-label="Photo: a sea wall with waves"><rect width="240" height="120" fill="#cfdbe6"/><rect y="70" width="240" height="50" fill="#5f7f98"/><path d="M0 78 q20-10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 v42 h-240z" fill="#3e6482"/><rect x="120" y="44" width="120" height="40" fill="#8b8476"/><rect x="120" y="44" width="120" height="6" fill="#6c665b"/><circle cx="160" cy="34" r="6" fill="#141414"/><rect x="156" y="40" width="8" height="8" fill="#cf1019"/><circle cx="200" cy="30" r="14" fill="#fff" opacity=".6"/></svg>
+          </div>
+          <div class="rel"><span class="hs" style="right:-4px;top:2px">9</span><p class="mk-cap" style="padding-right:26px">Workers repair the sea wall at Blythe Harbour after last winter’s storms.</p></div>
+          <div class="rel"><span class="hs" style="left:-6px;top:-2px">3</span><p style="padding-left:24px">Twelve seaside towns on the east coast will share a £2bn fund to build higher sea walls and new dunes, the government announced yesterday. Engineers warn that storms are becoming stronger, and several villages flooded three times last year.</p></div>
+          <p>Local leaders welcomed the plan but said the money arrives “years too late” for families who have already lost their homes.</p>
+        </div>
+        <div>
+          <div class="rel"><span class="hs" style="right:-4px;top:-8px">6</span><p class="mk-q">“We cannot wait for the next storm to decide for us.” — Mayor Tom Reddy</p></div>
+          <div class="rel"><span class="hs" style="right:-4px;top:-6px">2</span><p class="mk-fig">Sea level rise (mm), 1990–2025</p>
+            <svg viewBox="0 0 160 64" style="width:100%;display:block" aria-label="Bar graph rising over time"><g fill="#173c66"><rect x="4" y="50" width="20" height="12"/><rect x="34" y="42" width="20" height="20"/><rect x="64" y="33" width="20" height="29"/><rect x="94" y="22" width="20" height="40"/><rect x="124" y="8" width="20" height="54"/></g><rect y="62" width="160" height="1.5" fill="#141414"/></svg></div>
+          <div class="rel" style="margin-top:8px"><span class="hs" style="right:-4px;top:-4px">8</span><p class="mk-fig">Towns at risk</p>
+            <svg viewBox="0 0 160 80" style="width:100%;display:block" aria-label="Map of a coastline with towns"><rect width="160" height="80" fill="#cfdbe6"/><path d="M0 0 h96 q-10 14 4 26 q-16 12 -4 26 q-12 14 4 28 h-100z" fill="#e8e2d2" stroke="#8b8476"/><g fill="#cf1019"><circle cx="92" cy="14" r="3"/><circle cx="96" cy="38" r="3"/><circle cx="88" cy="60" r="3"/></g></svg></div>
+          <div class="rel" style="margin-top:4px;padding-top:26px"><span class="hs" style="right:-4px;top:0">5</span>
+            <table class="mk-tab"><tr><th>Region</th><th>Funding</th></tr><tr><td>North</td><td>£640m</td></tr><tr><td>Central</td><td>£820m</td></tr><tr><td>South</td><td>£540m</td></tr></table></div>
+        </div>
+      </div>
+    </div>
+    <div class="mock blast" id="blast">
+      <div class="bl-mh">DAILY BLAST <small>ONLY 90p</small></div>
+      <div class="bl-body">
+        <div class="bl-ex">WORLD EXCLUSIVE</div>
+        <p class="bl-hl">GULL-TY!</p>
+        <p class="bl-sub">Bride’s fury as greedy seagull swoops on £5,000 ring at beach wedding</p>
+        <svg viewBox="0 0 240 150" style="width:100%;display:block" aria-label="Photo: a seagull flying off with a ring"><rect width="240" height="150" fill="#f4d9a0"/><rect y="110" width="240" height="40" fill="#e7c07a"/><ellipse cx="120" cy="70" rx="46" ry="22" fill="#fff" stroke="#141414" stroke-width="2"/><path d="M84 66 q-50 -40 -70 -10 q40 0 70 20z" fill="#d9d9d9" stroke="#141414" stroke-width="2"/><path d="M150 64 q50 -46 78 -16 q-44 4 -78 26z" fill="#d9d9d9" stroke="#141414" stroke-width="2"/><circle cx="160" cy="62" r="13" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="164" cy="59" r="2.5" fill="#141414"/><path d="M172 64 l16 4 l-16 3z" fill="#f0a020" stroke="#141414"/><circle cx="191" cy="74" r="7" fill="none" stroke="#e2b007" stroke-width="3"/></svg>
+        <p style="margin:8px 0 0;font:700 13px var(--label)">“It looked me straight in the eye and flew off!” — heartbroken bride Kelly (29)</p>
+      </div>
+      <div class="bl-strip">PAGE 7: TV chef’s secret pizza shame · PAGE 12: Win a dream holiday!</div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:-6px;margin-bottom:22px">Both front pages are fictional and were made for this exercise.</p>
+
+  <div data-ex="A2"></div>
+  <div data-ex="A2b"></div>
+  <div data-ex="A3"></div>
+  <div data-ex="A4"></div>
+</section>
+
+<!-- ============ B · WORD DESK ============ -->
+<style>
+.fc{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+.card{width:min(460px,100%);aspect-ratio:16/10;perspective:1000px;cursor:pointer;border:0;background:none;padding:0}
+.card .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;display:grid;place-items:center;text-align:center;padding:20px;border:2px solid var(--ink);background:var(--sheet)}
+.card .b{transform:rotateY(180deg);background:var(--bluebg)}
+.card .w{font:700 clamp(26px,5vw,38px)/1.1 var(--serif)}
+.card small{display:block;font-family:var(--label);font-size:14px;color:var(--muted);margin-top:8px}
+.fcbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.pairs{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:14px}
+.pairs .colp{display:grid;gap:8px;align-content:start}
+.pb{text-align:left;border:1.5px solid var(--hair);background:var(--paper);padding:10px 12px;min-height:44px;cursor:pointer;font-size:16px;border-radius:2px}
+.pb.word{font-weight:700}
+.pb.sel{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.pb.done{background:var(--okbg);border-color:var(--ok);color:var(--ok);cursor:default}
+.pb.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.stress{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.stress li{border:1px solid var(--hair);padding:8px 10px;background:var(--paper);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.syl{border:1.5px solid var(--hair);background:var(--sheet);min-width:44px;min-height:44px;padding:4px 8px;font:600 17px var(--serif);cursor:pointer;border-radius:2px}
+.syl.on{background:var(--ink);color:var(--paper);border-color:var(--ink);text-transform:uppercase}
+.spk{margin-left:auto;border:0;background:none;cursor:pointer;min-width:44px;min-height:44px;color:var(--blue);font-family:var(--label);font-weight:700}
+@media(max-width:600px){.pairs{grid-template-columns:1fr}}
+</style>
+<section class="page" id="words" data-style="broad">
+  <div class="ph"><div><p class="kick">Section B · Vocabulary Files 1 & 3</p><h2>The Word Desk</h2></div><p>Every good reporter needs the right words. Study the cards, match the definitions, use the words in context and say them with the right stress.</p></div>
+  <div data-ex="B1"></div>
+  <div data-ex="B2"></div>
+  <div data-ex="B3"></div>
+  <div data-ex="B4"></div>
+</section>
+
+<!-- ============ C · GRAMMAR LAB ============ -->
+<style>
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.gc{background:var(--sheet);border:2px solid var(--ink);padding:16px 18px}
+.gc h3{font-family:var(--shout);font-weight:400;font-size:28px;text-transform:uppercase;margin-bottom:4px}
+.gc .sub{margin:0 0 10px;color:var(--muted);font-style:italic}
+.gt{width:100%;border-collapse:collapse;font-size:16px}
+.gt td{padding:7px 6px;border-top:1px solid var(--hair);vertical-align:top}
+.gt td:first-child{font-family:var(--label);font-weight:700;width:42%}
+.gt em{color:var(--red);font-style:normal;font-weight:700}
+.tree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.tq{grid-column:1/-1;text-align:center;font:700 18px var(--serif);border:2px solid var(--ink);background:var(--hl);color:#141414;padding:8px}
+.tb{border:1.5px solid var(--ink);padding:10px;background:var(--sheet);font-size:15px}
+.tb b{display:block;font-family:var(--label);font-size:13px;color:var(--muted);text-transform:none}
+.tb code{font:700 16px var(--serif);color:var(--red)}
+.traps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.trap{border-left:4px solid var(--red);padding:6px 12px;background:var(--sheet);font-size:15px}
+.trap s{color:var(--red)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lk{display:block;border:1.5px solid var(--hair);background:var(--paper);padding:12px 14px;text-decoration:none;color:var(--ink)}
+.lk:hover{border-color:var(--ink)}
+.lk b{display:block;font-size:17px;margin-bottom:2px}
+.lk span{font-family:var(--label);font-size:14px;color:var(--muted)}
+.lk .tag{display:inline-block;font-family:var(--label);font-weight:700;font-size:12px;color:#fff;background:var(--red);padding:1px 6px;margin-bottom:6px}
+.lk .tag.web{background:var(--blue)}
+@media(max-width:900px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.traps{grid-template-columns:1fr}}
+@media(max-width:700px){.gcards{grid-template-columns:1fr}}
+</style>
+<section class="page" id="grammar" data-style="tab">
+  <div class="ph"><div><p class="kick">Section C · File 2</p><h2>Grammar Lab: why did it happen?</h2></div><p>Headlines love to explain things: <em>why</em> someone did something (purpose) or <em>what caused</em> it (reason). Here is how English does it.</p></div>
+
+  <div class="gcards">
+    <div class="gc">
+      <h3>Purpose</h3><p class="sub">The aim or goal: what someone wants to achieve.</p>
+      <table class="gt">
+        <tr><td><em>to</em> / <em>in order to</em> + verb</td><td>He queued for 19 hours <em>(in order) to</em> buy a croissant.</td></tr>
+        <tr><td><em>so that</em> + subject + can/could/will/would</td><td>She whispered <em>so that</em> the baby wouldn’t wake up.</td></tr>
+        <tr><td><em>for</em> + -ing</td><td>Here are some old newspapers <em>for</em> lighting the fire.</td></tr>
+      </table>
+    </div>
+    <div class="gc">
+      <h3>Reason</h3><p class="sub">The cause: what made it happen.</p>
+      <table class="gt">
+        <tr><td><em>because</em> / <em>as</em> / <em>since</em> + subject + verb</td><td>The pool closed <em>because</em> it was too wet to swim. <em>As</em> it was late, we left.</td></tr>
+        <tr><td><em>because of</em> / <em>due to</em> / <em>on account of</em> / <em>as a result of</em> + noun</td><td>All flights were cancelled <em>due to</em> the fog.</td></tr>
+        <tr><td>verb + <em>for</em> + -ing</td><td>He was fined <em>for</em> speeding. (after <i>arrest, fine, ban, punish, thank</i>)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="ex" style="border-top-color:var(--ink)">
+    <div class="exh"><span class="exn">C1</span><h3>Which connector? Follow the arrows</h3><span class="lpd">LPD 9 · 10</span></div>
+    <div class="tree">
+      <div class="tq">Does the second part tell you the <u>goal</u> (purpose) or the <u>cause</u> (reason)? Then look at what comes next.</div>
+      <div class="tb"><b>Goal + a verb</b><code>to / in order to</code><br>…to get fit</div>
+      <div class="tb"><b>Goal + a new subject</b><code>so that</code><br>…so that <u>we</u> can sleep</div>
+      <div class="tb"><b>Cause + subject + verb</b><code>because / as / since</code><br>…because <u>it</u> rained</div>
+      <div class="tb"><b>Cause + a noun</b><code>because of / due to / on account of / as a result of</code><br>…due to <u>the rain</u></div>
+    </div>
+    <div class="traps">
+      <div class="trap"><s>because of it was raining</s><br>✓ because it was raining · because of the rain</div>
+      <div class="trap"><s>I study for to pass</s><br>✓ I study (in order) to pass the exam</div>
+      <div class="trap"><s>so that to buy a car</s><br>✓ so that he could buy a car</div>
+    </div>
+  </div>
+
+  <div class="ex" style="border-top-color:var(--ink)">
+    <div class="exh"><span class="exn">C2</span><h3>Watch and read: grammar videos and websites</h3><span class="lpd">LPD 9 · 10</span></div>
+    <p class="ins">Stuck? Watch one video and read one website before you try C3–C6. Links open in a new window.</p>
+    <div class="links">
+      <a class="lk" href="https://www.youtube.com/results?search_query=BBC+Learning+English+English+in+a+Minute+how+to+use+because+as+since" target="_blank" rel="noopener"><span class="tag">YouTube</span><b>BBC Learning English: because, as and since</b><span>English in a Minute. Tim explains when “as” and “since” sound more formal.</span></a>
+      <a class="lk" href="https://www.engvid.com/english-grammar-so-that" target="_blank" rel="noopener"><span class="tag">Video lesson</span><b>engVid (Adam): so that</b><span>Purpose with “so that”, plus a 10-question quiz.</span></a>
+      <a class="lk" href="https://www.engvid.com/learn-english-grammar-infinitives-of-purpose/" target="_blank" rel="noopener"><span class="tag">Video lesson</span><b>engVid (Alex): infinitives of purpose</b><span>“I study English to travel”: to + verb for purpose.</span></a>
+      <a class="lk" href="https://engvid.com/basic-english-grammar-giving-reasons-with-infinitives" target="_blank" rel="noopener"><span class="tag">Video lesson</span><b>engVid (Emma): giving reasons with infinitives</b><span>Answering “why?” questions with to / in order to.</span></a>
+      <a class="lk" href="https://www.youtube.com/results?search_query=clauses+of+purpose+so+that+in+order+to+English+grammar" target="_blank" rel="noopener"><span class="tag">YouTube</span><b>More videos: clauses of purpose</b><span>A YouTube search with lessons on so that and in order to.</span></a>
+      <a class="lk" href="https://test-english.com/explanation/b1/clauses-contrast-purpose-reason/" target="_blank" rel="noopener"><span class="tag web">Website</span><b>Test-English (B1): purpose and reason</b><span>Clear charts and extra online exercises.</span></a>
+      <a class="lk" href="https://www.espressoenglish.net/linking-words-in-english-reasons-and-results/" target="_blank" rel="noopener"><span class="tag web">Website</span><b>Espresso English: linking words for reasons</b><span>because vs because of, due to, since and as.</span></a>
+    </div>
+  </div>
+
+  <div data-ex="C3"></div>
+  <div data-ex="C4"></div>
+  <div data-ex="C5"></div>
+  <div data-ex="C6"></div>
+</section>
+
+<!-- ============ P · PASSIVE LAB ============ -->
+<section class="page" id="passive" data-style="tab">
+  <div class="ph"><div><p class="kick">Grammar Lab 2 · File 3</p><h2>The passive: it was done, but by whom?</h2></div><p>Conspiracy stories are full of the passive: things <em>are hidden</em>, truths <em>have been covered up</em>. Learn to build it, and to see when it’s hiding the agent.</p></div>
+  <div class="gcards">
+    <div class="gc">
+      <h3>Form</h3><p class="sub">a form of <b>to be</b> + past participle. The tense is in “to be”.</p>
+      <table class="gt">
+        <tr><td>present simple</td><td>Staff <em>are employed</em> by the palace.</td></tr>
+        <tr><td>present continuous</td><td>We <em>are being told</em> a lie.</td></tr>
+        <tr><td>past simple</td><td>The photo <em>was taken</em> in 1966.</td></tr>
+        <tr><td>past continuous</td><td>The story <em>was being written</em>.</td></tr>
+        <tr><td>present perfect</td><td>No evidence <em>has been found</em>.</td></tr>
+        <tr><td>future</td><td>The truth <em>will be revealed</em>.</td></tr>
+        <tr><td>modal verbs</td><td>The case <em>should be reopened</em>.</td></tr>
+      </table>
+    </div>
+    <div class="gc">
+      <h3>Use</h3><p class="sub">Use the passive when the action or the person it happens to matters more than who does it.</p>
+      <table class="gt">
+        <tr><td>agent unknown</td><td>My bike <em>was stolen</em>.</td></tr>
+        <tr><td>agent with <em>by</em></td><td>The moon rocks <em>were studied by</em> scientists all over the world.</td></tr>
+        <tr><td>formal / scientific</td><td>The claims <em>have been debunked</em>.</td></tr>
+      </table>
+      <p class="note" style="margin-top:10px">Too many passives make a text heavy and vague. Use them when they are useful.</p>
+      <div class="links" style="margin-top:10px">
+        <a class="lk" href="https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/active-passive-voice" target="_blank" rel="noopener"><span class="tag web">Website</span><b>British Council: active and passive voice</b><span>Explanation with online exercises.</span></a>
+        <a class="lk" href="https://www.youtube.com/results?search_query=passive+voice+English+grammar+lesson" target="_blank" rel="noopener"><span class="tag">YouTube</span><b>Videos: the passive voice</b><span>A YouTube search with grammar lessons on the passive.</span></a>
+      </div>
+    </div>
+  </div>
+  <div data-ex="P2"></div>
+  <div data-ex="P3"></div>
+  <div data-ex="P4"></div>
+</section>
+
+<!-- ============ D · READING ============ -->
+<style>
+.article{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;margin-bottom:26px}
+.art{background:var(--sheet);border:1px solid var(--hair);padding:clamp(16px,3vw,34px)}
+.art h3{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.art .byl{font-family:var(--label);font-weight:600;font-size:15px;color:var(--muted);border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);padding:6px 0;margin:10px 0 16px}
+.art p{margin:0 0 14px;max-width:68ch;position:relative}
+.art p .pn{position:absolute;left:-30px;top:3px;font-family:var(--label);font-size:13px;font-weight:700;color:var(--muted)}
+.art .dropcap::first-letter{float:left;font:800 64px/.8 var(--serif);margin:6px 8px 0 0;color:var(--red)}
+.art .pq{font:italic 600 22px/1.25 var(--serif);border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;margin:18px 0}
+.g{border-bottom:1.5px dotted var(--blue);cursor:help;position:relative;text-decoration:none}
+.g:hover::after,.g:focus::after{content:attr(data-nl);position:absolute;left:0;bottom:calc(100% + 6px);background:var(--ink);color:var(--paper);font:600 14px/1.3 var(--label);padding:6px 9px;white-space:nowrap;z-index:5;border-radius:2px}
+.side{display:grid;gap:16px;align-content:start}
+.tip{border:2px solid var(--ink);padding:12px 14px;background:var(--sheet)}
+.tip h4{font-family:var(--label);font-size:16px;margin-bottom:6px}
+.tip ol{margin:0;padding-left:20px;font-size:15px}
+@media(max-width:900px){.article{grid-template-columns:1fr}.art p .pn{position:static;margin-right:6px}}
+</style>
+<section class="page" id="reading" data-style="broad">
+  <div class="ph"><div><p class="kick">Section D · Reading</p><h2>Feature: why do we fall for it?</h2></div><p>Read the feature article, then answer the questions. Words with a dotted line show a Dutch translation when you hover or tap them.</p></div>
+  <div class="article">
+    <article class="art">
+      <p class="kick" style="color:var(--red)">Science &amp; society</p>
+      <h3>Why smart people fall for silly stories</h3>
+      <p class="byl">By Lena Brooks, Science Reporter · a feature written for this edition</p>
+      <p class="dropcap"><span class="pn">¶1</span>In 2017, a young American stood on a street corner holding a sign that said “Birds aren’t real.” He claimed that the government had replaced every bird in the country with a spy drone. Within a few years, his “movement” had hundreds of thousands of followers online, its own T-shirts and even <abbr class="g" tabindex="0" data-nl="reclameborden">billboards</abbr>. There was just one problem: it was a joke. Its creator later <abbr class="g" tabindex="0" data-nl="gaf toe">admitted</abbr> that he had invented the theory to make fun of conspiracy thinking. Yet some people who saw it online honestly believed it.</p>
+      <p><span class="pn">¶2</span>A conspiracy theory is an explanation which claims that a secret, powerful group is behind an event, usually for evil reasons. Psychologists say that all of us are a little <abbr class="g" tabindex="0" data-nl="kwetsbaar">vulnerable</abbr> to such stories, because our brains love patterns. When something terrible happens, a random accident feels unsatisfying. A hidden plan, on the other hand, gives us a clear <abbr class="g" tabindex="0" data-nl="schurk">villain</abbr> – and the feeling that the world is not completely out of control.</p>
+      <p><span class="pn">¶3</span>Fear plays a role too. Researchers have noticed that conspiracy theories spread fastest in times of crisis, such as wars, pandemics or economic trouble. As people feel anxious and <abbr class="g" tabindex="0" data-nl="machteloos">powerless</abbr>, they look for someone to blame. That is exactly what makes some theories <abbr class="g" tabindex="0" data-nl="schadelijk">harmful</abbr>: they often <abbr class="g" tabindex="0" data-nl="als zondebok aanduiden">scapegoat</abbr> minority groups, who are then <abbr class="g" tabindex="0" data-nl="aangevallen">targeted</abbr> with hate.</p>
+      <p class="pq">“A hidden plan gives us a clear villain – and the feeling that the world is not out of control.”</p>
+      <p><span class="pn">¶4</span>Social media makes the problem bigger. Platforms show us posts that <abbr class="g" tabindex="0" data-nl="uitlokken">provoke</abbr> strong emotions, since angry and shocked users keep scrolling for longer. A video with a dramatic title can reach millions of people before a single fact-checker has seen it. And once we believe something, we tend to look only for <abbr class="g" tabindex="0" data-nl="bewijsmateriaal">evidence</abbr> that confirms it – a habit called <abbr class="g" tabindex="0" data-nl="bevestigingsbias">confirmation bias</abbr>.</p>
+      <p><span class="pn">¶5</span>So what can you do when your uncle shares a video about <abbr class="g" tabindex="0" data-nl="condensstrepen van vliegtuigen">chemtrails</abbr> at a family dinner? Experts agree on one thing: laughing at him will not work. Instead, speak respectfully and in private, so that he doesn’t feel embarrassed in front of others. Start with something you both agree on. Then try a “truth sandwich”: state a fact, explain briefly why the theory is wrong, and repeat the fact. Asking honest questions – “Where did you read that? How could we check it?” – is often more powerful than giving answers, because people trust conclusions they reach themselves.</p>
+      <p><span class="pn">¶6</span>Finally, be patient. Nobody changes their mind after one conversation. But a calm, kind discussion can plant a <abbr class="g" tabindex="0" data-nl="zaadje van twijfel">seed of doubt</abbr> – and sometimes that is enough.</p>
+    </article>
+    <aside class="side">
+      <div class="tip"><h4>Reading strategy (LPD 10)</h4><ol><li>Read the title and the pull quote first. What will the article be about?</li><li>Skim: read the first sentence of every paragraph.</li><li>Read the questions, then scan for the paragraph you need.</li><li>Guess unknown words from context before you check the translation.</li></ol></div>
+      <div class="tip"><h4>Spot the grammar</h4><p style="margin:0;font-size:15px">This article hides several clauses of purpose and reason. Can you find <i>so that</i>, <i>because</i>, <i>as</i> and <i>since</i>?</p></div>
+    </aside>
+  </div>
+  <div data-ex="D1"></div>
+</section>
+
+<!-- ============ E · FAKE NEWS FACTORY ============ -->
+<style>
+.slot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:3px solid var(--ink);background:#141414;margin:6px 0 12px}
+.reel{background:#fffefb;color:#141414;padding:14px 12px;min-height:110px;display:grid;align-content:center;text-align:center;border-left:3px solid #141414;font:400 clamp(17px,2.2vw,24px)/1.1 var(--shout);text-transform:uppercase}
+.reel:first-child{border-left:0}
+.reel small{display:block;font:700 12px var(--label);color:#57544d;text-transform:none;margin-bottom:6px}
+.reel.spin{color:#cf1019}
+.slotbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.studio{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+.paperform{background:#fffefb;color:#141414;border:1px solid #bdb5a6;padding:16px;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+.paperform .pfm{background:#cf1019;color:#fff;font:400 30px/1 var(--shout);padding:8px 10px;margin:-16px -16px 12px;display:flex;justify-content:space-between;align-items:center}
+.paperform .pfm span{font:700 12px var(--label);background:#ffe14d;color:#141414;padding:3px 8px;transform:rotate(-4deg)}
+.paperform input,.paperform textarea{background:#fff;color:#141414;border-color:#bdb5a6;width:100%}
+.paperform .hlin{font:400 26px/1.1 var(--shout);text-transform:uppercase;min-height:56px}
+.paperform label{display:grid;gap:3px;margin-bottom:10px}
+.paperform .lbl{color:#57544d}
+.checks{display:grid;gap:8px}
+.ck{display:flex;gap:10px;align-items:center;border:1px solid var(--hair);padding:8px 10px;background:var(--paper);font-size:15px}
+.ck .st{font:700 18px var(--label);width:24px;text-align:center}
+.ck.met{border-color:var(--ok);background:var(--okbg)}
+.ck.met .st{color:var(--ok)}
+.cnt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cnt span{font-family:var(--label);font-size:13px;font-weight:700;border:1px solid var(--hair);padding:2px 8px;border-radius:12px}
+.cnt span.y{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rub{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.rub td,.rub th{border-bottom:1px solid var(--hair);padding:6px 4px;text-align:left}
+.rub th{font-family:var(--label);font-size:13px;color:var(--muted)}
+.rub td.r{white-space:nowrap}
+.rub label{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;border:1.5px solid var(--hair);cursor:pointer;margin:1px;font-family:var(--label);font-weight:700}
+.rub input{position:absolute;opacity:0;width:1px;height:1px}
+.rub label:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rub label:has(input:focus-visible){outline:3px solid var(--blue)}
+.fiction{display:inline-block;border:3px solid var(--red);color:var(--red);font:700 14px var(--label);padding:4px 10px;transform:rotate(-3deg);margin-top:8px}
+.warm{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.warm li{display:grid;gap:4px}
+.warm .st{font-family:var(--label);font-size:14px;font-weight:700}
+@media(max-width:900px){.studio{grid-template-columns:1fr}}
+@media(max-width:520px){.slot{grid-template-columns:1fr}.reel{border-left:0;border-top:3px solid #141414;min-height:70px}.reel:first-child{border-top:0}}
+</style>
+<section class="page" id="writing" data-style="tab">
+  <div class="ph"><div><p class="kick">Section E · Creative writing</p><h2>The Fake News Factory</h2></div><p>Tabloids love weird headlines that explain <em>why</em>. Spin the machine, choose the strangest story and write the front-page article, full of purpose and reason clauses.</p></div>
+  <div data-ex="E1"></div>
+  <div data-ex="E2"></div>
+</section>
+
+<!-- ============ F · DEBUNK DESK ============ -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stp{border:2px solid var(--ink);padding:12px 14px;background:var(--sheet)}
+.stp b{font-family:var(--shout);font-weight:400;font-size:24px;color:var(--red);display:block}
+.stp span{font-size:15px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.role{border:1px solid var(--hair);border-top:5px solid var(--ink);background:var(--sheet);padding:12px 14px}
+.role h4{font-size:21px;margin-bottom:2px}
+.role .job{font-style:italic;color:var(--muted);margin:0 0 6px;font-size:15px}
+.role ul{margin:0;padding-left:18px;font-size:15px}
+.role ul li{margin-bottom:2px}
+.role.pick{border-top-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.theories{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.th{text-align:left;border:1.5px solid var(--hair);background:var(--paper);padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.45;border-radius:2px}
+.th b{display:block;font:400 21px/1.1 var(--shout);text-transform:uppercase;margin-bottom:4px}
+.th .lvl{font-family:var(--label);font-size:12px;font-weight:700;color:var(--muted)}
+.th.on{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.facts{border:2px solid var(--ink);background:var(--sheet);padding:12px 16px;margin-top:12px}
+.facts h4{font-family:var(--label);font-size:16px}
+.facts ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:center;border:3px solid var(--ink);background:#141414;color:#fff;padding:14px 18px;margin:16px 0}
+.tclock{font:400 clamp(46px,8vw,72px)/1 var(--shout);font-variant-numeric:tabular-nums;color:#ffe14d}
+.tclock.end{color:#ff5359}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px}
+.tbtns .btn{background:#fff;color:#141414;border-color:#fff}
+.tbtns .btn.on{background:#cf1019;color:#fff;border-color:#cf1019}
+.peer{width:100%;border-collapse:collapse;font-size:15px}
+.peer td,.peer th{border-bottom:1px solid var(--hair);padding:6px 4px;text-align:left}
+.peer th{font-family:var(--label);font-size:13px;color:var(--muted)}
+@media(max-width:800px){.steps,.roles{grid-template-columns:1fr}.timer{grid-template-columns:1fr}}
+</style>
+<section class="page" id="speaking" data-style="tab">
+  <div class="ph"><div><p class="kick">Section F · Group speaking</p><h2>Debunk Desk: the talk show</h2></div><p>In groups of four you host a short talk show. One guest believes a conspiracy theory; the others try to change their mind kindly, with facts and good questions.</p></div>
+  <div class="steps">
+    <div class="stp"><b>1 · Prepare · 10 min</b><span>Choose a theory and a role. Read your role card and the fact file. Write your key sentences below.</span></div>
+    <div class="stp"><b>2 · Talk show · 8 min</b><span>The Host opens the show. Everybody speaks at least four times. Use your phrases and at least three purpose or reason clauses.</span></div>
+    <div class="stp"><b>3 · Reflect · 3 min</b><span>Rate one classmate on the peer card and write what worked best to change the Believer’s mind.</span></div>
+  </div>
+  <div data-ex="F1"></div>
+</section>
+
+<!-- ============ EXIT QUIZ ============ -->
+<style>
+.rank{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border:3px double var(--ink);padding:14px 18px;margin-top:14px;background:var(--sheet)}
+.rank .r1{font:400 44px/1 var(--shout);color:var(--red)}
+.rank h4{font-size:26px}
+</style>
+<section class="page" id="exit" data-style="broad">
+  <div class="ph"><div><p class="kick">Last edition of the day</p><h2>Exit quiz: are you ready to go to press?</h2></div><p>Fifteen questions on everything in this unit. You get <b>one attempt</b>, so take your time and check your answers before you submit.</p></div>
+  <div data-ex="X1"></div>
+  <div id="rankbox"></div>
+</section>
+
+<!-- ============ SCOREBOARD ============ -->
+<style>
+.sb{width:100%;border-collapse:collapse;font-size:16px;background:var(--sheet)}
+.sb th,.sb td{padding:9px 10px;border-bottom:1px solid var(--hair);text-align:left}
+.sb th{font-family:var(--label);font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.sb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.stt{font-family:var(--label);font-weight:700;font-size:14px}
+.stt.d{color:var(--ok)}.stt.t{color:var(--muted)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.big div{border:2px solid var(--ink);padding:12px 16px;background:var(--sheet)}
+.big b{display:block;font:400 clamp(34px,5vw,48px)/1 var(--shout)}
+.big span{font-family:var(--label);font-size:14px;color:var(--muted);font-weight:600}
+.exportbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.dlg{background:var(--sheet);border:3px solid var(--ink);max-width:640px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+.dlg h3{font-size:26px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font:600 15px var(--label);padding:10px 16px;z-index:60;display:none;max-width:90vw}
+.toast.on{display:block}
+@media(max-width:600px){.big{grid-template-columns:1fr}}
+</style>
+<section class="page" id="scores" data-style="broad">
+  <div class="ph"><div><p class="kick">Scoreboard</p><h2>Your edition at a glance</h2></div><p>Your first try counts for your teacher; your best score shows how much you improved. Download the PDF when you are done and hand it in.</p></div>
+  <div class="big"><div><b id="bigDone">0/21</b><span>tasks done</span></div><div><b id="bigFirst">0</b><span>points on first try (max 150)</span></div><div><b id="bigBest">0</b><span>best points (max 150)</span></div></div>
+  <div class="exportbar">
+    <button class="btn red" data-act="pdf">Download my edition (PDF)</button>
+    <button class="btn ghost" data-act="txt">Copy my work as text</button>
+    <button class="btn ghost" data-act="reset">Start again</button>
+    <span class="note" id="pdfnote">The PDF contains your name, scores and every answer, including your article and speaking notes.</span>
+  </div>
+  <table class="sb stack" id="sbt"></table>
+</section>
+
+<!-- ============ TEACHER ============ -->
+<style>
+.lock{max-width:460px;border:2px solid var(--ink);padding:18px;background:var(--sheet)}
+.lock form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lock input{flex:1 1 200px}
+.key{display:grid;gap:16px}
+.kx{background:var(--sheet);border:1px solid var(--hair);padding:14px 16px}
+.kx h4{font-size:19px;margin-bottom:6px}
+.kx ol{margin:0;padding-left:22px;font-size:15px;columns:2 260px;column-gap:28px}
+.kx li{break-inside:avoid;margin-bottom:3px}
+.kx li b{color:var(--ok)}
+</style>
+<section class="page" id="teacher" data-style="broad">
+  <div class="ph"><div><p class="kick">Staff only</p><h2>Teacher’s desk: answer key and notes</h2></div><p>Enter the teacher password to see the answer key, the model answers and the teaching notes.</p></div>
+  <div id="tlock" class="lock">
+    <p style="margin:0">This page is locked.</p>
+    <form id="tform"><input type="password" id="tpw" placeholder="Teacher password" autocomplete="off" aria-label="Teacher password"><button class="btn" type="submit">Unlock</button></form>
+    <p class="note" id="tmsg" style="margin:8px 0 0"></p>
+  </div>
+  <div id="tkey" hidden></div>
+</section>
+
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="dlg"><h3 id="mt">Title</h3><div id="mb"></div><div class="exportbar" id="mf"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>
+{
+/* ================= DATA ================= */
+const SECS=[
+ {id:"front",nav:"Front page",ex:[]},
+ {id:"press",nav:"A · Press Room",ex:["A1","A2","A2b","A3","A4"]},
+ {id:"words",nav:"B · Word Desk",ex:["B1","B2","B3","B4"]},
+ {id:"grammar",nav:"C · Purpose & reason",ex:["C3","C4","C5","C6"]},
+ {id:"passive",nav:"P · The passive",ex:["P2","P3","P4"]},
+ {id:"reading",nav:"D · Reading",ex:["D1"]},
+ {id:"writing",nav:"E · Fake News Factory",ex:["E1","E2"]},
+ {id:"speaking",nav:"F · Debunk Desk",ex:["F1"]},
+ {id:"exit",nav:"Exit quiz",ex:["X1"]},
+ {id:"scores",nav:"Scoreboard",ex:[]},
+ {id:"teacher",nav:"Teacher",ex:[]}
+];
+
+const FEATS=["a byline","a caption","a graph","a headline","a map","a paragraph","a photograph","a quote","a table"];
+const C3R=[
+ "… on account of a lost goose on the runway",
+ "… since nobody wanted to buy his old bike",
+ "… so that they produce creamier milk",
+ "… for a world-record attempt",
+ "… due to dozens of phones falling into the river",
+ "… for chasing customers’ shoes",
+ "… because he wanted to test every bed",
+ "… as a result of a dog stealing the ball",
+ "… to prove her grandson wrong",
+ "… in order to buy the first vegan croissant"];
+
+const CARDS=[
+ ["political","politiek"],["(a) front page","een voorpagina"],["(an) edition","een uitgave"],["(a) map","een kaart"],["(a) graph","een grafiek"],["(a) table","een tabel"],
+ ["(a) broadsheet","een krant in groot formaat"],["the quality press","de kwaliteitspers"],["(a) tabloid","een krant in klein formaat"],["compact","compact"],
+ ["the popular press","de populaire pers"],["(a) scandal","een schandaal"],["the gutter press","de rioolpers"],["(a) headline","een krantenkop"],["(a) byline","een naamsvermelding"],
+ ["(a) paragraph","een alinea"],["(a) photograph","een foto"],["(a) caption","een onderschrift"],["(a) quote","een citaat"],["(a) conspiracy theory","een complottheorie"],
+ ["harmful","schadelijk"],["alleged","zogenaamd, vermeend"],["evidence","bewijsmateriaal"],["(a) coincidence","toeval"],["(a) suspicion","achterdocht"],
+ ["to provoke","uitlokken"],["to scapegoat","als zondebok aanduiden"],["to target","aanvallen, viseren"],
+ ["so that","zodat"],["(in order) to","om … te"],["because of","omwille van"],["due to","te wijten aan"],["as / since","vermits, aangezien"],["as a result of","als gevolg van"]];
+
+const EX={
+A1:{t:"Sort it: broadsheet or tabloid?",lpd:"LPD 2 · 6 · 8",type:"sort",max:16,
+ ins:"Tap a card, then tap the right newspaper (or drag it). Tap the grey area to put a card back.",
+ chips:[["large pages","b"],["the quality press","b"],["in-depth coverage","b"],["political matters","b"],["overseas news","b"],["business news","b"],["The Guardian","b"],["Financial Times","b"],
+ ["compact, easy to read on the Tube","t"],["the popular press","t"],["the gutter press","t"],["celebrity news","t"],["scandals","t"],["human-interest stories","t"],["huge photos and eye-catching headlines","t"],["The Sun","t"]],
+ tip:"Careful: some broadsheets (like The Guardian) now print on smaller pages, but people still call them broadsheets because of their serious content."},
+A2:{t:"Front-page detective: name the parts",lpd:"LPD 2 · 8",type:"select",max:9,
+ ins:"Look at the numbers on The Morning Ledger above. Which part of the newspaper does each number point to?",
+ opts:FEATS,items:[["Number 1",6],["Number 2",2],["Number 3",5],["Number 4",3],["Number 5",8],["Number 6",7],["Number 7",0],["Number 8",4],["Number 9",1]]},
+A2b:{t:"Compare the two covers",lpd:"LPD 1 · 6",type:"mc",max:3,
+ ins:"Compare The Morning Ledger with The Daily Blast.",
+ q:[{q:"Which front page offers more in-depth coverage of a serious topic?",o:["The Morning Ledger","The Daily Blast","Both the same"],a:0,why:"The Ledger has long paragraphs, a graph, a map and a table: typical of the quality press."},
+ {q:"What does The Daily Blast rely on most?",o:["graphs and tables","one huge photo and an eye-catching headline","long paragraphs and a map"],a:1,why:"Tabloids grab attention with big photos and shouting headlines."},
+ {q:"The headline “GULL-TY!” is a pun on the word…",o:["guilty","gulf","gully"],a:0,why:"Gull (seagull) + guilty. Tabloids love wordplay in headlines."}]},
+A3:{t:"Read all about it: Britain’s newspapers",lpd:"LPD 8",type:"gap",max:10,
+ ins:"Complete the text with words from the box. Two words are extra.",
+ box:["broadsheets","captions","compact","edition","front page","gutter press","headlines","political","popular press","quality press","scandals","tabloids"],
+ text:"Walk into any newsagent in London and you will see two very different worlds. On one side are the {1}, serious papers that belong to the {2}. They offer in-depth reporting on {3} issues, business and overseas news. On the other side are the {4}, also known as the {5}. Their {6} is often one enormous photo with a shouting headline. Critics who dislike their stories about celebrities and {7} call them the {8}. Today, size is no longer a perfect clue: several serious papers have switched to a {9} format, and most readers now read the online {10} on their phones.",
+ gaps:[["broadsheets"],["quality press","the quality press"],["political"],["tabloids"],["popular press","the popular press"],["front page"],["scandals"],["gutter press","the gutter press"],["compact"],["edition"]]},
+A4:{t:"Culture bridge: Britain and Flanders",lpd:"LPD 6 · 3",type:"open",
+ ins:"Think of Flemish newspapers you know (for example De Standaard, De Morgen, Het Laatste Nieuws, Het Nieuwsblad, Gazet van Antwerpen). Which one is closest to a British tabloid, and which one to a broadsheet? Give two reasons and use at least three words from this page. Do you notice differences between the British and the Flemish press? (at least 40 words)",
+ fields:[["A4","My answer"]],min:40},
+B1:{t:"Flip cards: the whole word list",lpd:"LPD 8 · 10",type:"cards",
+ ins:"Tap a card to turn it over. Say the word out loud before you flip. Use the speaker button to check the pronunciation. You finish this task when you have turned every card."},
+B2:{t:"Word match: conspiracy vocabulary",lpd:"LPD 8",type:"pairs",max:8,
+ ins:"Tap a word, then tap its definition. Every wrong try costs one point.",
+ pairs:[["evidence","facts or objects that show whether something is true"],["a coincidence","two things happening at the same time completely by chance"],["alleged","said to be true, but not proved"],["a suspicion","a feeling that something is wrong or that someone is guilty"],["harmful","causing damage or hurt"],["to scapegoat","to blame someone for something they did not do"],["to provoke","to cause a strong reaction or feeling"],["to target","to choose someone as the object of an attack or criticism"]],
+ dorder:[3,6,0,7,2,5,1,4]},
+B3:{t:"Translate in context: the royal ghost",lpd:"LPD 8",type:"gap",max:11,
+ ins:"Translate the Dutch words in brackets into English. All the words come from the word list.",
+ text:"Last week, the {1} of a popular tabloid showed a blurry photo of a “ghost” in a castle. The {2} screamed: ROYAL GHOST CAUGHT ON CAMERA! Under the photo, a tiny {3} admitted that the picture had been sent in by a reader. There was no {4}, so nobody knew who had written the article. The broadsheets ignored the story completely: there was no {5} at all. Still, some readers were convinced it was not a {6} that the “ghost” appeared on the king’s birthday. Their {7} grew online, and soon a brand-new {8} was born: the palace was hiding a secret! Later, the {9} ghost turned out to be a curtain. Such stories seem funny, but they can be {10} when people start to {11} innocent people.",
+ gaps:[["front page"],["headline"],["caption"],["byline"],["evidence"],["coincidence"],["suspicion"],["conspiracy theory"],["alleged"],["harmful"],["scapegoat","target"]],
+ hints:["voorpagina","krantenkop","onderschrift","naamsvermelding","bewijsmateriaal","toeval","achterdocht","complottheorie","zogenaamde","schadelijk","de schuld geven, als zondebok aanduiden"],wide:true},
+B4:{t:"Stress spotter",lpd:"LPD 8 · 10",type:"stress",max:12,
+ ins:"Tap the syllable with the main stress. Use the speaker to listen first (British voice, if your device has one).",
+ words:[["broad|sheet",0],["po|li|ti|cal",1],["e|di|tion",1],["pho|to|graph",0],["pa|ra|graph",0],["cap|tion",0],["co|in|ci|dence",1],["e|vi|dence",0],["sus|pi|cion",1],["al|leged",1],["con|spi|ra|cy",1],["pro|voke",1]]},
+C3:{t:"Headline repair: put them back together",lpd:"LPD 9",type:"select",max:10,
+ ins:"These weird headlines were cut in half. Choose the right ending. (The headlines were invented for this exercise.)",
+ opts:C3R,items:[["Belgian farmer plays Mozart to his cows …",2],["Teenager hides in IKEA for three days …",6],["Town bans selfies on old bridge …",4],["Granny (87) climbs Mont Blanc …",8],["Airport cancels 40 flights …",0],["Man queues for 19 hours …",9],["Village paints every house pink …",3],["Football match stopped …",7],["Student tries to sell his shadow online …",1],["Robot vacuum banned from shopping centre …",5]]},
+C4:{t:"Choose the connector",lpd:"LPD 9",type:"mc",max:12,
+ ins:"Choose the correct word(s). After checking, read the explanation.",
+ q:[{q:"The concert was cancelled ___ the storm.",o:["because","because of","so that"],a:1,why:"“the storm” is a noun → because of + noun."},
+ {q:"She saved money every week ___ she could buy a drone.",o:["so that","in order to","due to"],a:0,why:"A new subject + could follows → so that."},
+ {q:"The museum closed early ___ a power cut.",o:["since","due to","to"],a:1,why:"“a power cut” is a noun → due to + noun."},
+ {q:"Tom took a taxi ___ catch his flight.",o:["because","in order to","as a result of"],a:1,why:"Goal + verb (catch) → (in order) to + verb."},
+ {q:"___ nobody had studied, the teacher postponed the test.",o:["Since","Due to","So that"],a:0,why:"Reason + subject + verb, at the start of the sentence → Since (or As)."},
+ {q:"The journalist was fired ___ inventing quotes.",o:["for","so that","because"],a:0,why:"fired / fined / arrested + for + -ing gives the reason."},
+ {q:"Thousands of fish died ___ pollution in the river.",o:["as a result of","so that","in order to"],a:0,why:"Cause + noun (pollution) → as a result of."},
+ {q:"The tabloid published the photo ___ sell more copies.",o:["to","because","on account of"],a:0,why:"Goal + verb (sell) → to + verb."},
+ {q:"Many people believe the story ___ it appeared in a newspaper.",o:["because","because of","due to"],a:0,why:"Subject + verb follows (it appeared) → because."},
+ {q:"The match was postponed ___ the bad weather.",o:["on account of","as","so that"],a:0,why:"Cause + noun → on account of."},
+ {q:"Use this app ___ checking whether a news story is fake.",o:["for","to","since"],a:0,why:"Purpose of a thing + -ing → for + -ing."},
+ {q:"She whispered ___ the baby wouldn’t wake up.",o:["so that","in order to","because of"],a:0,why:"New subject (the baby) + would → so that."}]},
+C5:{t:"Weird news in brief",lpd:"LPD 9",type:"gap",max:10,
+ ins:"Complete each news brief with a fitting connector. Sometimes more than one answer is correct.",
+ box:["for","to","in order to","so that","because","as","since","because of","due to","on account of","as a result of"],
+ text:"1. A man in Leeds was arrested {1} stealing 200 garden gnomes.<br>2. Police closed the motorway {2} a sofa lying on the road.<br>3. A café in Bruges gives free coffee to customers who sing, {3} the owner loves music.<br>4. Scientists put tiny hats on bees {4} study how they find flowers.<br>5. A school installed a nap room {5} pupils can rest between exams.<br>6. The flight was delayed for two hours {6} a passenger’s escaped hamster.<br>7. {7} the bridge was too slippery, the mayor told everyone to walk backwards.<br>8. A woman dyed her dog green {8} win a St Patrick’s Day contest.<br>9. The zoo was closed {9} a monkey who had learned to open the gates.<br>10. Engineers built a rope bridge for squirrels {10} they could cross the road safely.",
+ gaps:[["for"],["because of","due to","on account of","as a result of"],["because","as","since"],["to","in order to"],["so that"],["because of","due to","on account of","as a result of"],["as","since","because"],["to","in order to"],["because of","due to","on account of","as a result of"],["so that"]]},
+C6:{t:"Rewrite it: one sentence instead of two",lpd:"LPD 9",type:"rewrite",max:8,
+ ins:"Join the two sentences into one with the connector in brackets. Write the full sentence. After two tries, a model answer appears for sentences that are still wrong.",
+ items:[
+ {p:"The match was cancelled. The reason was the heavy snow.",h:"because of / due to …",rx:["^the match was cancell?ed (because of|due to|on account of|as a result of) (the )?heavy snow$"],m:"The match was cancelled because of the heavy snow."},
+ {p:"She joined a gym. She wanted to get fit.",h:"(in order) to",rx:["^she joined a gym (in order )?to get fit$"],m:"She joined a gym (in order) to get fit."},
+ {p:"He turned the music down. His neighbours could sleep.",h:"so that",rx:["^he turned (the music down|down the music) so that his neighbou?rs (could|would|can) sleep$"],m:"He turned the music down so that his neighbours could sleep."},
+ {p:"The singer cancelled her tour. She was ill.",h:"start with As / Since",rx:["^(as|since|because) she was ill the singer cancell?ed her tour$","^(as|since|because) the singer was ill she cancell?ed her tour$"],m:"As she was ill, the singer cancelled her tour."},
+ {p:"The reporter was fined. He had published false information.",h:"for + -ing",rx:["^the reporter was fined for (having )?publish(ing|ed) false information$"],m:"The reporter was fined for publishing false information."},
+ {p:"Thousands of people shared the video. They thought it was real.",h:"because",rx:["^thousands of people shared the video because they thought (that )?it was real$"],m:"Thousands of people shared the video because they thought it was real."},
+ {p:"The website removed the article. The article contained many false claims.",h:"due to + noun",c:1,rx:["^the website removed the article (due to|because of|on account of|as a result of) (its |the |the many |its many |many |all the |a lot of )?false claims( in it)?$","^the website removed the article (due to|because of|on account of|as a result of) the (many )?false claims (it contained|in the article)$"],m:"The website removed the article due to its many false claims."},
+ {p:"The minister spoke slowly. She wanted everybody to understand her.",h:"so that",c:1,rx:["^the minister spoke slowly so that (everybody|everyone) (could|would|can|will) understand her$"],m:"The minister spoke slowly so that everybody could understand her."}]},
+P2:{t:"Active or passive?",lpd:"LPD 9",type:"mc",max:6,
+ ins:"Choose the correct verb form. Ask yourself: does the subject do the action, or does it undergo the action?",
+ q:[{q:"Some people say the moon landing ___ in a film studio.",o:["filmed","was filmed"],a:1,why:"The landing doesn’t film anything; it undergoes the action → passive."},
+ {q:"According to some theorists, a famous director ___ the Apollo missions.",o:["filmed","was filmed"],a:0,why:"The director does the action → active."},
+ {q:"No evidence ___ so far.",o:["has found","has been found"],a:1,why:"Present perfect passive: has + been + past participle."},
+ {q:"Every year, thousands of “Bigfoot photos” ___ online.",o:["post","are posted"],a:1,why:"Present simple passive: are + past participle."},
+ {q:"Right now, the story ___ by fact-checkers.",o:["is checking","is being checked"],a:1,why:"Present continuous passive: is + being + past participle."},
+ {q:"The truth ___ one day, believers claim.",o:["will reveal","will be revealed"],a:1,why:"Future passive: will + be + past participle."}]},
+P3:{t:"Birds aren’t real: put the verbs in the passive",lpd:"LPD 9",type:"gap",max:6,
+ ins:"Use the verb and the tense in brackets to write the correct passive form.",
+ text:"According to the “Birds Aren’t Real” movement, all real birds {1} by surveillance drones. The joke {2} by a young American in 2017. Today, the movement’s T-shirts {3} all over the world, and new “evidence” {4} by fans every day. Experts say the theory {5} seriously: in fact, it {6} to make fun of conspiracy thinking.",
+ gaps:[["have been replaced"],["was started"],["are sold"],["is still being collected","is being collected still"],["should not be taken","shouldn't be taken"],["was designed"]],
+ hints:["replace – present perfect","start – past simple","sell – present simple","still / collect – present continuous","should / not / take","design – past simple"],wide:true},
+P4:{t:"Make it passive",lpd:"LPD 9",type:"rewrite",max:4,
+ ins:"Rewrite the sentences in the passive. Keep the tense. You may leave out the agent (by …) if it’s not important.",
+ items:[
+ {p:"Fact-checkers debunked the story.",h:"past simple",rx:["^the story was debunked( by (the )?fact[- ]?checkers)?$"],m:"The story was debunked (by fact-checkers)."},
+ {p:"Millions of people watch conspiracy videos every day.",h:"present simple",rx:["^conspiracy videos are watched by millions of people every day$","^every day conspiracy videos are watched by millions of people$"],m:"Conspiracy videos are watched by millions of people every day."},
+ {p:"The newspaper has published the photos.",h:"present perfect",rx:["^the photos have been published( by the newspaper)?$"],m:"The photos have been published (by the newspaper)."},
+ {p:"The police will reopen the investigation.",h:"future",rx:["^the investigation will be reopened( by the police)?$"],m:"The investigation will be reopened (by the police)."}]},
+D1:{t:"Reading: multiple choice",lpd:"LPD 1 · 2",type:"mc",max:10,
+ ins:"Answer the questions about “Why smart people fall for silly stories”.",
+ q:[{q:"What is the main aim of the article?",o:["to prove that birds are really drones","to explain why people believe conspiracy theories and how to respond","to sell T-shirts and billboards","to criticise newspapers"],a:1,why:"The article explains causes (¶2–4) and gives advice (¶5–6)."},
+ {q:"Which title fits paragraph 3 best?",o:["Fear makes us look for someone to blame","Birds and drones","How to talk to your uncle","Why newspapers are dying"],a:0,why:"¶3 is about crises, fear and blaming (scapegoating) others."},
+ {q:"What was special about the “Birds aren’t real” movement?",o:["The government started it.","It was meant as a joke, but some people took it seriously.","Scientists proved it was true.","It was banned in 2017."],a:1,why:"¶1: its creator invented it to make fun of conspiracy thinking, yet some people believed it."},
+ {q:"According to psychologists, why do our brains like conspiracy theories?",o:["They are always short.","Our brains love patterns and a clear villain.","They are taught at school.","They are always funny."],a:1,why:"¶2: our brains love patterns; a hidden plan gives a clear villain."},
+ {q:"When do conspiracy theories spread fastest?",o:["during holidays","in times of crisis","when newspapers are cheap","only in election years"],a:1,why:"¶3: wars, pandemics and economic trouble."},
+ {q:"Why do platforms show posts that provoke strong emotions?",o:["because angry and shocked users keep scrolling for longer","so that fact-checkers can find them","because the law says so","because users ask for them"],a:0,why:"¶4: “since angry and shocked users keep scrolling for longer”."},
+ {q:"What is confirmation bias?",o:["checking a story with three sources","looking only for evidence that confirms what you already believe","a new kind of social media platform","a type of fake photo"],a:1,why:"¶4 defines it at the end of the paragraph."},
+ {q:"Why should you talk to your uncle in private?",o:["so that he doesn’t feel embarrassed in front of others","because the video is secret","so that nobody can check the facts","because private messages are faster"],a:0,why:"¶5: “so that he doesn’t feel embarrassed in front of others”."},
+ {q:"In “since angry and shocked users keep scrolling for longer”, the word since introduces…",o:["a purpose","a reason","a time","a contrast"],a:1,why:"Since + subject + verb gives the reason (= because)."},
+ {q:"What is the writer’s final message?",o:["Give up: people never change.","Be patient: one calm, kind talk can plant a seed of doubt.","Laugh at believers so they feel silly.","Only experts should talk about conspiracies."],a:1,why:"¶6: be patient; a calm, kind discussion can plant a seed of doubt."}]},
+E1:{t:"Warm-up: finish the weird headlines",lpd:"LPD 4+ · 9",type:"warm",
+ ins:"Finish each headline with a purpose or reason: use a different connector each time. A tick appears when the app finds a connector.",
+ starts:["Belgian cat elected mayor …","Teacher cancels all homework for a year …","Man marries his smartphone …"]},
+E2:{t:"Front-page article: your weird story",lpd:"LPD 3 · 4+ · 8 · 9",type:"studio",
+ ins:"Spin the headline machine (or write your own headline). Then write a tabloid article of 150–200 words. Include a byline, a caption for your photo and at least one quote. Use at least 3 purpose and 3 reason structures, of different types."},
+F1:{t:"Talk show preparation and peer review",lpd:"LPD 5 · 3 · 10",type:"talk",
+ ins:"Choose your group’s theory and your role. Prepare your key sentences, use the timer during the show, then review a classmate and reflect."},
+X1:{t:"Exit quiz",lpd:"LPD 1 · 8 · 9",type:"mc",max:15,lock:1,
+ ins:"Choose the correct answer for each question. You can submit only once.",
+ q:[{q:"Which is typical of a broadsheet?",o:["celebrity scandals","in-depth coverage of political matters","one huge photo on the front page"],a:1,why:"Broadsheets = the quality press: in-depth, serious news."},
+ {q:"“The gutter press” is…",o:["a negative name for tabloids","the press for sports news","a printing machine"],a:0,why:"People who dislike tabloids call them the gutter press (de rioolpers)."},
+ {q:"The line that tells you who wrote the article is the…",o:["caption","byline","headline"],a:1,why:"byline = naamsvermelding."},
+ {q:"The short text under a photo is a…",o:["caption","quote","paragraph"],a:0,why:"caption = onderschrift."},
+ {q:"“Bewijsmateriaal” in English is…",o:["evidence","suspicion","coincidence"],a:0,why:"evidence = bewijsmateriaal."},
+ {q:"Something that is claimed but not proved is…",o:["harmful","alleged","compact"],a:1,why:"alleged = zogenaamd, vermeend."},
+ {q:"To blame an innocent group for a problem is to…",o:["provoke them","scapegoat them","quote them"],a:1,why:"to scapegoat = als zondebok aanduiden."},
+ {q:"The flight was cancelled ___ fog.",o:["due to","so that","because"],a:0,why:"fog is a noun → due to + noun."},
+ {q:"She left early ___ she could catch the last bus.",o:["because of","so that","for"],a:1,why:"new subject + could → so that."},
+ {q:"He was arrested ___ selling fake tickets.",o:["for","to","since"],a:0,why:"arrested + for + -ing."},
+ {q:"___ the article was full of mistakes, the editor rejected it.",o:["As","Due to","In order to"],a:0,why:"reason + subject + verb → As / Since / Because."},
+ {q:"They built a higher wall ___ protect the town.",o:["in order to","because of","as"],a:0,why:"goal + verb → (in order) to."},
+ {q:"The results ___ next week.",o:["will publish","will be published","are publishing"],a:1,why:"future passive: will + be + past participle."},
+ {q:"Real evidence has never ___.",o:["found","been found","be found"],a:1,why:"present perfect passive: has + been + past participle."},
+ {q:"In a “truth sandwich” you…",o:["start and end with a fact, and explain the myth in the middle","only ask questions","laugh at the theory first"],a:0,why:"fact – fallacy – fact."}]}
+};
+const ORDER=["A1","A2","A2b","A3","A4","B1","B2","B3","B4","C3","C4","C5","C6","P2","P3","P4","D1","E1","E2","F1","X1"];
+const MAXT=ORDER.reduce((s,id)=>s+(EX[id].max||0),0);
+
+const REELS={
+ who:["Ghent grandmother","Retired astronaut","Bruges swan","Teenage gamer","Royal corgi","Antwerp tram driver","Village priest","Celebrity chef","Lost penguin","School head teacher","Robot vacuum cleaner","Pop star’s goldfish"],
+ did:["knits 40 jumpers for pigeons","sells the moon on eBay","hides in a supermarket for a week","learns to speak fluent Spanish","paints the town hall pink","runs a marathon in pyjamas","builds a castle out of chips","steals the mayor’s bike","opens a cinema for cats","replaces all school bells with opera","stops traffic for three hours","sues a seagull"],
+ why:["so that nobody will ever be bored again","to prove that aliens exist","in order to win a bet with the king","because of a strange dream","due to a national chocolate shortage","as the Wi-Fi was down for a whole day","on account of the full moon","since nobody answered his letters","as a result of a TikTok challenge","for a world-record attempt","to impress a famous influencer","because the weather forecast was wrong"]};
+
+const PURP=[["so that",/\bso that\b/i],["in order to",/\bin order (not )?to\b/i],["so as to",/\bso as (not )?to\b/i],["for + -ing",/\bfor \w+ing\b/i]];
+const REAS=[["because",/\bbecause\b(?! of)/i],["because of",/\bbecause of\b/i],["due to",/\bdue to\b/i],["on account of",/\bon account of\b/i],["as a result of",/\bas a result of\b/i],["since",/\bsince\b/i]];
+const ANYCONN=/\b(so that|in order (not )?to|so as to|because|due to|on account of|as a result of|since|as|to|for)\b/i;
+
+const RUBRIC=["Content: my story is creative, weird and easy to follow","Layout: headline, byline, caption and quote are all there","Grammar: I used 3+ purpose and 3+ reason structures correctly","Vocabulary: I used words from the unit (tabloid, scandal, alleged…)","Language: spelling, tenses and punctuation are correct"];
+
+const ROLES=[
+ {id:"host",n:"The Host",j:"You lead the show, keep it polite and give everybody a turn.",p:["Good evening and welcome to Debunk Desk! Tonight we’re talking about…","Let’s hear from our guest first. Why do you believe that…?","Thank you. What do you think about that?","I’m afraid we’re running out of time.","So, to sum up: …"]},
+ {id:"bel",n:"The Believer",j:"You believe the theory and try to convince the others. Use at least three purpose or reason clauses.",p:["I’m sure that you can see that…","Obviously, they did it so that…","Surely it’s not a coincidence that…","Although it may seem strange, …","I ask you to think about why…"]},
+ {id:"fact",n:"The Fact-Checker",j:"You answer with a truth sandwich: fact – why the myth is wrong – fact.",p:["Let’s start with what we know for sure: …","The claim that … is false because…","There is no evidence that…","So, once again, the fact is that…","I see your point, but the evidence shows…"]},
+ {id:"soc",n:"The Socratic Questioner",j:"You don’t give answers: you ask honest questions so the Believer checks their own ideas.",p:["Where did you read or see that?","How could we check if that’s true?","Who would gain from keeping this secret?","What would make you change your mind?","If that were true, why…?"]}];
+
+const THEORIES=[
+ {id:"birds",n:"Birds aren’t real",lvl:"Level: leaving reality – harmless",c:"The government has replaced all birds with spy drones.",f:["The movement was started in 2017 by a young American as a joke (satire).","Its creator later said openly that it was a parody of conspiracy thinking.","Birds lay eggs, grow feathers and are studied by thousands of scientists and bird-watchers every year."]},
+ {id:"paul",n:"Paul is dead",lvl:"Level: leaving reality – harmless",c:"Paul McCartney died in 1966 and was replaced by a lookalike.",f:["Paul McCartney kept recording and touring for decades after 1966.","He even made fun of the rumour: his 1993 live album is called Paul Is Live.","The “clues” on album covers can be explained as art, jokes or coincidence."]},
+ {id:"flat",n:"The Earth is flat",lvl:"Level: science denial",c:"The Earth is a flat disc and governments hide the truth.",f:["Greek scholars worked out that the Earth is round in the 3rd century BC.","Ships disappear bottom-first over the horizon.","During a lunar eclipse, the Earth’s shadow on the moon is always round."]},
+ {id:"moon",n:"The moon landing was faked",lvl:"Level: science denial",c:"NASA filmed the Apollo landings in a secret studio.",f:["There were six crewed moon landings between 1969 and 1972.","Astronauts brought back about 382 kg of moon rock, studied by scientists all over the world.","A space probe has photographed the landing sites; the flag “waves” because of a horizontal rod."]},
+ {id:"ness",n:"The Loch Ness Monster",lvl:"Level: leaving reality – harmless",c:"A dinosaur-like creature lives in a Scottish lake.",f:["The famous 1934 “Surgeon’s Photo” was later revealed as a hoax: a toy submarine with a model head.","A large DNA study of the lake water found no reptile DNA, but a lot of eel DNA.","Big animals need food and a population to survive; one lone monster for 90 years is impossible."]},
+ {id:"chem",n:"Chemtrails",lvl:"Level: science denial",c:"The white lines behind planes are chemicals sprayed on us in secret.",f:["The lines are contrails: water vapour from engines that freezes into ice crystals.","Whether they disappear quickly or stay depends on the temperature and humidity.","In a 2016 survey, 76 of 77 atmospheric scientists found no evidence of a secret spraying programme."]}];
+const PEER=["respectful and polite","used the phrases of the role card","used purpose and reason clauses","used words from the unit","clear pronunciation and fluency","reacted to the others (interaction)"];
+
+/* ================= STATE ================= */
+const KEY="dailytruth-u3-v1";
+let S={name:"",cls:"",a:{},sc:{},lock:{},w:{},seen:[]};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==="object")S=Object.assign(S,o)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const A=id=>(S.a[id]=S.a[id]||{});
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim().replace(/[.!?]+$/,"").trim();
+const nrw=s=>norm(s).replace(/[,;:"()]/g,"").replace(/\s+/g," ").replace(/[.!?]+$/,"").trim();
+const words=s=>(String(s||"").trim().match(/[A-Za-zÀ-ÿ’'-]+/g)||[]).length;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3200)};
+
+/* ================= RENDER BODIES ================= */
+const BODY={
+ mc(id,ex){const a=A(id),dis=ex.lock&&S.lock[id]?"disabled":"";return `<ol class="mcq">${ex.q.map((it,i)=>`<li data-row="${id}-${i}"><p class="q">${it.q}</p><div class="opts">${it.o.map((o,j)=>`<label class="opt"><input type="radio" name="${id}-${i}" data-id="${id}" data-i="${i}" value="${j}" ${String(a[i])===String(j)?"checked":""} ${dis}><span>${o}</span></label>`).join("")}</div><p class="why">${it.why}</p></li>`).join("")}</ol>`},
+ gap(id,ex){const a=A(id);let t=ex.text.replace(/\{(\d+)\}/g,(m,n)=>{const i=n-1,h=ex.hints?` <i class="hint">(${ex.hints[i]})</i>`:"";return `<span class="gapw"><span class="gn">${n}</span><input type="text" class="${ex.wide?"wide":""}" data-row="${id}-${i}" data-id="${id}" data-i="${i}" value="${esc(a[i])}" autocomplete="off" spellcheck="false" aria-label="Gap ${n}">${h}</span>`});return (ex.box?`<div class="box" style="margin-bottom:12px"><b>Word box:</b> ${ex.box.join(" · ")}</div>`:"")+`<p class="gaptext">${t}</p>`},
+ select(id,ex){const a=A(id);return `<ol class="sel">${ex.items.map((it,i)=>`<li data-row="${id}-${i}"><span>${it[0]}</span><select data-id="${id}" data-i="${i}" aria-label="${esc(it[0])}"><option value="">Choose…</option>${ex.opts.map((o,j)=>`<option value="${j}" ${String(a[i])===String(j)?"selected":""}>${o}</option>`).join("")}</select></li>`).join("")}</ol>`},
+ rewrite(id,ex){const a=A(id);return `<ol class="rw">${ex.items.map((it,i)=>`<li data-row="${id}-${i}"><p>${it.p}${it.c?'<span class="chal">B1 challenge</span>':""}</p><label class="hint">Use: ${it.h}<input type="text" data-id="${id}" data-i="${i}" value="${esc(a[i])}" autocomplete="off" aria-label="Your sentence ${i+1}"></label><div class="model">Model answer: ${it.m}</div></li>`).join("")}</ol>`},
+ sort(id,ex){return `<div id="sortbox-${id}">${sortInner(id,ex)}</div><p class="note" style="margin:10px 0 0">${ex.tip}</p>`},
+ open(id,ex){return ex.fields.map(([k,l])=>`<label style="display:grid;gap:4px"><span class="lbl">${l}</span><textarea data-w="${k}">${esc(S.w[k])}</textarea></label><div class="wc" id="wc-${k}">${words(S.w[k])} words</div>`).join("")},
+ cards(){return `<div class="fc"><button class="card" id="card" aria-label="Flip card"><div class="in"><div class="f"><div><div class="w" id="cf"></div><small>English · tap to flip</small></div></div><div class="b"><div><div class="w" id="cb"></div><small>Nederlands</small></div></div></div></button><div class="fcbar"><button class="btn ghost" data-act="cprev">← Previous</button><span class="lbl" id="cpos"></span><button class="btn ghost" data-act="cnext">Next →</button><button class="btn ghost" data-act="cspeak">🔊 Listen</button><button class="btn ghost" data-act="cdir">Show Dutch first</button><button class="btn ghost" data-act="cshuf">Shuffle</button></div><p class="note" id="cseen"></p></div>`},
+ pairs(id,ex){return `<div id="pairbox">${pairsInner(id,ex)}</div>`},
+ stress(id,ex){const a=A(id);return `<ul class="stress">${ex.words.map((w,i)=>`<li data-row="${id}-${i}">${w[0].split("|").map((s,j)=>`<button class="syl ${String(a[i])===String(j)?"on":""}" data-act="syl" data-id="${id}" data-i="${i}" data-j="${j}" aria-pressed="${String(a[i])===String(j)}">${s}</button>`).join("")}<button class="spk" data-act="say" data-say="${w[0].replace(/\|/g,"")}" aria-label="Listen to ${w[0].replace(/\|/g,"")}">🔊</button></li>`).join("")}</ul>`},
+ warm(id,ex){return `<ul class="warm">${ex.starts.map((s,i)=>`<li><span class="st">${i+1}. ${s}</span><input type="text" data-w="E1-${i}" value="${esc(S.w["E1-"+i])}" placeholder="… so that / because of / in order to …" style="width:100%"><span class="wc" id="wc-E1-${i}"></span></li>`).join("")}</ul>`},
+ studio(){const w=k=>esc(S.w[k]);return `<div class="slot" aria-live="polite"><div class="reel" id="r0"><small>Who?</small><span>${esc(S.w.r0||"Spin me")}</span></div><div class="reel" id="r1"><small>Does what?</small><span>${esc(S.w.r1||"…")}</span></div><div class="reel" id="r2"><small>Why?</small><span>${esc(S.w.r2||"…")}</span></div></div>
+ <div class="slotbar"><button class="btn red" data-act="spin">Spin the headline machine</button><button class="btn ghost" data-act="usehl">Use this headline</button><span class="note">Spin as often as you like. You can still edit the headline afterwards.</span></div>
+ <div class="studio" style="margin-top:18px"><div class="paperform"><div class="pfm">DAILY BLAST <span>FICTION</span></div>
+ <label><span class="lbl">Headline</span><textarea class="hlin" data-w="E2h" rows="2" style="min-height:70px">${w("E2h")}</textarea></label>
+ <label><span class="lbl">Byline</span><input type="text" data-w="E2b" value="${w("E2b")}" placeholder="By … , Chief Weird News Reporter"></label>
+ <label><span class="lbl">Photo: describe it and write the caption</span><input type="text" data-w="E2c" value="${w("E2c")}" placeholder="Caption under your photo"></label>
+ <label><span class="lbl">Article (150–200 words)</span><textarea data-w="E2t" style="min-height:280px" placeholder="Start with who, what, where and when. Then explain why…">${w("E2t")}</textarea></label>
+ <label><span class="lbl">Eye-catching quote (from a witness or expert)</span><input type="text" data-w="E2q" value="${w("E2q")}" placeholder="“I couldn’t believe my eyes,” said…"></label>
+ <span class="fiction">THIS STORY IS FAKE – WRITTEN FOR AN ENGLISH CLASS</span></div>
+ <div><h4 style="font-size:20px;margin-bottom:8px">Live checklist</h4><div class="checks" id="checks"></div>
+ <h4 style="font-size:20px;margin:18px 0 4px">Self-assessment</h4><p class="note" style="margin:0">1 = not yet · 2 = partly · 3 = good · 4 = excellent</p>
+ <table class="rub">${RUBRIC.map((r,i)=>`<tr><td>${r}</td><td class="r">${[1,2,3,4].map(v=>`<label>${v}<input type="radio" name="rub${i}" data-w="E2r${i}" value="${v}" ${S.w["E2r"+i]==v?"checked":""}></label>`).join("")}</td></tr>`).join("")}</table></div></div>`},
+ talk(){const w=k=>esc(S.w[k]);return `<h4 style="font-size:21px;margin-bottom:8px">1. Choose your group’s theory</h4><p class="note" style="margin-top:0">Only theories that harm nobody are on the list. Each card has a fact file for the Fact-Checker.</p>
+ <div class="theories">${THEORIES.map(t=>`<button class="th ${S.w.Ft===t.id?"on":""}" data-act="theory" data-t="${t.id}" aria-pressed="${S.w.Ft===t.id}"><b>${t.n}</b><span class="lvl">${t.lvl}</span><br>${t.c}</button>`).join("")}</div><div id="factbox"></div>
+ <h4 style="font-size:21px;margin:20px 0 8px">2. Choose your role</h4><div class="roles">${ROLES.map(r=>`<div class="role ${S.w.Fr===r.id?"pick":""}" data-role="${r.id}"><h4>${r.n}</h4><p class="job">${r.j}</p><ul>${r.p.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn ghost" style="margin-top:8px" data-act="role" data-r="${r.id}">${S.w.Fr===r.id?"✓ My role":"Choose this role"}</button></div>`).join("")}</div>
+ <p class="note">Everybody can use: <i>I see your point, but… · That’s an interesting idea; however… · I partly agree, because… · Could you explain why…?</i></p>
+ <label style="display:grid;gap:4px;margin-top:12px"><span class="lbl">3. My key sentences (at least 30 words, with purpose and reason clauses)</span><textarea data-w="Fp">${w("Fp")}</textarea></label><div class="wc" id="wc-Fp"></div>
+ <div class="timer"><div class="tclock" id="tclock">10:00</div><div><div class="tbtns"><button class="btn on" data-act="tset" data-m="10">Prepare 10:00</button><button class="btn" data-act="tset" data-m="8">Talk show 8:00</button><button class="btn" data-act="tset" data-m="3">Reflect 3:00</button></div><div class="tbtns" style="margin-top:8px"><button class="btn" data-act="tgo">Start / pause</button><button class="btn" data-act="treset">Reset</button></div></div></div>
+ <h4 style="font-size:21px;margin:8px 0 8px">4. Peer review</h4><label style="display:grid;gap:4px;max-width:420px"><span class="lbl">Classmate I reviewed</span><input type="text" data-w="Fn" value="${w("Fn")}"></label>
+ <table class="peer" style="margin-top:8px"><tr><th>Criterion</th><th>Not yet · OK · Great</th></tr>${PEER.map((p,i)=>`<tr><td>${p}</td><td class="rub" style="border:0">${[1,2,3].map(v=>`<label style="display:inline-flex;min-width:44px;min-height:40px;align-items:center;justify-content:center;border:1.5px solid var(--hair);margin:1px;cursor:pointer;font-family:var(--label);font-weight:700">${["–","✓","★"][v-1]}<input type="radio" name="peer${i}" data-w="Fe${i}" value="${v}" ${S.w["Fe"+i]==v?"checked":""} style="position:absolute;opacity:0;width:1px;height:1px"></label>`).join("")}</td></tr>`).join("")}</table>
+ <label style="display:grid;gap:4px;margin-top:14px"><span class="lbl">5. Reflection: which tip worked best to change the Believer’s mind? Why? (at least 15 words)</span><textarea data-w="Ff" style="min-height:100px">${w("Ff")}</textarea></label><div class="wc" id="wc-Ff"></div>`}
+};
+
+function sortInner(id,ex){const a=A(id);const chip=(c,i)=>`<button class="chip ${SEL===i?"sel":""}" draggable="true" data-act="chip" data-id="${id}" data-i="${i}" data-row="${id}-${i}" aria-pressed="${SEL===i}">${c[0]}</button>`;
+ const inCol=k=>ex.chips.map((c,i)=>a[i]===k?chip(c,i):"").join("");
+ return `<div class="pool" data-act="col" data-col="p" data-id="${id}" aria-label="Cards to sort">${ex.chips.map((c,i)=>!a[i]?chip(c,i):"").join("")||'<span class="note">All cards placed. Check your answers!</span>'}</div>
+ <div class="sortcols"><div class="scol" data-act="col" data-col="b" data-id="${id}"><h4>Broadsheet</h4><div class="in">${inCol("b")}</div></div><div class="scol" data-act="col" data-col="t" data-id="${id}"><h4>TABLOID</h4><div class="in">${inCol("t")}</div></div></div>`}
+let SEL=null;
+
+function pairsInner(id,ex){const a=A(id);a.m=a.m||[];a.miss=a.miss||0;
+ const ws=ex.pairs.map((p,i)=>`<button class="pb word ${a.m.includes(i)?"done":""} ${PSEL===i?"sel":""}" data-act="pw" data-i="${i}" ${a.m.includes(i)?"disabled":""}>${p[0]}</button>`).join("");
+ const ds=ex.dorder.map(i=>`<button class="pb ${a.m.includes(i)?"done":""}" data-act="pd" data-i="${i}" ${a.m.includes(i)?"disabled":""}>${ex.pairs[i][1]}</button>`).join("");
+ return `<div class="pairs"><div class="colp">${ws}</div><div class="colp">${ds}</div></div><p class="note" style="margin:10px 0 0">Matched: ${a.m.length}/8 · Wrong tries: ${a.miss}</p>`}
+let PSEL=null;
+
+/* ================= GRADING ================= */
+const GRADE={
+ mc:(id,ex)=>ex.q.map((it,i)=>String(A(id)[i])===String(it.a)),
+ gap:(id,ex)=>ex.gaps.map((g,i)=>g.some(x=>norm(x)===norm(A(id)[i]))),
+ select:(id,ex)=>ex.items.map((it,i)=>String(A(id)[i])===String(it[1])),
+ sort:(id,ex)=>ex.chips.map((c,i)=>A(id)[i]===c[1]),
+ stress:(id,ex)=>ex.words.map((w,i)=>String(A(id)[i])===String(w[1])),
+ rewrite:(id,ex)=>ex.items.map((it,i)=>it.rx.some(r=>new RegExp(r).test(nrw(A(id)[i]))))
+};
+function record(id,got){const s=S.sc[id]||{att:0,first:0,best:0,last:0};s.att++;if(s.att===1)s.first=got;s.best=Math.max(s.best,got);s.last=got;S.sc[id]=s}
+function paint(id){const ex=EX[id],g=GRADE[ex.type];if(!g||!S.sc[id])return;const m=g(id,ex),got=m.filter(Boolean).length;
+ m.forEach((ok,i)=>{const r=$(`[data-row="${id}-${i}"]`);if(!r)return;r.classList.toggle("ok",ok);r.classList.toggle("no",!ok);if(ex.type==="rewrite")r.classList.toggle("show",!ok&&S.sc[id].att>=2)});
+ const p=$("#pill-"+id);if(p){p.textContent=`${got} / ${ex.max}`;p.classList.toggle("good",got===ex.max)}
+ const f=$("#fb-"+id);if(f){const s=S.sc[id];f.textContent=ex.lock?"Submitted. Well done!":(got===ex.max?`Perfect! First try: ${s.first}/${ex.max}.`:`First try: ${s.first}/${ex.max} · attempts: ${s.att}. Fix the red ones and check again.`)}}
+function check(id){const ex=EX[id];if(ex.lock&&S.lock[id])return;
+ const m=GRADE[ex.type](id,ex),got=m.filter(Boolean).length;record(id,got);
+ if(ex.lock){S.lock[id]=1;$$(`[data-id="${id}"]`).forEach(e=>e.disabled=true);const b=$(`[data-act=check][data-id="${id}"]`);if(b)b.hidden=true;showRank()}
+ save();paint(id);status();}
+
+/* ================= CARD SHELL ================= */
+function shell(id){const ex=EX[id];const scored=!!ex.max;
+ return `<div class="ex"><div class="exh"><span class="exn">${id}</span><h3>${ex.t}</h3><span class="lpd">${ex.lpd}</span></div><p class="ins">${ex.ins}</p><div class="exb">${BODY[ex.type](id,ex)}</div>
+ <div class="exf">${scored&&ex.type!=="pairs"?`<button class="btn" data-act="check" data-id="${id}" ${ex.lock&&S.lock[id]?"hidden":""}>${ex.lock?"Submit my answers":"Check my answers"}</button>`:""}${ex.type==="pairs"?`<button class="btn ghost" data-act="preset">Play again</button>`:""}<span class="pill" id="pill-${id}"></span><span class="fb" id="fb-${id}"></span></div></div>`}
+
+/* ================= DONE / STATUS ================= */
+function hasConn(s){return ANYCONN.test(String(s||""))&&/\b(so that|in order|because|due to|on account of|as a result of|since|as|to|for)\b/i.test(s)}
+function isDone(id){const ex=EX[id];
+ if(ex.max)return !!S.sc[id];
+ if(id==="A4")return words(S.w.A4)>=40;
+ if(id==="B1")return (S.seen||[]).length>=CARDS.length;
+ if(id==="E1")return [0,1,2].every(i=>words(S.w["E1-"+i])>=2&&hasConn(S.w["E1-"+i]));
+ if(id==="E2")return words(S.w.E2t)>=120&&!!String(S.w.E2h||"").trim();
+ if(id==="F1")return words(S.w.Fp)>=30&&words(S.w.Ff)>=15;
+ return false}
+function totals(){let f=0,b=0,d=0;ORDER.forEach(id=>{const s=S.sc[id];if(s){f+=s.first;b+=s.best}if(isDone(id))d++});return {f,b,d}}
+function status(){const t=totals(),pct=Math.round(t.d/ORDER.length*100);
+ $("#meterbar").style.width=pct+"%";$("#meter").setAttribute("aria-valuenow",pct);$("#mtxt").textContent=`${t.d} of ${ORDER.length} tasks done · ${pct}%`;
+ $("#scoretop").textContent=`${t.b} / ${MAXT}`;$("#who").textContent=S.name?`Reporter: ${S.name}${S.cls?" · "+S.cls:""}`:"Reporter: not signed in";
+ $$("#nav a").forEach(a=>{const sec=SECS.find(s=>s.id===a.dataset.s);const dot=a.querySelector(".dot");if(!dot||!sec.ex.length)return;const n=sec.ex.filter(isDone).length;dot.className="dot"+(n===sec.ex.length?" full":n?" half":"")});
+ $$("#idx [data-s]").forEach(el=>{const sec=SECS.find(s=>s.id===el.dataset.s);el.textContent=`${sec.ex.filter(isDone).length}/${sec.ex.length} done`});
+ ORDER.forEach(id=>{const ex=EX[id];if(!ex.max){const p=$("#pill-"+id);if(p){p.textContent=isDone(id)?"✓ Done":"Not finished yet";p.classList.toggle("good",isDone(id))}}});
+ if($("#scores").classList.contains("on"))renderScores()}
+
+/* ================= NAV / ROUTING ================= */
+$("#nav").innerHTML=SECS.map(s=>`<a href="#${s.id}" data-s="${s.id}">${s.ex.length?'<span class="dot"></span>':""}${s.nav}</a>`).join("");
+$("#idx").innerHTML=SECS.filter(s=>s.ex.length).map(s=>`<li><a href="#${s.id}"><span>${s.nav}</span><span data-s="${s.id}"></span></a></li>`).join("")+`<li><a href="#scores"><span>Scoreboard &amp; PDF</span><span>→</span></a></li>`;
+function route(){let h=(location.hash||"#front").slice(1);if(!SECS.some(s=>s.id===h))h="front";
+ $$(".page").forEach(p=>p.classList.toggle("on",p.id===h));$$("#nav a").forEach(a=>a.removeAttribute("aria-current"));
+ const cur=$(`#nav a[data-s="${h}"]`);if(cur){cur.setAttribute("aria-current","page");cur.scrollIntoView({block:"nearest",inline:"center"})}
+ if(h==="scores")renderScores();window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ================= RENDER ALL ================= */
+$$("[data-ex]").forEach(el=>{el.outerHTML=shell(el.dataset.ex)});
+ORDER.forEach(paint);
+const d=new Date();$("#today").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("#pname").value=S.name||"";$("#pclass").value=S.cls||"";
+
+/* ---- flip cards ---- */
+let CI=0,CDIR=0,CORD=CARDS.map((c,i)=>i);
+function drawCard(){const c=CARDS[CORD[CI]];$("#card").classList.remove("flip");$("#cf").textContent=CDIR?c[1]:c[0];$("#cb").textContent=CDIR?c[0]:c[1];
+ $("#card .f small").textContent=CDIR?"Nederlands · tap to flip":"English · tap to flip";$("#card .b small").textContent=CDIR?"English":"Nederlands";
+ $("#cpos").textContent=`${CI+1} / ${CARDS.length}`;$("#cseen").textContent=`Cards turned: ${(S.seen||[]).length} of ${CARDS.length}`}
+drawCard();
+$("#card").addEventListener("click",()=>{$("#card").classList.toggle("flip");const k=CORD[CI];S.seen=S.seen||[];if(!S.seen.includes(k)){S.seen.push(k);save();status()}drawCard2()});
+function drawCard2(){$("#cseen").textContent=`Cards turned: ${(S.seen||[]).length} of ${CARDS.length}`}
+
+/* ---- speech ---- */
+function say(t){try{const s=window.speechSynthesis;if(!s){toast("Your browser can’t read words aloud. Try Google: “pronunciation "+t+"”.");return}s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[()]/g,""));u.lang="en-GB";const v=s.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;u.rate=.9;s.speak(u)}catch(e){toast("Listening is not available here.")}}
+
+/* ---- checklist for studio ---- */
+function checklist(){const t=S.w.E2t||"",n=words(t);const pf=PURP.filter(p=>p[1].test(t)),rf=REAS.filter(r=>r[1].test(t));
+ const toInf=(t.match(/\b(in order )?to [a-z]+/gi)||[]).length;
+ const items=[[n>=150&&n<=200,`Length: ${n} words (aim: 150–200)`],[!!String(S.w.E2h||"").trim(),"Eye-catching headline"],[!!String(S.w.E2b||"").trim(),"Byline"],[!!String(S.w.E2c||"").trim(),"Photo caption"],[!!String(S.w.E2q||"").trim()||/[“"].+[”"]/.test(t),"At least one quote"],
+ [pf.length>=2||(pf.length>=1&&toInf>=2),`Purpose structures found: ${pf.map(p=>p[0]).join(", ")||"none yet"}${toInf?" (+ to + verb: check them yourself)":""}`],[rf.length>=3,`Reason structures found: ${rf.map(r=>r[0]).join(", ")||"none yet"}`]];
+ const box=$("#checks");if(box)box.innerHTML=items.map(([ok,l])=>`<div class="ck ${ok?"met":""}"><span class="st">${ok?"✓":"○"}</span><span>${esc(l)}</span></div>`).join("")+`<p class="note">The app can’t see every “to + verb” or “as”. Count those yourself: you need 3 purpose and 3 reason structures in total.</p>`}
+checklist();
+function factbox(){const t=THEORIES.find(x=>x.id===S.w.Ft);const b=$("#factbox");if(!b)return;b.innerHTML=t?`<div class="facts"><h4>Fact file: ${esc(t.n)} (for the Fact-Checker, but everybody may read it)</h4><ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+factbox();
+function wcUpdate(k){const el=$("#wc-"+k);if(!el)return;if(k.startsWith("E1-")){const v=S.w[k];el.textContent=v?(hasConn(v)?"✓ connector found":"No purpose or reason connector found yet"):"";return}el.textContent=`${words(S.w[k])} words`}
+["A4","Fp","Ff","E1-0","E1-1","E1-2"].forEach(wcUpdate);
+
+/* ================= EVENTS ================= */
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.w){S.w[t.dataset.w]=t.value;save();wcUpdate(t.dataset.w);if(t.dataset.w.startsWith("E2"))checklist();status();return}
+ if(t.dataset.id&&t.dataset.i!==undefined){A(t.dataset.id)[t.dataset.i]=t.value;save()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.type==="radio"&&t.dataset.w){S.w[t.dataset.w]=t.value;save()}});
+
+let TMIN=10,TLEFT=600,TINT=null;
+function tdraw(){const c=$("#tclock");if(!c)return;const m=Math.floor(TLEFT/60),s=TLEFT%60;c.textContent=`${m}:${String(s).padStart(2,"0")}`;c.classList.toggle("end",TLEFT<=30)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const act=b.dataset.act,id=b.dataset.id;
+ switch(act){
+ case "check":check(id);break;
+ case "chip":{e.stopPropagation();const i=+b.dataset.i;SEL=SEL===i?null:i;$("#sortbox-"+id).innerHTML=sortInner(id,EX[id]);if(S.sc[id])paint(id);break}
+ case "col":{if(SEL===null)return;const c=b.dataset.col,a=A(id);if(c==="p")delete a[SEL];else a[SEL]=c;SEL=null;save();$("#sortbox-"+id).innerHTML=sortInner(id,EX[id]);if(S.sc[id])paint(id);break}
+ case "pw":{PSEL=+b.dataset.i;$("#pairbox").innerHTML=pairsInner("B2",EX.B2);break}
+ case "pd":{if(PSEL===null){toast("Tap a word first.");return}const a=A("B2"),i=+b.dataset.i;if(i===PSEL){a.m.push(i);PSEL=null;if(a.m.length===8){record("B2",Math.max(0,8-a.miss));toast(`All matched! Score: ${Math.max(0,8-a.miss)}/8`)}save();$("#pairbox").innerHTML=pairsInner("B2",EX.B2);paintPairs();status()}else{a.miss++;save();$("#pairbox").innerHTML=pairsInner("B2",EX.B2);const nb=$(`#pairbox [data-act=pd][data-i="${i}"]`);if(nb){nb.classList.add("shake","no");setTimeout(()=>nb.classList.remove("shake","no"),500)}}break}
+ case "preset":{const a=A("B2");a.m=[];a.miss=0;PSEL=null;save();$("#pairbox").innerHTML=pairsInner("B2",EX.B2);break}
+ case "syl":{A(id)[b.dataset.i]=b.dataset.j;save();$$(`[data-act=syl][data-id="${id}"][data-i="${b.dataset.i}"]`).forEach(x=>{const on=x.dataset.j===b.dataset.j;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});break}
+ case "say":say(b.dataset.say);break;
+ case "cnext":CI=(CI+1)%CARDS.length;drawCard();break;
+ case "cprev":CI=(CI-1+CARDS.length)%CARDS.length;drawCard();break;
+ case "cspeak":say(CARDS[CORD[CI]][0]);break;
+ case "cdir":CDIR=1-CDIR;b.textContent=CDIR?"Show English first":"Show Dutch first";drawCard();break;
+ case "cshuf":CORD.sort(()=>Math.random()-.5);CI=0;drawCard();break;
+ case "spin":spin();break;
+ case "usehl":{if(!S.w.r0){toast("Spin the machine first!");return}const h=`${S.w.r0} ${S.w.r1} ${S.w.r2}`;S.w.E2h=h;const ta=$('[data-w="E2h"]');if(ta)ta.value=h;save();checklist();status();break}
+ case "theory":S.w.Ft=b.dataset.t;save();$$(".th").forEach(x=>{const on=x.dataset.t===S.w.Ft;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});factbox();break;
+ case "role":S.w.Fr=b.dataset.r;save();$$(".role").forEach(x=>{const on=x.dataset.role===S.w.Fr;x.classList.toggle("pick",on);x.querySelector("button").textContent=on?"✓ My role":"Choose this role"});break;
+ case "tset":TMIN=+b.dataset.m;TLEFT=TMIN*60;clearInterval(TINT);TINT=null;$$("[data-act=tset]").forEach(x=>x.classList.toggle("on",x===b));tdraw();break;
+ case "tgo":if(TINT){clearInterval(TINT);TINT=null}else{TINT=setInterval(()=>{TLEFT=Math.max(0,TLEFT-1);tdraw();if(!TLEFT){clearInterval(TINT);TINT=null;toast("Time’s up!")}},1000)}break;
+ case "treset":clearInterval(TINT);TINT=null;TLEFT=TMIN*60;tdraw();break;
+ case "pdf":exportPdf(b);break;
+ case "txt":showText();break;
+ case "reset":ask("Start again?","This deletes all your answers and scores in this browser. Download your PDF first if you need it.",[["Yes, delete everything","red",()=>{try{localStorage.removeItem(KEY)}catch(e){}location.hash="front";location.reload()}],["Cancel","ghost",null]]);break;
+ }});
+function paintPairs(){const a=A("B2"),p=$("#pill-B2"),f=$("#fb-B2");if(S.sc.B2&&p){p.textContent=`${S.sc.B2.best} / 8`;p.classList.toggle("good",S.sc.B2.best===8);f.textContent=`First game: ${S.sc.B2.first}/8 · games played: ${S.sc.B2.att}`}}
+paintPairs();
+
+/* drag & drop for the sort exercise */
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".chip");if(!c)return;SEL=+c.dataset.i;try{e.dataTransfer.setData("text/plain",c.dataset.i)}catch(x){}});
+document.addEventListener("dragover",e=>{const c=e.target.closest&&e.target.closest('[data-act="col"]');if(c){e.preventDefault();c.classList.add("drop")}});
+document.addEventListener("dragleave",e=>{const c=e.target.closest&&e.target.closest('[data-act="col"]');if(c)c.classList.remove("drop")});
+document.addEventListener("drop",e=>{const c=e.target.closest&&e.target.closest('[data-act="col"]');if(!c||SEL===null)return;e.preventDefault();c.classList.remove("drop");c.click()});
+
+/* slot machine */
+function spin(){const keys=["who","did","why"],reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let n=0;
+ const pick=k=>REELS[k][Math.floor(Math.random()*REELS[k].length)];
+ const fin=()=>{keys.forEach((k,i)=>{const v=pick(k);S.w["r"+i]=v;const r=$("#r"+i);r.classList.remove("spin");r.querySelector("span").textContent=v});save()};
+ if(reduce){fin();return}
+ const iv=setInterval(()=>{keys.forEach((k,i)=>{const r=$("#r"+i);r.classList.add("spin");r.querySelector("span").textContent=pick(k)});if(++n>12){clearInterval(iv);fin()}},70)}
+
+/* sign in */
+$("#signform").addEventListener("submit",e=>{e.preventDefault();S.name=$("#pname").value.trim();S.cls=$("#pclass").value.trim();save();status();if(!S.name){toast("Please type your name first.");return}toast(`Welcome to the newsroom, ${S.name}!`);location.hash="press"});
+
+/* ================= EXIT RANK ================= */
+function showRank(){const s=S.sc.X1;const box=$("#rankbox");if(!s){box.innerHTML="";return}const p=s.first/15;
+ const r=p>=.87?["Editor-in-Chief","You are ready to run the paper. Outstanding!"]:p>=.67?["Sub-editor","Solid work: check the red answers and revise them on the matching page."]:["Cub Reporter","Good start! Go back to the sections with red answers and practise again."];
+ box.innerHTML=`<div class="rank"><div class="r1">${s.first}/15</div><div><h4>Your rank: ${r[0]}</h4><p style="margin:4px 0 0">${r[1]}</p></div></div>`}
+showRank();
+
+/* ================= SCOREBOARD ================= */
+function renderScores(){const t=totals();$("#bigDone").textContent=`${t.d}/${ORDER.length}`;$("#bigFirst").textContent=t.f;$("#bigBest").textContent=t.b;
+ const sec=id=>SECS.find(s=>s.ex.includes(id));
+ $("#sbt").innerHTML=`<thead><tr><th>Section</th><th>Task</th><th>First try</th><th>Best</th><th>Max</th><th>Attempts</th><th>Status</th></tr></thead><tbody>${ORDER.map(id=>{const ex=EX[id],s=S.sc[id],dn=isDone(id);
+ return `<tr><td>${esc(sec(id).nav)}</td><td><a href="#${sec(id).id}">${id} · ${ex.t}</a></td><td class="n">${ex.max?(s?s.first:"–"):""}</td><td class="n">${ex.max?(s?s.best:"–"):""}</td><td class="n">${ex.max||"open task"}</td><td class="n">${ex.max?(s?s.att:0):""}</td><td><span class="stt ${dn?"d":"t"}">${dn?"✓ done":"to do"}</span></td></tr>`}).join("")}</tbody><tfoot><tr><td></td><td>Total</td><td class="n">${t.f}</td><td class="n">${t.b}</td><td class="n">${MAXT}</td><td></td><td>${t.d}/${ORDER.length}</td></tr></tfoot>`}
+
+/* ================= MODAL ================= */
+function ask(title,html,btns){$("#mt").textContent=title;$("#mb").innerHTML=`<p>${html}</p>`;const f=$("#mf");f.innerHTML="";btns.forEach(([l,cls,fn])=>{const b=document.createElement("button");b.className="btn "+cls;b.textContent=l;b.onclick=()=>{$("#modal").classList.remove("on");if(fn)fn()};f.appendChild(b)});$("#modal").classList.add("on");f.querySelector("button").focus()}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#modal").classList.remove("on")});
+
+/* ================= EXPORT (text + PDF) ================= */
+function answerText(id){const ex=EX[id],a=A(id),out=[];
+ const mark=ok=>ok?"correct":"wrong";const g=GRADE[ex.type]&&S.sc[id]?GRADE[ex.type](id,ex):null;
+ if(ex.type==="mc")ex.q.forEach((q,i)=>out.push(`${i+1}. ${q.q}\n   Answer: ${a[i]!==undefined?q.o[a[i]]:"(no answer)"}${g?" – "+mark(g[i]):""}`));
+ if(ex.type==="gap")ex.gaps.forEach((q,i)=>out.push(`${i+1}. ${a[i]||"(empty)"}${g?" – "+mark(g[i]):""}`));
+ if(ex.type==="select")ex.items.forEach((q,i)=>out.push(`${q[0]} ${a[i]!==undefined&&a[i]!==""?ex.opts[a[i]]:"(no answer)"}${g?" – "+mark(g[i]):""}`));
+ if(ex.type==="sort")ex.chips.forEach((c,i)=>out.push(`${c[0]}: ${a[i]==="b"?"broadsheet":a[i]==="t"?"tabloid":"(not placed)"}${g?" – "+mark(g[i]):""}`));
+ if(ex.type==="stress")ex.words.forEach((w,i)=>{const s=w[0].split("|");out.push(`${s.join("")}: ${a[i]!==undefined?s.map((x,j)=>j==a[i]?x.toUpperCase():x).join("·"):"(no answer)"}${g?" – "+mark(g[i]):""}`)});
+ if(ex.type==="rewrite")ex.items.forEach((q,i)=>out.push(`${i+1}. ${q.p}\n   ${a[i]||"(empty)"}${g?" – "+mark(g[i]):""}`));
+ if(ex.type==="pairs")out.push(`Matched ${(a.m||[]).length}/8 · wrong tries ${a.miss||0}`);
+ if(ex.type==="cards")out.push(`Cards turned: ${(S.seen||[]).length} of ${CARDS.length}`);
+ if(ex.type==="open")out.push(S.w.A4||"(empty)");
+ if(ex.type==="warm")ex.starts.forEach((s,i)=>out.push(`${i+1}. ${s.replace(" …","")} ${S.w["E1-"+i]||"(empty)"}`));
+ if(ex.type==="studio"){out.push(`HEADLINE: ${S.w.E2h||""}`,`BYLINE: ${S.w.E2b||""}`,`CAPTION: ${S.w.E2c||""}`,`QUOTE: ${S.w.E2q||""}`,`ARTICLE (${words(S.w.E2t)} words):\n${S.w.E2t||"(empty)"}`,"SELF-ASSESSMENT (1–4):");RUBRIC.forEach((r,i)=>out.push(`- ${r}: ${S.w["E2r"+i]||"–"}`))}
+ if(ex.type==="talk"){const th=THEORIES.find(x=>x.id===S.w.Ft),ro=ROLES.find(x=>x.id===S.w.Fr);out.push(`Theory: ${th?th.n:"–"} · Role: ${ro?ro.n:"–"}`,`Key sentences:\n${S.w.Fp||"(empty)"}`,`Peer review of: ${S.w.Fn||"–"}`);PEER.forEach((p,i)=>out.push(`- ${p}: ${["–","not yet","OK","great"][+(S.w["Fe"+i]||0)]}`));out.push(`Reflection:\n${S.w.Ff||"(empty)"}`)}
+ return out.join("\n")}
+function fullText(){const t=totals();let s=`THE DAILY TRUTH – Unit 3 True enough\nName: ${S.name||"–"}   Class: ${S.cls||"–"}   Date: ${new Date().toLocaleDateString("en-GB")}\nTasks done: ${t.d}/${ORDER.length} · First-try score: ${t.f}/${MAXT} · Best score: ${t.b}/${MAXT}\n`;
+ ORDER.forEach(id=>{const ex=EX[id],sc=S.sc[id];s+=`\n==== ${id} ${ex.t} (${ex.lpd})${ex.max?` – first try ${sc?sc.first:"–"}/${ex.max}, best ${sc?sc.best:"–"}/${ex.max}`:""}\n${answerText(id)}\n`});return s}
+function showText(){ask("Copy my work","",[["Copy to clipboard","red",null],["Close","ghost",null]]);$("#mb").innerHTML=`<p>Copy this text and paste it into a document or e-mail for your teacher.</p><textarea id="alltxt" style="min-height:300px" readonly>${esc(fullText())}</textarea>`;
+ const cb=$("#mf button");cb.onclick=async()=>{try{await navigator.clipboard.writeText(fullText());toast("Copied!")}catch(e){const ta=$("#alltxt");ta.focus();ta.select();toast("Select all and copy with Ctrl+C / Cmd+C.")}}}
+
+const pdfs=s=>String(s??"").replace(/[’‘´`]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[·•]/g,"-").replace(/→/g,"->").replace(/←/g,"<-").replace(/✓/g,"v").replace(/★/g,"*").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF€]/g,"");
+const DLP=(window.claude&&typeof window.claude.use==="function")?window.claude.use("downloads").catch(()=>null):Promise.resolve(null);
+async function exportPdf(btn){
+ if(!S.name){toast("Type your name on the front page first.");location.hash="front";return}
+ if(!window.jspdf){toast("The PDF tool is still loading. Try again in a few seconds, or use “Copy my work as text”.");return}
+ btn.disabled=true;
+ try{
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"}),L=16,W=178;let y=20;
+ const nl=h=>{if(y+h>284){doc.addPage();y=18}};
+ const P=(t,o={})=>{const sz=o.size||10.5;doc.setFont(o.font||"times",o.bold?"bold":(o.it?"italic":"normal"));doc.setFontSize(sz);doc.setTextColor(...(o.color||[20,20,20]));doc.splitTextToSize(pdfs(t),o.w||W).forEach(l=>{nl(sz*.45);doc.text(l,o.x||L,y);y+=sz*.45});y+=(o.gap??1.6)};
+ const rule=(w=.6)=>{nl(3);doc.setDrawColor(20,20,20);doc.setLineWidth(w);doc.line(L,y,L+W,y);y+=4};
+ doc.setFont("times","bold");doc.setFontSize(30);doc.text("The Daily Truth",105,y,{align:"center"});y+=6;rule(1);
+ P("Unit 3 - True enough - My edition",{size:13,bold:true,font:"helvetica"});
+ const t=totals();P(`Name: ${S.name}     Class: ${S.cls||"-"}     Date: ${new Date().toLocaleDateString("en-GB")}`,{font:"helvetica",size:11});
+ P(`Tasks done: ${t.d}/${ORDER.length}     First-try score: ${t.f}/${MAXT}     Best score: ${t.b}/${MAXT}`,{font:"helvetica",size:11,bold:true});rule(.3);
+ P("Score list",{size:12,bold:true,font:"helvetica"});
+ ORDER.forEach(id=>{const ex=EX[id],sc=S.sc[id];nl(6);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(20,20,20);
+  doc.text(pdfs(`${id}  ${ex.t}`).slice(0,70),L,y);doc.text(ex.max?`first ${sc?sc.first:"-"} / best ${sc?sc.best:"-"} / max ${ex.max}`:"open task",L+122,y);doc.text(isDone(id)?"done":"to do",L+168,y);y+=4.6});
+ y+=2;rule(.3);
+ ORDER.forEach(id=>{const ex=EX[id],sc=S.sc[id];nl(14);y+=2;P(`${id}  ${ex.t}`,{size:12.5,bold:true,font:"helvetica",gap:.6});
+  P(`${ex.lpd}${ex.max?`   |   first try ${sc?sc.first:"-"}/${ex.max}   best ${sc?sc.best:"-"}/${ex.max}`:""}`,{size:9,font:"helvetica",color:[110,105,95],gap:1.4});
+  answerText(id).split("\n").forEach(line=>{const wrong=/ – wrong$/.test(line);P(line,{size:10.5,color:wrong?[190,20,25]:[20,20,20],gap:.5})});y+=2});
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(120,120,120);doc.text(pdfs(`The Daily Truth - ${S.name} - page ${i} of ${n}`),105,292,{align:"center"})}
+ const buf=doc.output("arraybuffer");const fname=`Daily Truth Unit 3 - ${S.name.replace(/[^A-Za-zÀ-ÿ0-9 _.-]/g,"")}.pdf`;
+ const dl=await Promise.race([DLP,new Promise(r=>setTimeout(()=>r(null),4000))]);
+ if(!dl){ask("Download not available here","Your browser view can’t save files. Open this page in a normal browser window to download the PDF, or copy your work as text instead.",[["Copy my work as text","red",showText],["Close","ghost",null]]);return}
+ try{await dl.save({filename:fname,data:buf});toast("Your PDF is ready. Hand it in to your teacher!")}
+ catch(err){const c=err&&err.code;if(c==="declined")toast("Download cancelled.");else if(c==="rate_limited")toast("Please wait a moment and try again.");else ask("Download didn’t work","This view can’t save the file. Try a laptop or another browser, or copy your work as text.",[["Copy my work as text","red",showText],["Close","ghost",null]])}
+ }catch(e){toast("Something went wrong while making the PDF. Use “Copy my work as text”.")}
+ finally{btn.disabled=false}}
+
+/* ================= TEACHER ================= */
+const cyrb=(str,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const TH=6041278011595510;
+$("#tform").addEventListener("submit",e=>{e.preventDefault();if(cyrb($("#tpw").value.trim())===TH){$("#tlock").hidden=true;$("#tkey").hidden=false;renderKey();$("#tpw").value=""}else{$("#tmsg").textContent="Wrong password."}});
+function renderKey(){const li=a=>`<li>${a}</li>`;const k=[];
+ ORDER.forEach(id=>{const ex=EX[id];let body="";
+  if(ex.type==="mc")body=ex.q.map(q=>li(`${q.q} → <b>${q.o[q.a]}</b>`)).join("");
+  if(ex.type==="gap")body=ex.gaps.map((g,i)=>li(`<b>${g.join(" / ")}</b>`)).join("");
+  if(ex.type==="select")body=ex.items.map(it=>li(`${it[0]} <b>${ex.opts[it[1]]}</b>`)).join("");
+  if(ex.type==="sort")body=ex.chips.map(c=>li(`${c[0]} → <b>${c[1]==="b"?"broadsheet":"tabloid"}</b>`)).join("");
+  if(ex.type==="stress")body=ex.words.map(w=>li(`<b>${w[0].split("|").map((s,j)=>j===w[1]?s.toUpperCase():s).join("·")}</b>`)).join("");
+  if(ex.type==="rewrite")body=ex.items.map(it=>li(`${it.p} → <b>${it.m}</b>`)).join("");
+  if(ex.type==="pairs")body=ex.pairs.map(p=>li(`${p[0]} → <b>${p[1]}</b>`)).join("");
+  if(!body)body=li({A4:"Open answer. Look for 3+ unit words and two reasons. Typically HLN / Het Nieuwsblad ≈ popular press, De Standaard / De Morgen ≈ quality press; all Flemish dailies print in a compact format.",B1:"Self-study; done when all cards are turned.",E1:"Open. Any correct purpose / reason structure.",E2:"Assess with your writing rubric (LPD 3, 4+, 8, 9). The PDF contains the article, the live checklist data and the pupil’s self-assessment.",F1:"Assess the talk show live (LPD 5). Prep notes, peer review and reflection are in the PDF."}[id]||"");
+  k.push(`<div class="kx"><h4>${id} · ${ex.t} <span class="lpd">${ex.lpd}</span></h4><ol>${body}</ol></div>`)});
+ $("#tkey").innerHTML=`<div class="key"><div class="kx"><h4>Notes for the teacher</h4><ol style="columns:1">
+ <li>Total auto-scored points: <b>${MAXT}</b>. The scoreboard keeps the <b>first try</b> (for evaluation) and the <b>best</b> score (for learning). The exit quiz can be submitted once.</li>
+ <li>Pupils’ work lives in their own browser only. Ask them to hand in the PDF from the Scoreboard page (or the copied text if downloads are blocked on their device).</li>
+ <li>C6 and P4 accept the usual correct variants. If a correct but unusual sentence is marked wrong, the PDF shows the pupil’s sentence so you can correct it by hand.</li>
+ <li>Speaking: only harmless or science-denial theories are offered on purpose. The antisemitic and health-related levels of the conspiracy chart are left out.</li>
+ <li>Not covered by this app: LPD 7 (literature). LPD 10 is practised in B1, B4, D and F.</li>
+ <li>The password lock only stops a quick look. Answers are stored in the page, so a pupil who knows how to read web code could find them.</li></ol></div>${k.join("")}</div>`}
+
+/* ================= START ================= */
+route();status();
+}
+</script>
+</body>
+</html>

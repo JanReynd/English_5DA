@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10293d">
+  <title>12 Tenses · WWI English Workshop</title>
+  <style>
+    :root {
+      --navy: #10293d;
+      --navy-2: #193a50;
+      --teal: #138c8e;
+      --teal-dark: #087174;
+      --aqua: #dff4f2;
+      --aqua-line: #75d4d0;
+      --coral: #ee756d;
+      --gold: #e5ad56;
+      --paper: #f3f6f4;
+      --white: #fff;
+      --ink: #183247;
+      --muted: #607685;
+      --line: #dbe5e4;
+      --success: #177b5a;
+      --danger: #b4443e;
+      --shadow: 0 16px 40px rgba(16, 41, 61, .08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--teal-dark); }
+    .skip-link {
+      position: absolute; left: -999px; top: 8px; z-index: 99;
+      padding: 10px 14px; background: white; border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; }
+    .site-header {
+      background: var(--navy);
+      color: white;
+      padding: 16px max(22px, calc((100vw - 1180px) / 2));
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 235px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 13px;
+      display: grid; place-items: center;
+      background: var(--aqua-line); color: var(--navy);
+      font-weight: 900; letter-spacing: -1px; font-size: 18px;
+    }
+    .brand-name { font-weight: 800; letter-spacing: .01em; line-height: 1.15; }
+    .brand-sub { color: #b8cbd4; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; margin-top: 4px; }
+    .main-nav { display: flex; align-items: center; gap: 8px; }
+    .nav-button {
+      border: 1px solid transparent;
+      color: #d7e3e8; background: transparent;
+      border-radius: 999px; padding: 10px 15px;
+      font-size: 14px; font-weight: 700;
+      transition: .18s ease;
+    }
+    .nav-button:hover { background: rgba(255,255,255,.1); color: white; }
+    .nav-button.active { background: white; color: var(--navy); }
+    .container { max-width: 1180px; padding: 0 22px; margin: 0 auto; }
+    .view { display: none; padding: 32px 0 70px; }
+    .view.active { display: block; }
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--navy);
+      color: white; border-radius: 27px;
+      padding: clamp(26px, 5vw, 55px);
+      box-shadow: var(--shadow);
+      display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, .8fr);
+      gap: 34px; align-items: center;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 350px; height: 350px;
+      border: 1px solid rgba(117,212,208,.3); border-radius: 50%;
+      right: -130px; bottom: -225px; box-shadow: 0 0 0 32px rgba(117,212,208,.04), 0 0 0 65px rgba(117,212,208,.04);
+    }
+    .eyebrow { color: #92dfda; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { margin: 10px 0 13px; font-size: clamp(32px, 5vw, 52px); letter-spacing: -.045em; line-height: 1.05; }
+    .hero p { color: #c3d4dc; font-size: 16px; max-width: 660px; margin-bottom: 23px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 11px; padding: 11px 16px;
+      background: var(--teal); color: white; font-weight: 800; font-size: 14px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .button:hover { transform: translateY(-1px); background: var(--teal-dark); }
+    .button.secondary { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: white; }
+    .button.secondary:hover { background: rgba(255,255,255,.17); }
+    .button.light { background: #e7f5f3; color: var(--navy); }
+    .button.light:hover { background: #d4eeeb; }
+    .button.outline { color: var(--navy); background: transparent; border: 1px solid var(--line); }
+    .button.outline:hover { background: white; }
+    .hero-stats { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat {
+      min-height: 100px; padding: 17px; border-radius: 16px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    }
+    .stat strong { display: block; font-size: 31px; color: #91e0dc; line-height: 1; }
+    .stat span { display: block; color: #c5d5dc; font-size: 12px; margin-top: 9px; }
+    .section { margin-top: 36px; }
+    .section-heading {
+      display: flex; align-items: end; justify-content: space-between; gap: 20px;
+      margin: 0 0 18px;
+    }
+    .section-heading h2 { font-size: clamp(23px, 3vw, 30px); margin: 0; letter-spacing: -.03em; }
+    .section-heading p { color: var(--muted); margin: 5px 0 0; font-size: 14px; }
+    .small-label { font-size: 11px; color: var(--teal-dark); font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .matrix-wrap {
+      border-radius: 20px; background: white; overflow-x: auto;
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .tense-matrix { min-width: 930px; }
+    .matrix-head, .tense-row {
+      display: grid; grid-template-columns: 122px repeat(3, minmax(245px, 1fr));
+    }
+    .matrix-head { background: #f3fbfa; color: var(--navy); }
+    .matrix-head > div {
+      padding: 16px 18px; border-bottom: 1px solid var(--aqua-line);
+      border-right: 1px solid var(--aqua-line);
+      font-size: 13px; font-weight: 900; letter-spacing: .13em; text-align: center;
+    }
+    .matrix-head > div:first-child { color: var(--muted); text-align: left; letter-spacing: .05em; }
+    .matrix-head > div:last-child { border-right: 0; }
+    .tense-row { border-bottom: 1px solid var(--aqua-line); }
+    .tense-row:last-child { border-bottom: 0; }
+    .row-label {
+      padding: 18px 14px; background: #f3fbfa; border-right: 1px solid var(--aqua-line);
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+      color: var(--navy); font-size: 13px; font-weight: 900;
+    }
+    .row-label .row-number { color: var(--teal); font-size: 10px; letter-spacing: .12em; }
+    .tense-card { padding: 18px 19px; border-right: 1px solid var(--aqua-line); }
+    .tense-card:last-child { border-right: 0; }
+    .tense-card-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .tense-card h3 { font-size: 17px; margin: 0 0 7px; line-height: 1.25; }
+    .time-tag {
+      font-size: 10px; letter-spacing: .08em; color: var(--teal-dark);
+      background: var(--aqua); border-radius: 999px; padding: 4px 7px; font-weight: 900;
+    }
+    .formula { color: var(--coral); font-weight: 850; font-size: 14px; line-height: 1.35; }
+    .timeline { width: 100%; height: 38px; display: block; margin: 9px 0 6px; }
+    .timeline-labels { display: flex; justify-content: space-between; color: #8a9aa3; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; margin-top: -8px; }
+    .use-text { color: #314e60; font-size: 12px; margin: 11px 0 8px; min-height: 38px; }
+    .example { color: #536c7c; font-size: 12px; border-left: 2px solid var(--coral); padding-left: 9px; margin: 0; }
+    details.more-forms { margin-top: 11px; border-top: 1px solid #edf1f0; padding-top: 8px; }
+    details.more-forms summary { font-size: 11px; font-weight: 800; color: var(--teal-dark); cursor: pointer; }
+    .form-detail { display: grid; gap: 4px; margin-top: 7px; color: var(--muted); font-size: 11px; }
+    .form-detail b { color: var(--ink); }
+    .note-card {
+      background: white; border: 1px solid var(--line); border-radius: 17px;
+      padding: 20px 22px; box-shadow: 0 8px 22px rgba(16,41,61,.04);
+    }
+    .note-card h3 { margin-bottom: 7px; font-size: 17px; }
+    .note-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .reference-grid a { font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .compact-hero { padding: 29px 34px; grid-template-columns: 1fr auto; }
+    .compact-hero h1 { font-size: clamp(29px, 4vw, 41px); }
+    .compact-hero p { margin-bottom: 0; max-width: 760px; }
+    .hero-icon {
+      width: 76px; height: 76px; border-radius: 22px; background: rgba(117,212,208,.15);
+      border: 1px solid rgba(117,212,208,.35); display: grid; place-items: center;
+      color: #91e0dc; font-size: 34px; font-weight: 900;
+    }
+    .practice-layout { display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 20px; align-items: start; }
+    .mode-list { display: grid; gap: 8px; }
+    .mode-button {
+      width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between;
+      background: white; border: 1px solid var(--line); border-radius: 13px;
+      padding: 12px 13px; color: var(--ink); font-weight: 800; font-size: 13px;
+    }
+    .mode-button span:last-child { color: var(--muted); font-size: 11px; }
+    .mode-button.active { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(19,140,142,.1); background: #f5fcfb; }
+    .round-controls {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin: 0 0 18px;
+    }
+    .round-label {
+      color: var(--muted); font-size: 10px; font-weight: 900;
+      letter-spacing: .12em; text-transform: uppercase; margin-right: 3px;
+    }
+    .round-button {
+      border: 1px solid var(--line); background: white; color: var(--ink);
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 850;
+    }
+    .round-button:hover { border-color: var(--teal); }
+    .round-button.active { background: var(--navy); color: white; border-color: var(--navy); }
+    .practice-card {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: var(--shadow); padding: clamp(20px, 4vw, 34px); min-height: 365px;
+    }
+    .practice-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .pill { padding: 5px 10px; border-radius: 999px; background: var(--aqua); color: var(--teal-dark); font-size: 11px; font-weight: 900; }
+    .score-text { color: var(--muted); font-size: 12px; font-weight: 800; }
+    .progress-track { height: 6px; border-radius: 999px; background: #e9efed; overflow: hidden; margin-bottom: 23px; }
+    .progress-fill { height: 100%; background: var(--teal); transition: width .2s ease; }
+    .question-kicker { color: var(--coral); font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; }
+    .question-title { font-size: clamp(20px, 3vw, 27px); line-height: 1.3; letter-spacing: -.02em; margin: 6px 0 10px; }
+    .question-help { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .option-button {
+      text-align: left; padding: 12px 14px; border: 1px solid var(--line);
+      border-radius: 12px; background: white; color: var(--ink); font-weight: 700; font-size: 14px;
+    }
+    .option-button:hover { border-color: var(--teal); background: #f8fcfb; }
+    .option-button.selected { border-color: var(--teal); background: #eaf8f6; box-shadow: 0 0 0 2px rgba(19,140,142,.12); }
+    .answer-input {
+      width: 100%; border: 1px solid #bdcdce; border-radius: 12px; padding: 13px 14px;
+      background: #fbfdfc; color: var(--ink); outline: none;
+    }
+    .answer-input:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(19,140,142,.13); }
+    .practice-actions { display: flex; align-items: center; gap: 9px; margin-top: 20px; flex-wrap: wrap; }
+    .feedback {
+      border-radius: 12px; padding: 12px 14px; margin-top: 16px;
+      font-size: 13px; border: 1px solid transparent;
+    }
+    .feedback.correct { color: var(--success); background: #eaf7ef; border-color: #c4e5d0; }
+    .feedback.incorrect { color: var(--danger); background: #fff1ef; border-color: #f1d0cb; }
+    .feedback strong { display: block; margin-bottom: 3px; }
+    .result-panel { text-align: center; padding: 28px 14px; }
+    .result-mark { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: var(--aqua); color: var(--teal-dark); font-size: 30px; font-weight: 900; margin: 0 auto 16px; }
+    .result-panel h2 { margin-bottom: 5px; font-size: 28px; }
+    .result-panel p { color: var(--muted); }
+    .match-list { display: grid; gap: 10px; }
+    .match-row { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(220px,.8fr); align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .match-row label { font-size: 13px; font-weight: 700; }
+    .match-row select { width: 100%; border: 1px solid #bdcdce; border-radius: 9px; padding: 10px; background: white; color: var(--ink); }
+    .match-row.correct { background: #f2fbf5; border-color: #b9dec7; }
+    .match-row.incorrect { background: #fff8f6; border-color: #eed0ca; }
+    .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .committee {
+      border: 1px solid var(--line); background: white; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 8px 22px rgba(16,41,61,.04);
+    }
+    .committee-head { padding: 17px 18px; background: #edf8f6; border-bottom: 1px solid var(--aqua-line); }
+    .committee-head .small-label { display: block; margin-bottom: 3px; }
+    .committee-head h3 { margin: 0; font-size: 18px; }
+    .committee-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .role-list { padding: 10px; display: grid; gap: 7px; }
+    .role-card { border: 1px solid #e5eceb; border-radius: 11px; background: white; overflow: hidden; }
+    .role-card[open] { border-color: #addbd7; background: #fcfefe; }
+    .role-card summary {
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 11px; cursor: pointer; font-size: 12px; font-weight: 850;
+    }
+    .role-card summary::-webkit-details-marker { display: none; }
+    .role-card summary::after { content: "+"; color: var(--teal); font-size: 18px; line-height: 1; }
+    .role-card[open] summary::after { content: "−"; }
+    .role-tense { color: var(--teal-dark); background: var(--aqua); border-radius: 999px; padding: 3px 7px; font-size: 9px; letter-spacing: .02em; }
+    .role-content { border-top: 1px solid #e8f0ef; padding: 10px 11px 12px; color: var(--muted); font-size: 11px; }
+    .role-content p { margin: 0 0 7px; }
+    .role-content p:last-child { margin-bottom: 0; }
+    .role-content b { color: var(--ink); }
+    .game-tools { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,.65fr); gap: 16px; margin-top: 18px; }
+    .phase-list { display: grid; gap: 8px; }
+    .phase {
+      display: grid; grid-template-columns: 38px minmax(0,1fr) auto; gap: 11px; align-items: center;
+      background: white; border: 1px solid var(--line); border-radius: 13px; padding: 12px;
+    }
+    .phase-number { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--navy); color: white; font-size: 12px; font-weight: 900; }
+    .phase strong { display: block; font-size: 13px; }
+    .phase span { display: block; font-size: 11px; color: var(--muted); }
+    .phase .button { padding: 8px 10px; font-size: 11px; white-space: nowrap; }
+    .timer-card { background: var(--navy); color: white; border-radius: 18px; padding: 20px; box-shadow: var(--shadow); }
+    .timer-card .small-label { color: #92dfda; }
+    .timer-card h3 { margin: 5px 0 0; font-size: 17px; }
+    .timer-display { font-variant-numeric: tabular-nums; font-size: 52px; font-weight: 850; letter-spacing: -.04em; line-height: 1.2; margin: 13px 0; }
+    .timer-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .timer-actions .button { padding: 8px 11px; font-size: 12px; }
+    .timer-note { font-size: 11px; color: #c1d3dc; margin: 11px 0 0; }
+    .briefing-check { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 16px; }
+    .briefing-check h3 { margin-bottom: 8px; }
+    .briefing-check ul { padding-left: 19px; color: var(--muted); font-size: 13px; margin: 0; }
+    .briefing-check li { padding: 3px 0; }
+    .history-note { background: #fff8eb; border: 1px solid #f0dfbf; border-radius: 14px; padding: 13px 15px; color: #765922; font-size: 12px; margin-top: 16px; }
+    .footer { border-top: 1px solid var(--line); padding: 18px 22px 28px; color: var(--muted); font-size: 11px; text-align: center; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--navy); color: white; border-radius: 10px; padding: 10px 14px; font-size: 12px; transition: .2s; z-index: 20; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 860px) {
+      .site-header { align-items: flex-start; flex-direction: column; gap: 12px; padding-top: 13px; padding-bottom: 13px; }
+      .main-nav { width: 100%; overflow-x: auto; }
+      .nav-button { white-space: nowrap; }
+      .game-grid { grid-template-columns: 1fr; }
+      .role-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 700px) {
+      .container { padding: 0 14px; }
+      .view { padding-top: 18px; }
+      .hero { grid-template-columns: 1fr; gap: 22px; border-radius: 20px; }
+      .hero-stats { max-width: 420px; }
+      .compact-hero { grid-template-columns: 1fr; }
+      .hero-icon { display: none; }
+      .practice-layout { grid-template-columns: 1fr; }
+      .mode-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .mode-button { font-size: 11px; padding: 10px; }
+      .options { grid-template-columns: 1fr; }
+      .reference-grid { grid-template-columns: 1fr; }
+      .game-tools { grid-template-columns: 1fr; }
+      .role-list { grid-template-columns: 1fr; }
+      .phase { grid-template-columns: 34px minmax(0,1fr); }
+      .phase .button { grid-column: 2; justify-self: start; }
+      .match-row { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: white; }
+      .site-header, .hero-actions, .game-tools, .footer, .skip-link, .nav-button, .history-note { display: none !important; }
+      .view { display: block !important; padding: 0; }
+      #view-map, #view-practice { display: none !important; }
+      #view-game .container { max-width: none; padding: 0; }
+      #view-game .hero { box-shadow: none; border-radius: 0; padding: 12px; }
+      #view-game .hero::after { display: none; }
+      #view-game .section { margin-top: 12px; }
+      .committee { box-shadow: none; break-inside: avoid; }
+      .game-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .role-list { grid-template-columns: 1fr; padding: 6px; gap: 4px; }
+      .role-card:not([open]) .role-content { display: block; }
+      .role-card summary { padding: 5px; }
+      .role-content { display: block; padding: 5px; }
+      .role-tense { display: none; }
+      .committee-head { padding: 9px; }
+      .committee-head h3 { font-size: 13px; }
+      .role-content, .role-card summary { font-size: 9px; }
+    }
+  </style>
+<style>@media print{#course-return{display:none!important}}#course-return{position:relative;text-align:left;background:#192f81;padding:7px 4%;font:600 14px/1.5 "Segoe UI",Arial,sans-serif}#course-return a{color:white;text-decoration:underline;text-underline-offset:3px}</style></head>
+<body><div id="course-return"><a href="index.html#semester-2">English · Year 5 · Back to overview</a></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">12</div>
+      <div>
+        <div class="brand-name">WWI English Workshop</div>
+        <div class="brand-sub">Grammar · Communication · History</div>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-button active" data-view="map">Tense map</button>
+      <button class="nav-button" data-view="practice">Practice</button>
+      <button class="nav-button" data-view="game">Speaking game</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="view active" id="view-map" aria-labelledby="map-title">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">A visual guide to English verb forms</div>
+          <h1 id="map-title">12 tenses.<br>One clear map.</h1>
+          <p>See how time and aspect work together. Explore the forms, follow the timelines, then practise with a World War I classroom scenario.</p>
+          <div class="hero-actions">
+            <button class="button" data-go="practice">Start practising <span aria-hidden="true">→</span></button>
+            <button class="button secondary" data-go="game">Open the speaking game</button>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Guide overview">
+          <div class="stat"><strong>12</strong><span>verb forms in the map</span></div>
+          <div class="stat"><strong>3 × 4</strong><span>time columns × aspects</span></div>
+          <div class="stat"><strong>4</strong><span>interactive practice modes</span></div>
+          <div class="stat"><strong>18</strong><span>speaking roles for the class</span></div>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="grid-title">
+        <div class="section-heading">
+          <div>
+            <div class="small-label">Time × aspect</div>
+            <h2 id="grid-title">The 12-form tense map</h2>
+            <p>Each cell gives you the formation, a main use, an example and a timeline.</p>
+          </div>
+          <span class="pill">Tap “More forms” for negatives and questions</span>
+        </div>
+        <div class="matrix-wrap">
+          <div class="tense-matrix" id="tenseMatrix" aria-label="Twelve tense forms arranged by time and aspect"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <div class="small-label">Remember</div>
+            <h2>Read the timeline</h2>
+            <p>The marker shows when the action happens or how long it continues.</p>
+          </div>
+        </div>
+        <div class="note-card">
+          <h3>Past · Now · Future</h3>
+          <p>Simple forms focus on habits, facts or events. Continuous forms show an action in progress. Perfect forms connect an action to a later reference point. Perfect continuous forms highlight duration up to that reference point.</p>
+        </div>
+      </section>
+
+      <section class="section" id="references">
+        <div class="section-heading">
+          <div>
+            <div class="small-label">Further reading</div>
+            <h2>Grammar references</h2>
+            <p>Use these references for extra examples and explanations.</p>
+          </div>
+        </div>
+        <div class="reference-grid">
+          <div class="note-card">
+            <h3><a href="https://dictionary.cambridge.org/grammar/british-grammar/English" target="_blank" rel="noopener noreferrer">Cambridge Dictionary · English Grammar Today</a></h3>
+            <p>Browse the verb and tense sections, including future forms.</p>
+          </div>
+          <div class="note-card">
+            <h3><a href="https://learnenglish.britishcouncil.org/grammar/english-grammar-reference" target="_blank" rel="noopener noreferrer">British Council · English Grammar Reference</a></h3>
+            <p>Review grammar explanations and practise with additional examples.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-practice" aria-labelledby="practice-title">
+      <div class="hero compact-hero">
+        <div>
+          <div class="eyebrow">Check your understanding</div>
+          <h1 id="practice-title">Practice the forms</h1>
+          <p>Choose an activity. Answer one item at a time and read the explanation before moving on.</p>
+        </div>
+        <div class="hero-icon" aria-hidden="true">✎</div>
+      </div>
+      <section class="section practice-layout" aria-label="Practice activities">
+        <aside>
+          <div class="small-label" style="margin:0 0 9px 3px">Choose a mode</div>
+          <div class="mode-list" id="modeList">
+            <button class="mode-button active" data-mode="mcq"><span>Multiple choice</span><span>3 rounds</span></button>
+            <button class="mode-button" data-mode="gap"><span>Gap fill</span><span>3 rounds</span></button>
+            <button class="mode-button" data-mode="error"><span>Fix the error</span><span>3 rounds</span></button>
+            <button class="mode-button" data-mode="match"><span>Tense match</span><span>3 rounds</span></button>
+          </div>
+        </aside>
+        <div class="practice-card" id="practicePanel" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-game" aria-labelledby="game-title">
+      <div class="hero compact-hero">
+        <div>
+          <div class="eyebrow">Speaking mission · 18 pupils</div>
+          <h1 id="game-title">The Ypres Relief Council</h1>
+          <p>Work as a village council, field hospital or relief team. Exchange information and agree on a practical plan to support people in a fictional Belgian town during the First World War.</p>
+        </div>
+        <div class="hero-icon" aria-hidden="true">✦</div>
+      </div>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <div class="small-label">Assign one role to each pupil</div>
+            <h2>18 role cards</h2>
+            <p>Open a role to see the information, priority and required tense prompt. Every pupil has a speaking mission.</p>
+          </div>
+          <button class="button outline" id="printRoles">Print role cards</button>
+        </div>
+        <div class="game-grid" id="roleGroups"></div>
+        <div class="history-note"><strong>Classroom scenario:</strong> The town, people and emergency details are fictional. The activity practises respectful reporting, cooperation and relief planning; it does not reenact combat.</div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <div class="small-label">Suggested timing · 30 minutes</div>
+            <h2>How the council works</h2>
+            <p>Every pupil reports, exchanges information and contributes to the final plan.</p>
+          </div>
+        </div>
+        <div class="game-tools">
+          <div class="phase-list">
+            <div class="phase"><div class="phase-number">1</div><div><strong>Prepare · 4 min</strong><span>Read your role. Plan what to report and one question to ask.</span></div><button class="button light set-timer" data-seconds="240">Set timer</button></div>
+            <div class="phase"><div class="phase-number">2</div><div><strong>Committee briefing · 6 min</strong><span>All six members share their information and ask a follow-up question.</span></div><button class="button light set-timer" data-seconds="360">Set timer</button></div>
+            <div class="phase"><div class="phase-number">3</div><div><strong>Cross-team exchange · 8 min</strong><span>Meet in pairs with pupils from another committee. Trade useful information.</span></div><button class="button light set-timer" data-seconds="480">Set timer</button></div>
+            <div class="phase"><div class="phase-number">4</div><div><strong>Plan together · 7 min</strong><span>Return to your committee and agree on practical relief actions.</span></div><button class="button light set-timer" data-seconds="420">Set timer</button></div>
+            <div class="phase"><div class="phase-number">5</div><div><strong>Final council report · 5 min</strong><span>Each pupil adds one line to the class plan. Explain what, who, where and when.</span></div><button class="button light set-timer" data-seconds="300">Set timer</button></div>
+          </div>
+          <aside class="timer-card" aria-label="Class timer">
+            <div class="small-label">Class timer</div>
+            <h3 id="timerLabel">Set a phase above</h3>
+            <div class="timer-display" id="timerDisplay" aria-live="polite">04:00</div>
+            <div class="timer-actions">
+              <button class="button" id="timerStart">Start</button>
+              <button class="button secondary" id="timerPause">Pause</button>
+              <button class="button secondary" id="timerReset">Reset</button>
+            </div>
+            <p class="timer-note">The timer runs in this browser tab. It does not record pupil answers.</p>
+          </aside>
+        </div>
+        <div class="briefing-check">
+          <h3>Final plan checklist</h3>
+          <ul>
+            <li>State the immediate needs reported by the three committees.</li>
+            <li>Name at least three actions, with a person or team responsible for each.</li>
+            <li>Use your assigned tense accurately, then add another tense where it fits naturally.</li>
+            <li>Ask for clarification, respond to a suggestion and explain one priority.</li>
+          </ul>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="footer">WWI English Workshop · One self-contained classroom file · No accounts or tracking</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    var tenses = [
+      {id:"past-simple",time:"Past",aspect:"Simple",form:"Subject + past form (V2)",negative:"Subject + did not + base verb",question:"Did + subject + base verb?",use:"A completed past event or a past habit.",example:"The messenger delivered the note at dawn.",timeline:"pastDot"},
+      {id:"present-simple",time:"Present",aspect:"Simple",form:"Subject + base verb (add -s/-es for he/she/it)",negative:"Subject + do/does not + base verb",question:"Do/Does + subject + base verb?",use:"Habits, repeated actions and facts; also timetables.",example:"The clinic opens at eight every morning.",timeline:"presentRepeat"},
+      {id:"future-simple",time:"Future",aspect:"Simple",form:"Subject + will + base verb",negative:"Subject + will not + base verb",question:"Will + subject + base verb?",use:"A future prediction, promise or decision.",example:"We will send the supplies after lunch.",timeline:"futureDot"},
+      {id:"past-continuous",time:"Past",aspect:"Continuous",form:"Subject + was/were + verb-ing",negative:"Subject + was/were not + verb-ing",question:"Was/Were + subject + verb-ing?",use:"An action in progress at a past moment; often background to another event.",example:"The nurse was treating a patient when the lights went out.",timeline:"pastBand"},
+      {id:"present-continuous",time:"Present",aspect:"Continuous",form:"Subject + am/is/are + verb-ing",negative:"Subject + am/is/are not + verb-ing",question:"Am/Is/Are + subject + verb-ing?",use:"An action happening now or a temporary situation; also a fixed arrangement.",example:"The volunteers are preparing blankets now.",timeline:"presentDot"},
+      {id:"future-continuous",time:"Future",aspect:"Continuous",form:"Subject + will be + verb-ing",negative:"Subject + will not be + verb-ing",question:"Will + subject + be + verb-ing?",use:"An action that will be in progress at a future time.",example:"At noon, the team will be carrying water to the shelter.",timeline:"futureBand"},
+      {id:"past-perfect",time:"Past",aspect:"Perfect",form:"Subject + had + past participle (V3)",negative:"Subject + had not + past participle",question:"Had + subject + past participle?",use:"An action completed before another past event or past time.",example:"The doctor had left before the road closed.",timeline:"pastPerfect"},
+      {id:"present-perfect",time:"Present",aspect:"Perfect",form:"Subject + have/has + past participle (V3)",negative:"Subject + have/has not + past participle",question:"Have/Has + subject + past participle?",use:"A past action or experience connected to now; the exact finished time is not stated.",example:"We have received three messages so far today.",timeline:"presentPerfect"},
+      {id:"future-perfect",time:"Future",aspect:"Perfect",form:"Subject + will have + past participle (V3)",negative:"Subject + will not have + past participle",question:"Will + subject + have + past participle?",use:"An action that will be complete before a future time or event.",example:"By six o’clock, we will have moved the patients to safety.",timeline:"futurePerfect"},
+      {id:"past-perfect-continuous",time:"Past",aspect:"Perfect Continuous",form:"Subject + had been + verb-ing",negative:"Subject + had not been + verb-ing",question:"Had + subject + been + verb-ing?",use:"The duration of an activity up to a point in the past.",example:"The villagers had been waiting for an hour before the train came.",timeline:"pastDuration"},
+      {id:"present-perfect-continuous",time:"Present",aspect:"Perfect Continuous",form:"Subject + have/has been + verb-ing",negative:"Subject + have/has not been + verb-ing",question:"Have/Has + subject + been + verb-ing?",use:"An activity that began in the past and continues now, or has a present result; duration is in focus.",example:"The medical team has been working since dawn.",timeline:"presentDuration"},
+      {id:"future-perfect-continuous",time:"Future",aspect:"Perfect Continuous",form:"Subject + will have been + verb-ing",negative:"Subject + will not have been + verb-ing",question:"Will + subject + have been + verb-ing?",use:"The duration of an activity up to a point in the future.",example:"By six o’clock, the team will have been helping families for eight hours.",timeline:"futureDuration"}
+    ];
+
+    var rows = ["Simple","Continuous","Perfect","Perfect Continuous"];
+    var times = ["Past","Present","Future"];
+    var accent = "#168c8e";
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, function(ch) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];
+      });
+    }
+    function timeline(type) {
+      var marks = "";
+      function circle(x, color) { return '<circle cx="' + x + '" cy="18" r="4.5" fill="' + color + '"></circle>'; }
+      function tick(x, color) { return '<line x1="' + x + '" y1="11" x2="' + x + '" y2="25" stroke="' + color + '" stroke-width="3" stroke-linecap="round"></line>'; }
+      function band(x1, x2, color) { return '<rect x="' + x1 + '" y="14" width="' + (x2-x1) + '" height="8" rx="4" fill="' + color + '" opacity=".78"></rect>'; }
+      if (type === "pastDot") marks = circle(62, "#ee756d");
+      if (type === "presentRepeat") marks = circle(55,accent)+circle(80,accent)+circle(105,accent)+circle(130,accent)+circle(155,accent);
+      if (type === "futureDot") marks = circle(174,accent);
+      if (type === "pastBand") marks = band(42,82,"#ee756d")+tick(88,"#ee756d");
+      if (type === "presentDot") marks = circle(112,accent);
+      if (type === "futureBand") marks = band(145,187,accent);
+      if (type === "pastPerfect") marks = circle(46,"#ee756d")+tick(47,"#ee756d")+circle(78,"#ee756d");
+      if (type === "presentPerfect") marks = circle(73,accent)+band(78,112,accent);
+      if (type === "futurePerfect") marks = band(145,174,accent)+tick(178,accent)+circle(190,accent);
+      if (type === "pastDuration") marks = band(26,68,"#ee756d")+tick(76,"#ee756d");
+      if (type === "presentDuration") marks = band(48,112,accent)+tick(112,accent);
+      if (type === "futureDuration") marks = band(135,180,accent)+tick(188,accent);
+      return '<svg class="timeline" viewBox="0 0 220 36" role="img" aria-label="Timeline: past, now and future"><line x1="10" y1="18" x2="210" y2="18" stroke="#c5d2d3" stroke-width="2"></line><path d="M10 18l7-4v8z" fill="#c5d2d3"></path><path d="M210 18l-7-4v8z" fill="#c5d2d3"></path><line x1="112" y1="5" x2="112" y2="30" stroke="#9db0b5" stroke-dasharray="2 3"></line>' + marks + '</svg><div class="timeline-labels"><span>Past</span><span>Now</span><span>Future</span></div>';
+    }
+    function renderTenseMap() {
+      var host = document.getElementById("tenseMatrix");
+      var html = '<div class="matrix-head"><div>ASPECT</div><div>PAST</div><div>PRESENT</div><div>FUTURE</div></div>';
+      rows.forEach(function(row, rowIndex) {
+        html += '<div class="tense-row"><div class="row-label"><span class="row-number">0' + (rowIndex+1) + ' / ASPECT</span><span>' + row + '</span></div>';
+        times.forEach(function(time) {
+          var item = tenses.filter(function(t) { return t.aspect === row && t.time === time; })[0];
+          html += '<article class="tense-card"><div class="tense-card-top"><h3>' + item.time + ' ' + item.aspect + '</h3><span class="time-tag">' + item.time.toUpperCase() + '</span></div><div class="formula">' + esc(item.form) + '</div>' + timeline(item.timeline) + '<p class="use-text">' + esc(item.use) + '</p><p class="example">' + esc(item.example) + '</p><details class="more-forms"><summary>More forms</summary><div class="form-detail"><span><b>Negative:</b> ' + esc(item.negative) + '</span><span><b>Question:</b> ' + esc(item.question) + '</span></div></details></article>';
+        });
+        html += '</div>';
+      });
+      host.innerHTML = html;
+    }
+
+    var mcqItems = [
+      {tense:"Past Simple",question:"Yesterday, the runner ___ the message at dawn.",options:["delivered","delivers","has delivered","had delivered"],answer:0,why:"A finished event with a finished past time (yesterday) takes the past simple."},
+      {tense:"Past Continuous",question:"At six yesterday, the nurse ___ a patient when the lights went out.",options:["treated","was treating","has treated","will treat"],answer:1,why:"The past continuous shows the action in progress when another past event happened."},
+      {tense:"Past Perfect",question:"The driver ___ the supplies before the road closed.",options:["delivered","has delivered","had delivered","will deliver"],answer:2,why:"The delivery happened before another past event, so use had + past participle."},
+      {tense:"Past Perfect Continuous",question:"Before the whistle sounded, the team ___ for hours.",options:["waited","had been waiting","has been waiting","will have been waiting"],answer:1,why:"This focuses on how long the waiting had continued up to a past event."},
+      {tense:"Present Simple",question:"The field hospital ___ civilians every day.",options:["treats","is treating","treated","has treated"],answer:0,why:"Every day signals a repeated action; with a singular subject, add -s."},
+      {tense:"Present Continuous",question:"Listen: the telegraph operator ___ a new message now.",options:["decodes","is decoding","decoded","has decoded"],answer:1,why:"Now signals an action happening at this moment: am/is/are + verb-ing."},
+      {tense:"Present Perfect",question:"We ___ three supply requests so far today.",options:["received","have received","had received","receive"],answer:1,why:"So far today connects completed events to an unfinished time period and the present."},
+      {tense:"Present Perfect Continuous",question:"The medics ___ since dawn and need a break.",options:["worked","have been working","had worked","will work"],answer:1,why:"Since dawn gives the starting point of an activity continuing up to now."},
+      {tense:"Future Simple",question:"I think the train ___ after lunch.",options:["leaves","will leave","left","has left"],answer:1,why:"Will + base verb is used here for a prediction about the future."},
+      {tense:"Future Continuous",question:"At this time tomorrow, the volunteers __ water to the shelters.",options:["carry","will carry","will be carrying","have carried"],answer:2,why:"The action will be in progress at a stated future time: will be + verb-ing."},
+      {tense:"Future Perfect",question:"By six o’clock, the council ___ a route for the ambulance.",options:["will choose","will have chosen","choose","has chosen"],answer:1,why:"By six o’clock sets a future deadline. The route will be chosen before then."},
+      {tense:"Future Perfect Continuous",question:"By noon, the driver ___ supplies for ten hours.",options:["will transport","will have transported","will have been transporting","has been transporting"],answer:2,why:"This emphasizes the duration of the transport activity up to a future time."}
+    ];
+    var gapItems = [
+      {tense:"Past Simple",question:"At dawn yesterday, the signalman ____ an urgent message. (send)",answer:"sent",why:"Yesterday is a finished past time, and send has the irregular past form sent."},
+      {tense:"Past Continuous",question:"While the nurse ____ the patient, the doctor entered. (treat)",answer:"was treating",why:"The treatment was in progress when the doctor entered."},
+      {tense:"Past Perfect",question:"The mayor ____ to the villagers before the relief team arrived. (speak)",answer:"had spoken",why:"The speech happened before the team arrived: had + spoken."},
+      {tense:"Past Perfect Continuous",question:"They ____ for an hour before the train finally came. (wait)",answer:"had been waiting",why:"The waiting continued for a period before a past event."},
+      {tense:"Present Simple",question:"The clinic ____ at eight every morning. (open)",answer:"opens",why:"Every morning describes a routine; clinic is singular, so add -s."},
+      {tense:"Present Continuous",question:"The volunteers ____ blankets at the moment. (prepare)",answer:"are preparing",why:"At the moment signals an action happening now."},
+      {tense:"Present Perfect",question:"We ____ two reports so far this morning. (receive)",answer:"have received",why:"So far this morning connects the completed reports to the present."},
+      {tense:"Present Perfect Continuous",question:"The ambulance team ____ since sunrise. (work)",answer:"has been working",why:"The work started earlier and continues now; the subject is singular."},
+      {tense:"Future Simple",question:"I promise I ____ the boxes to the shelter. (carry)",answer:"will carry",why:"A promise about a future action commonly uses will + base verb."},
+      {tense:"Future Continuous",question:"At four tomorrow, they ____ the supply carts. (load)",answer:"will be loading",why:"The loading will be in progress at a specific future time."},
+      {tense:"Future Perfect",question:"By tonight, the council ____ a safe meeting place. (choose)",answer:"will have chosen",why:"The choice will be complete before the future deadline tonight."},
+      {tense:"Future Perfect Continuous",question:"At six, the doctors ____ the wounded for ten hours. (help)",answer:"will have been helping",why:"This describes the duration of help up to a future time."}
+    ];
+    var errorItems = [
+      {tense:"Past Simple",question:"Correct the sentence: Yesterday, the messenger deliver the letter.",answer:"Yesterday, the messenger delivered the letter.",why:"Use the past form delivered for a finished event yesterday."},
+      {tense:"Past Continuous",question:"Correct the sentence: We was checking the shelter when the siren sounded.",answer:"We were checking the shelter when the siren sounded.",why:"With we, use were + verb-ing."},
+      {tense:"Past Perfect",question:"Correct the sentence: The train had left before we have arrived.",answer:"The train had left before we arrived.",why:"Use past simple for the later event in this past sequence: we arrived."},
+      {tense:"Past Perfect Continuous",question:"Correct the sentence: They had been wait for two hours when help came.",answer:"They had been waiting for two hours when help came.",why:"After had been, use the verb-ing form: waiting."},
+      {tense:"Present Simple",question:"Correct the sentence: The hospital treat wounded people every day.",answer:"The hospital treats wounded people every day.",why:"Hospital is singular, so the present simple verb takes -s."},
+      {tense:"Present Perfect",question:"Correct the sentence: I am writing three letters so far today.",answer:"I have written three letters so far today.",why:"So far today connects the completed letters to now; use have + past participle."},
+      {tense:"Future Continuous",question:"Correct the sentence: At noon tomorrow, we will carry supplies to the clinic.",answer:"At noon tomorrow, we will be carrying supplies to the clinic.",why:"The target meaning is an action in progress at a future time: will be carrying."},
+      {tense:"Future Perfect Continuous",question:"Correct the sentence: By five o’clock, the team will have working for twelve hours.",answer:"By five o’clock, the team will have been working for twelve hours.",why:"Use will have been + verb-ing to emphasize duration up to a future time."}
+    ];
+    var tenseNames = tenses.map(function(t) { return t.time + " " + t.aspect; });
+    var matchItems = [
+      {sentence:"The clinic treats families every morning.",answer:"Present Simple",why:"A repeated routine: every morning."},
+      {sentence:"The volunteers are packing blankets right now.",answer:"Present Continuous",why:"The action is happening now."},
+      {sentence:"The doctor had left before the road closed.",answer:"Past Perfect",why:"Leaving happened before another past event."},
+      {sentence:"The families had been waiting for an hour when help arrived.",answer:"Past Perfect Continuous",why:"It emphasizes duration up to a past event."},
+      {sentence:"We have received three messages so far today.",answer:"Present Perfect",why:"A past result is connected to the unfinished period and present."},
+      {sentence:"At noon, the team will be carrying water to the shelter.",answer:"Future Continuous",why:"The action will be in progress at noon."},
+      {sentence:"By six o’clock, the council will have chosen a route.",answer:"Future Perfect",why:"The choice will be complete before a future deadline."},
+      {sentence:"By six, the team will have been helping for eight hours.",answer:"Future Perfect Continuous",why:"It emphasizes duration up to a future time."}
+    ];
+    var mcqRound2 = [
+      {tense:"Past Simple",question:"Last night, the courier ___ the supplies to the village store.",options:["carried","carries","has carried","had been carrying"],answer:0,why:"Last night is a finished past time, so use the past simple carried."},
+      {tense:"Past Continuous",question:"While the clerk ___ the list, the nurse brought another report.",options:["checked","was checking","has checked","will check"],answer:1,why:"The checking was in progress when the nurse brought the report."},
+      {tense:"Past Perfect",question:"When the families arrived, the shelter ___ already ___.",options:["has / closed","had / closed","was / closing","will have / closed"],answer:1,why:"The shelter closed before the families arrived: had + past participle."},
+      {tense:"Past Perfect Continuous",question:"The crew ___ for two hours before the signal finally arrived.",options:["travelled","had travelled","had been travelling","has been travelling"],answer:2,why:"This emphasizes the duration of travel up to a past event."},
+      {tense:"Present Simple",question:"The council ___ every morning to review the needs of the town.",options:["meet","meets","is meeting","has met"],answer:1,why:"Every morning describes a routine; council is treated as singular here."},
+      {tense:"Present Continuous",question:"The team ___ the station platform right now.",options:["inspects","inspected","is inspecting","has inspected"],answer:2,why:"Right now signals an action happening at this moment."},
+      {tense:"Present Perfect",question:"The volunteers ___ three rooms so far.",options:["prepared","have prepared","had prepared","prepare"],answer:1,why:"So far connects completed work to the present."},
+      {tense:"Present Perfect Continuous",question:"She ___ letters since breakfast.",options:["writes","has written","has been writing","had been writing"],answer:2,why:"Since breakfast gives the starting point of an activity continuing now."},
+      {tense:"Future Simple",question:"I expect the rain ___ soon.",options:["stopped","will stop","is stopping","has stopped"],answer:1,why:"Will + base verb expresses a prediction about the future."},
+      {tense:"Future Continuous",question:"At nine tomorrow, we ___ the equipment onto the cart.",options:["load","will load","will be loading","have loaded"],answer:2,why:"The loading will be in progress at a stated future time."},
+      {tense:"Future Perfect",question:"By dusk, the workers ___ the road.",options:["will repair","will have repaired","repair","have repaired"],answer:1,why:"The repair will be complete before the future deadline at dusk."},
+      {tense:"Future Perfect Continuous",question:"By noon, she ___ for eight hours.",options:["will drive","will have driven","will have been driving","has been driving"],answer:2,why:"This focuses on the duration of the driving up to noon."}
+    ];
+    var mcqRound3 = [
+      {tense:"Past Simple",question:"Two days ago, the villagers ___ a meeting in the school hall.",options:["held","hold","have held","had been holding"],answer:0,why:"Two days ago is a finished past time, so use held."},
+      {tense:"Past Continuous",question:"At midnight, the telegraph operator ___ a message.",options:["decodes","was decoding","has decoded","will decode"],answer:1,why:"At midnight places the action in progress at a past moment."},
+      {tense:"Past Perfect",question:"The driver ___ the route before the storm began.",options:["checks","has checked","had checked","will have checked"],answer:2,why:"The route check happened before another past event."},
+      {tense:"Past Perfect Continuous",question:"They ___ supplies all morning before they took a break.",options:["sorted","had been sorting","have been sorting","will be sorting"],answer:1,why:"The activity continued for a period up to a past event."},
+      {tense:"Present Simple",question:"The station bell ___ at noon each day.",options:["ring","rings","is ringing","has rung"],answer:1,why:"Each day describes a routine; a singular subject takes -s."},
+      {tense:"Present Continuous",question:"Look, the volunteers ___ the noticeboard now.",options:["update","updated","are updating","have updated"],answer:2,why:"Now signals an action in progress."},
+      {tense:"Present Perfect",question:"The council ___ the new shelter plan already.",options:["approved","has approved","had approved","approves"],answer:1,why:"Already connects a completed decision to the present."},
+      {tense:"Present Perfect Continuous",question:"The doctor ___ since early morning and needs a rest.",options:["works","has worked","has been working","had been working"],answer:2,why:"The work began earlier and continues now; duration is emphasized."},
+      {tense:"Future Simple",question:"I ___ the families as soon as I receive the message.",options:["informed","will inform","have informed","was informing"],answer:1,why:"Will + base verb expresses a future decision or intention."},
+      {tense:"Future Continuous",question:"This time tomorrow, the train ___ toward the rear station.",options:["travels","will travel","will be travelling","has travelled"],answer:2,why:"This time tomorrow places the travel in progress at a future moment."},
+      {tense:"Future Perfect",question:"By tomorrow morning, the volunteers ___ all the food boxes.",options:["will pack","will have packed","packed","have packed"],answer:1,why:"The packing will be complete before tomorrow morning."},
+      {tense:"Future Perfect Continuous",question:"By seven o’clock, the team ___ for five hours.",options:["will sort","will have sorted","will have been sorting","has been sorting"],answer:2,why:"This emphasizes how long the sorting will have continued by seven."}
+    ];
+    var gapRound2 = [
+      {tense:"Past Simple",question:"The clerk ____ the message last night. (write)",answer:"wrote",why:"Last night is a finished past time; write has the past form wrote."},
+      {tense:"Past Continuous",question:"At noon, they ____ boxes when the train arrived. (load)",answer:"were loading",why:"The loading was in progress when the train arrived."},
+      {tense:"Past Perfect",question:"The nurse ____ the patient before the doctor entered. (examine)",answer:"had examined",why:"The examination happened before another past event."},
+      {tense:"Past Perfect Continuous",question:"He ____ for an hour before help arrived. (walk)",answer:"had been walking",why:"This shows the duration of walking up to a past event."},
+      {tense:"Present Simple",question:"The village bell ____ at noon every day. (ring)",answer:"rings",why:"Every day describes a routine; a singular subject takes -s."},
+      {tense:"Present Continuous",question:"The volunteers ____ meals at the moment. (serve)",answer:"are serving",why:"At the moment signals an action happening now."},
+      {tense:"Present Perfect",question:"The council ____ a new shelter so far. (open)",answer:"has opened",why:"So far connects a completed action to the present; council is singular."},
+      {tense:"Present Perfect Continuous",question:"The driver ____ since early morning. (work)",answer:"has been working",why:"The work started earlier and continues now."},
+      {tense:"Future Simple",question:"We promise we ____ clear instructions tomorrow. (send)",answer:"will send",why:"A promise about tomorrow uses will + base verb."},
+      {tense:"Future Continuous",question:"At six tonight, the team ____ the supplies. (sort)",answer:"will be sorting",why:"The sorting will be in progress at a future time."},
+      {tense:"Future Perfect",question:"By tomorrow morning, we ____ the clinic roof. (repair)",answer:"will have repaired",why:"The repair will be complete before the future deadline."},
+      {tense:"Future Perfect Continuous",question:"By noon, the volunteers ____ for six hours. (help)",answer:"will have been helping",why:"This emphasizes duration up to a future time."}
+    ];
+    var gapRound3 = [
+      {tense:"Past Simple",question:"Yesterday, the team ____ the families to the school. (guide)",answer:"guided",why:"Yesterday is a finished past time, so use the past simple."},
+      {tense:"Past Continuous",question:"While the doctor ____ a report, the phone rang. (write)",answer:"was writing",why:"The writing was in progress when the phone rang."},
+      {tense:"Past Perfect",question:"The train ____ before the rain started. (depart)",answer:"had departed",why:"The train departed before another past event."},
+      {tense:"Past Perfect Continuous",question:"The workers ____ the road for hours before they stopped. (clear)",answer:"had been clearing",why:"This focuses on how long the work had continued before a past event."},
+      {tense:"Present Simple",question:"The clinic ____ at eight on weekdays. (open)",answer:"opens",why:"On weekdays describes a routine; clinic is singular."},
+      {tense:"Present Continuous",question:"The reporter ____ to the mayor now. (speak)",answer:"is speaking",why:"Now signals an action happening at this moment."},
+      {tense:"Present Perfect",question:"The relief team ____ two crates so far. (deliver)",answer:"has delivered",why:"So far connects the completed delivery to the present."},
+      {tense:"Present Perfect Continuous",question:"The nurses ____ since dawn. (care)",answer:"have been caring",why:"The activity began in the past and continues now."},
+      {tense:"Future Simple",question:"I ____ your family at the station tomorrow. (meet)",answer:"will meet",why:"Tomorrow points to a future action: will + base verb."},
+      {tense:"Future Continuous",question:"At this time tomorrow, we ____ toward the shelter. (travel)",answer:"will be travelling",why:"The travel will be in progress at a future time."},
+      {tense:"Future Perfect",question:"By evening, the team ____ all the boxes. (pack)",answer:"will have packed",why:"The packing will be complete before evening."},
+      {tense:"Future Perfect Continuous",question:"By four o’clock, they ____ food for three hours. (distribute)",answer:"will have been distributing",why:"This emphasizes the duration up to a future point."}
+    ];
+    var errorRound2 = [
+      {tense:"Present Simple",question:"Correct the sentence: The villagers waits outside the town hall every morning.",answer:"The villagers wait outside the town hall every morning.",why:"Villagers is plural, so use the base form wait."},
+      {tense:"Past Continuous",question:"Correct the sentence: At nine, the nurse prepare the room when the doctor arrived.",answer:"At nine, the nurse was preparing the room when the doctor arrived.",why:"The preparation was in progress at a past moment."},
+      {tense:"Past Perfect",question:"Correct the sentence: The shelter has closed before the families arrived.",answer:"The shelter had closed before the families arrived.",why:"The shelter closed before another past event, so use past perfect."},
+      {tense:"Past Perfect Continuous",question:"Correct the sentence: The workers had been repair the cart for an hour.",answer:"The workers had been repairing the cart for an hour.",why:"After had been, use the verb-ing form repairing."},
+      {tense:"Present Perfect",question:"Correct the sentence: We has received two messages so far.",answer:"We have received two messages so far.",why:"With we, use have + past participle."},
+      {tense:"Future Continuous",question:"Correct the sentence: At this time tomorrow, the doctor will examine patients.",answer:"At this time tomorrow, the doctor will be examining patients.",why:"The action will be in progress at a future time."},
+      {tense:"Future Perfect",question:"Correct the sentence: By six, the medics will have distribute the supplies.",answer:"By six, the medics will have distributed the supplies.",why:"After will have, use the past participle distributed."},
+      {tense:"Future Simple",question:"Correct the sentence: I carry the note to the mayor later.",answer:"I will carry the note to the mayor later.",why:"Use will + base verb for the future action later."}
+    ];
+    var errorRound3 = [
+      {tense:"Past Simple",question:"Correct the sentence: Yesterday, the volunteers bring food to the shelter.",answer:"Yesterday, the volunteers brought food to the shelter.",why:"Bring has the irregular past form brought."},
+      {tense:"Past Continuous",question:"Correct the sentence: The clerk were writing a list when the bell rang.",answer:"The clerk was writing a list when the bell rang.",why:"Clerk is singular, so use was + verb-ing."},
+      {tense:"Past Perfect",question:"Correct the sentence: They had chose a meeting place before noon.",answer:"They had chosen a meeting place before noon.",why:"After had, use the past participle chosen."},
+      {tense:"Present Simple",question:"Correct the sentence: The station open at seven every day.",answer:"The station opens at seven every day.",why:"Station is singular, so add -s in the present simple."},
+      {tense:"Present Continuous",question:"Correct the sentence: The driver is wait beside the ambulance now.",answer:"The driver is waiting beside the ambulance now.",why:"After is, use the verb-ing form waiting."},
+      {tense:"Present Perfect",question:"Correct the sentence: She have spoken to the families already.",answer:"She has spoken to the families already.",why:"With she, use has + past participle."},
+      {tense:"Present Perfect Continuous",question:"Correct the sentence: The doctors have been treat patients since dawn.",answer:"The doctors have been treating patients since dawn.",why:"After have been, use the verb-ing form treating."},
+      {tense:"Future Perfect Continuous",question:"Correct the sentence: By four, we will have been work for six hours.",answer:"By four, we will have been working for six hours.",why:"Use will have been + verb-ing to emphasize duration up to four."}
+    ];
+    var matchRound2 = [
+      {sentence:"The messenger carried the note before lunch.",answer:"Past Simple",why:"It is a completed action in the past."},
+      {sentence:"The cook was preparing soup when the lights flickered.",answer:"Past Continuous",why:"The cooking was in progress when another past event happened."},
+      {sentence:"The clinic opens at eight each morning.",answer:"Present Simple",why:"Each morning signals a routine."},
+      {sentence:"The nurses are preparing clean beds right now.",answer:"Present Continuous",why:"The action is happening right now."},
+      {sentence:"The workers had been repairing the cart for an hour when it broke.",answer:"Past Perfect Continuous",why:"The sentence emphasizes duration up to a past event."},
+      {sentence:"We have been waiting here since noon.",answer:"Present Perfect Continuous",why:"The waiting began earlier and continues now."},
+      {sentence:"The mayor will call another meeting tomorrow.",answer:"Future Simple",why:"Will + base verb expresses a future action."},
+      {sentence:"By seven, the team will have been sorting supplies for three hours.",answer:"Future Perfect Continuous",why:"This emphasizes duration up to a future time."}
+    ];
+    var matchRound3 = [
+      {sentence:"The relief team has delivered two crates so far.",answer:"Present Perfect",why:"So far links a completed action to the present."},
+      {sentence:"The train had departed before the rain began.",answer:"Past Perfect",why:"The departure happened before another past event."},
+      {sentence:"At this time tomorrow, the families will be travelling to the shelter.",answer:"Future Continuous",why:"The travel will be in progress at a future time."},
+      {sentence:"By evening, the volunteers will have packed all the boxes.",answer:"Future Perfect",why:"The packing will be complete before evening."},
+      {sentence:"They had been helping since dawn before they took a break.",answer:"Past Perfect Continuous",why:"The activity continued up to a past point."},
+      {sentence:"The reporter is speaking to the mayor now.",answer:"Present Continuous",why:"The speaking is happening now."},
+      {sentence:"The train leaves at nine every morning.",answer:"Present Simple",why:"This is a regular timetable."},
+      {sentence:"I will carry that bag for you.",answer:"Future Simple",why:"Will expresses a decision or offer."}
+    ];
+    var practiceSets = {
+      mcq:[mcqItems,mcqRound2,mcqRound3],
+      gap:[gapItems,gapRound2,gapRound3],
+      error:[errorItems,errorRound2,errorRound3],
+      match:[matchItems,matchRound2,matchRound3]
+    };
+    var mode = "mcq";
+    var currentRound = 1;
+    var questionIndex = 0;
+    var selectedOption = null;
+    var checked = false;
+    var score = 0;
+    var typedAnswer = "";
+
+    function itemSet() {
+      return practiceSets[mode][currentRound-1];
+    }
+    function normalized(text) {
+      return String(text || "").toLowerCase().replace(/[’]/g,"'").replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim();
+    }
+    function resetPractice(newMode) {
+      mode = newMode || mode;
+      currentRound = 1;
+      questionIndex = 0; selectedOption = null; checked = false; score = 0; typedAnswer = "";
+      document.querySelectorAll(".mode-button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-mode") === mode);
+      });
+      renderPractice();
+    }
+    function renderRoundControls() {
+      var html = '<div class="round-controls" role="group" aria-label="Choose a practice round"><span class="round-label">Round</span>';
+      [1,2,3].forEach(function(round) {
+        html += '<button type="button" class="round-button ' + (round === currentRound ? "active" : "") + '" data-round="' + round + '" aria-pressed="' + (round === currentRound) + '">Round ' + round + '</button>';
+      });
+      return html + '</div>';
+    }
+    function bindRoundButtons(host) {
+      host.querySelectorAll("[data-round]").forEach(function(button) {
+        button.addEventListener("click", function() {
+          currentRound = Number(button.getAttribute("data-round"));
+          questionIndex = 0; selectedOption = null; checked = false; score = 0; typedAnswer = "";
+          renderPractice();
+        });
+      });
+    }
+    function renderMatch() {
+      var host = document.getElementById("practicePanel");
+      var items = practiceSets.match[currentRound-1];
+      var html = renderRoundControls() + '<div class="practice-meta"><span class="pill">Tense match</span><span class="score-text">Round ' + currentRound + ' of 3 · Match each sentence to a tense</span></div><div class="progress-track"><div class="progress-fill" style="width:100%"></div></div><h2 class="question-title">Which tense form is being used?</h2><p class="question-help">Choose the most specific tense for each sentence, then check your answers.</p><div class="match-list">';
+      items.forEach(function(item, i) {
+        html += '<div class="match-row" id="match-row-' + i + '"><label for="match-' + i + '">' + (i+1) + '. ' + esc(item.sentence) + '</label><select id="match-' + i + '"><option value="">Choose a tense…</option>';
+        tenseNames.forEach(function(name) { html += '<option value="' + esc(name) + '">' + esc(name) + '</option>'; });
+        html += '</select></div>';
+      });
+      html += '</div><div class="practice-actions"><button class="button" id="checkMatch">Check matches</button><button class="button outline" id="resetMatch">Start again</button></div><div id="matchFeedback"></div>';
+      host.innerHTML = html;
+      bindRoundButtons(host);
+      document.getElementById("checkMatch").addEventListener("click", checkMatch);
+      document.getElementById("resetMatch").addEventListener("click", function() { renderPractice(); });
+    }
+    function checkMatch() {
+      var items = practiceSets.match[currentRound-1];
+      var correct = 0;
+      var feedback = "";
+      items.forEach(function(item, i) {
+        var row = document.getElementById("match-row-" + i);
+        var select = document.getElementById("match-" + i);
+        var ok = select.value === item.answer;
+        row.classList.toggle("correct", ok);
+        row.classList.toggle("incorrect", !ok);
+        if (ok) correct++;
+        feedback += '<div style="margin-top:7px"><strong>' + (ok ? "✓ " : "↳ ") + (i+1) + '. ' + esc(item.answer) + ':</strong> ' + esc(item.why) + '</div>';
+      });
+      document.getElementById("matchFeedback").innerHTML = '<div class="feedback ' + (correct === items.length ? "correct" : "incorrect") + '"><strong>Round ' + currentRound + ': you matched ' + correct + ' out of ' + items.length + '.</strong>' + feedback + '</div>';
+    }
+    function renderPractice() {
+      if (mode === "match") { renderMatch(); return; }
+      var host = document.getElementById("practicePanel");
+      var items = itemSet();
+      if (questionIndex >= items.length) {
+        host.innerHTML = renderRoundControls() + '<div class="result-panel"><div class="result-mark">' + score + '/' + items.length + '</div><div class="small-label">Round ' + currentRound + ' complete</div><h2>Your score: ' + score + ' out of ' + items.length + '</h2><p>Review the tense map for any forms you want to revisit, retry this round or choose another round above.</p><button class="button" id="retrySet">Retry round ' + currentRound + '</button>' + (currentRound < 3 ? ' <button class="button light" id="nextRound">Start round ' + (currentRound+1) + ' →</button>' : '') + '</div>';
+        bindRoundButtons(host);
+        document.getElementById("retrySet").addEventListener("click", function() {
+          questionIndex=0; selectedOption=null; checked=false; score=0; typedAnswer=""; renderPractice();
+        });
+        var nextRound = document.getElementById("nextRound");
+        if (nextRound) nextRound.addEventListener("click", function() {
+          currentRound++; questionIndex=0; selectedOption=null; checked=false; score=0; typedAnswer=""; renderPractice();
+        });
+        return;
+      }
+      var item = items[questionIndex];
+      var modeName = mode === "mcq" ? "Multiple choice" : mode === "gap" ? "Gap fill" : "Fix the error";
+      var html = renderRoundControls() + '<div class="practice-meta"><span class="pill">' + modeName + '</span><span class="score-text">Round ' + currentRound + ' of 3 · Score ' + score + ' · ' + (questionIndex+1) + ' of ' + items.length + '</span></div><div class="progress-track"><div class="progress-fill" style="width:' + Math.round((questionIndex/items.length)*100) + '%"></div></div><div class="question-kicker">' + esc(item.tense) + '</div><h2 class="question-title">' + esc(item.question) + '</h2>';
+      if (mode === "mcq") {
+        html += '<p class="question-help">Select the verb form that best completes the sentence.</p><div class="options">';
+        item.options.forEach(function(option, i) {
+          html += '<button class="option-button ' + (selectedOption === i ? "selected" : "") + '" data-option="' + i + '" ' + (checked ? "disabled" : "") + '>' + esc(option) + '</button>';
+        });
+        html += '</div>';
+      } else {
+        html += '<p class="question-help">' + (mode === "gap" ? "Type the complete verb form in the gap." : "Rewrite the whole sentence correctly.") + '</p><input class="answer-input" id="answerInput" type="text" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="' + (mode === "gap" ? "Type the verb form…" : "Type the corrected sentence…") + '" value="' + esc(typedAnswer) + '" ' + (checked ? "disabled" : "") + '>';
+      }
+      if (!checked) {
+        html += '<div class="practice-actions"><button class="button" id="checkAnswer">Check answer</button><button class="button outline" id="skipQuestion">Skip</button></div>';
+      } else {
+        var isCorrect = mode === "mcq" ? selectedOption === item.answer : normalized(typedAnswer) === normalized(item.answer);
+        html += '<div class="feedback ' + (isCorrect ? "correct" : "incorrect") + '"><strong>' + (isCorrect ? "Correct." : "Review this form.") + '</strong>' + (isCorrect ? esc(item.why) : 'One correct answer: <b>' + esc(item.answer) + '</b><br>' + esc(item.why)) + '</div><div class="practice-actions"><button class="button" id="nextQuestion">' + (questionIndex === items.length-1 ? "See results" : "Next item") + ' →</button></div>';
+      }
+      host.innerHTML = html;
+      bindRoundButtons(host);
+      host.querySelectorAll("[data-option]").forEach(function(button) {
+        button.addEventListener("click", function() {
+          if (checked) return;
+          selectedOption = Number(button.getAttribute("data-option"));
+          renderPractice();
+        });
+      });
+      var input = document.getElementById("answerInput");
+      if (input) {
+        input.addEventListener("input", function() { typedAnswer = input.value; });
+        input.addEventListener("keydown", function(event) {
+          if (event.key === "Enter" && !checked) {
+            event.preventDefault();
+            document.getElementById("checkAnswer").click();
+          }
+        });
+      }
+      var check = document.getElementById("checkAnswer");
+      if (check) check.addEventListener("click", function() {
+        if (mode === "mcq" && selectedOption === null) {
+          showToast("Choose an answer first.");
+          return;
+        }
+        if (mode !== "mcq" && !typedAnswer.trim()) {
+          showToast("Type an answer first.");
+          return;
+        }
+        var right = mode === "mcq" ? selectedOption === item.answer : normalized(typedAnswer) === normalized(item.answer);
+        checked = true;
+        if (right) score++;
+        renderPractice();
+      });
+      var skip = document.getElementById("skipQuestion");
+      if (skip) skip.addEventListener("click", function() { questionIndex++; selectedOption=null; checked=false; typedAnswer=""; renderPractice(); });
+      var next = document.getElementById("nextQuestion");
+      if (next) next.addEventListener("click", function() { questionIndex++; selectedOption=null; checked=false; typedAnswer=""; renderPractice(); });
+    }
+
+    var committees = [
+      {name:"Village council",label:"TEAM 01",description:"Represent local residents and services.",roles:[
+        {name:"Mayor",tense:"Past Perfect",share:"Before this meeting opened, two nearby villages had sent requests for help.",priority:"Coordinate the needs and keep the groups informed.",starter:"Before this meeting began, we had received…"},
+        {name:"Schoolteacher",tense:"Present Perfect",share:"The school has opened its largest room as a temporary shelter.",priority:"Make sure children and families have a safe place to rest.",starter:"The school has…"},
+        {name:"Parent",tense:"Present Perfect Continuous",share:"Your family has been waiting for news about transport since early morning.",priority:"Keep families together and make information easy to understand.",starter:"We have been waiting…"},
+        {name:"Farmer",tense:"Present Simple",share:"Your farm supplies bread and water to the village store each morning.",priority:"Offer food and water while keeping enough for the next day.",starter:"My farm supplies…"},
+        {name:"Railway worker",tense:"Future Continuous",share:"At four o’clock, a small team will be checking the station platform.",priority:"Help the council choose a safe, clear meeting and loading point.",starter:"At four o’clock, our team will be…"},
+        {name:"Local reporter",tense:"Future Simple",share:"You can share the agreed instructions with residents by noticeboard and messenger.",priority:"Ask one clear question and report the final plan accurately.",starter:"I will tell residents…"}
+      ]},
+      {name:"Field hospital",label:"TEAM 02",description:"Report medical and care needs.",roles:[
+        {name:"Doctor",tense:"Present Continuous",share:"The team is treating patients and needs more clean bandages.",priority:"Explain which medical supplies are most urgent.",starter:"We are treating…"},
+        {name:"Nurse",tense:"Present Perfect Continuous",share:"The nurses have been caring for people since dawn and need a shift change.",priority:"Organise rest breaks and keep care available.",starter:"We have been caring for…"},
+        {name:"Stretcher-bearer",tense:"Past Simple",share:"This morning, your team carried several people from the station to the clinic.",priority:"Explain which route was easiest to use.",starter:"This morning, we carried…"},
+        {name:"Ambulance driver",tense:"Future Perfect",share:"By eight o’clock, one ambulance will have completed its current route.",priority:"Coordinate the next collection with the transport team.",starter:"By eight o’clock, we will have…"},
+        {name:"Supply clerk",tense:"Past Perfect Continuous",share:"Before the last delivery arrived, you had been counting the remaining bandages for an hour.",priority:"Give a clear list of what is available and what is missing.",starter:"Before the delivery arrived, I had been…"},
+        {name:"Volunteer chaplain",tense:"Present Perfect",share:"You have spoken with several families who are looking for relatives and reliable news.",priority:"Make sure support and clear information are included in the plan.",starter:"I have spoken with…"}
+      ]},
+      {name:"Relief & transport",label:"TEAM 03",description:"Coordinate messages, routes and supplies.",roles:[
+        {name:"Belgian liaison",tense:"Past Perfect",share:"Before you arrived, you had received a message that the school could be used as a shelter.",priority:"Connect the village council with the relief teams.",starter:"Before I arrived, I had received…"},
+        {name:"British liaison",tense:"Past Continuous",share:"At ten this morning, your team was waiting at the station for instructions.",priority:"Share what your team can provide and ask what is needed first.",starter:"At ten o’clock, we were waiting…"},
+        {name:"French liaison",tense:"Future Simple",share:"Your team can send a bilingual helper to explain notices to families.",priority:"Offer language support and confirm the next action.",starter:"We will send…"},
+        {name:"Telegraph operator",tense:"Past Simple",share:"At noon, you sent a message confirming that the station office was available for meetings.",priority:"Pass on messages accurately and check that they were understood.",starter:"At noon, I sent…"},
+        {name:"Rail coordinator",tense:"Future Perfect",share:"By five o’clock, the rail team will have checked the planned supply route.",priority:"Coordinate timing with the ambulance driver and village team.",starter:"By five o’clock, we will have…"},
+        {name:"Food-and-water officer",tense:"Future Perfect Continuous",share:"By six o’clock, the volunteers will have been distributing food and water for four hours.",priority:"Plan how to continue distribution without exhausting the team.",starter:"By six o’clock, we will have been…"}
+      ]}
+    ];
+    function renderRoles() {
+      var host = document.getElementById("roleGroups");
+      var html = "";
+      committees.forEach(function(group, gi) {
+        html += '<article class="committee"><div class="committee-head"><span class="small-label">' + group.label + ' · 6 PUPILS</span><h3>' + esc(group.name) + '</h3><p>' + esc(group.description) + '</p></div><div class="role-list">';
+        group.roles.forEach(function(role, ri) {
+          html += '<details class="role-card"><summary><span>' + (gi*6+ri+1) + '. ' + esc(role.name) + '</span><span class="role-tense">' + esc(role.tense) + '</span></summary><div class="role-content"><p><b>Share:</b> ' + esc(role.share) + '</p><p><b>Your priority:</b> ' + esc(role.priority) + '</p><p><b>Use this tense:</b> ' + esc(role.starter) + ' …</p><p><b>Ask someone:</b> What do you need most? / When will that be ready?</p></div></details>';
+        });
+        html += '</div></article>';
+      });
+      host.innerHTML = html;
+    }
+
+    var timerRemaining = 240;
+    var timerInitial = 240;
+    var timerInterval = null;
+    function formatTime(seconds) {
+      var mins = Math.floor(seconds/60);
+      var secs = seconds%60;
+      return String(mins).padStart(2,"0") + ":" + String(secs).padStart(2,"0");
+    }
+    function updateTimer() { document.getElementById("timerDisplay").textContent = formatTime(timerRemaining); }
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function showToast(text) {
+      var toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(function() { toast.classList.remove("show"); }, 2200);
+    }
+    function showView(name) {
+      document.querySelectorAll(".view").forEach(function(view) { view.classList.toggle("active", view.id === "view-" + name); });
+      document.querySelectorAll(".nav-button").forEach(function(button) { button.classList.toggle("active", button.getAttribute("data-view") === name); });
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    document.querySelectorAll(".nav-button").forEach(function(button) {
+      button.addEventListener("click", function() { showView(button.getAttribute("data-view")); });
+    });
+    document.querySelectorAll("[data-go]").forEach(function(button) {
+      button.addEventListener("click", function() { showView(button.getAttribute("data-go")); });
+    });
+    document.querySelectorAll(".mode-button").forEach(function(button) {
+      button.addEventListener("click", function() { resetPractice(button.getAttribute("data-mode")); });
+    });
+    document.getElementById("printRoles").addEventListener("click", function() { showView("game"); window.print(); });
+    document.querySelectorAll(".set-timer").forEach(function(button) {
+      button.addEventListener("click", function() {
+        stopTimer();
+        timerInitial = Number(button.getAttribute("data-seconds"));
+        timerRemaining = timerInitial;
+        var phase = button.closest(".phase").querySelector("strong").textContent;
+        document.getElementById("timerLabel").textContent = phase;
+        updateTimer();
+        showToast("Timer set for " + phase.toLowerCase());
+      });
+    });
+    document.getElementById("timerStart").addEventListener("click", function() {
+      if (timerInterval) return;
+      if (timerRemaining <= 0) timerRemaining = timerInitial;
+      timerInterval = setInterval(function() {
+        if (timerRemaining > 0) { timerRemaining--; updateTimer(); }
+        if (timerRemaining === 0) { stopTimer(); showToast("Phase time is up."); }
+      },1000);
+    });
+    document.getElementById("timerPause").addEventListener("click", stopTimer);
+    document.getElementById("timerReset").addEventListener("click", function() {
+      stopTimer(); timerRemaining = timerInitial; updateTimer();
+    });
+    renderTenseMap();
+    renderRoles();
+    renderPractice();
+  </script>
+</body>
+</html>

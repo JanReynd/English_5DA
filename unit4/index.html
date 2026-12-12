@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Nightingale – Unit 4</title>
+<meta name="claude:search" content="An interactive English learning app styled as a classified spy training dossier for upper-secondary pupils. Pupils decrypt messages on a Caesar cipher wheel, practise spy and cryptography vocabulary, revise the tenses and the past perfect, read about codes and secret societies, write a spy story and prepare a group presentation. Progress shows on rotor-style status rings, scores collect in a mission log, and answers can be exported as a PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a classified training dossier – tense, precise, a little playful for 16–18-year-olds
+   IDEA: a spy agency's training file: manila folders on a graphite desk, typed sheets, rubber stamps, Enigma-style rotors
+   PICTURE: a working Caesar cipher wheel on the cover; rotor rings as the progress bar
+   COLOUR and TYPE: graphite desk, manila folders, off-white sheets, stamp red, approval-ink blue; Stardos Stencil, Special Elite, IBM Plex Sans/Mono
+   LAYOUT: sticky rotor bar; one mission folder at a time; exercises in calm single columns */
+:root{color-scheme:dark;--desk:#1d232b;--desk2:#262e38;--line:#3b4653;--manila:#e6d3a3;--sheet:#f8f3e6;--ink:#1e1a15;--muted:#5f5647;--red:#b3261e;--blue:#1c4f92;--okbg:#e4ecf8;--badbg:#f9e2df;--steel:#9db0c4;--chalk:#ece7da}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#2d3641 0,transparent 60%),var(--desk);color:var(--chalk);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Stardos Stencil","IBM Plex Sans",sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
+a{color:inherit}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:6px max(3vw,12px);background:rgba(18,23,29,.97);border-bottom:1px solid var(--line)}
+.brand{font:700 20px "Stardos Stencil",sans-serif;text-decoration:none;white-space:nowrap}
+.rotors{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.rotors a{display:flex;flex-direction:column;align-items:center;text-decoration:none;font-size:12px;line-height:1.2;color:var(--steel);padding:3px 6px;border-radius:6px;flex:none;min-width:54px}
+.rotors a.cur{background:#2f3944;color:var(--chalk)}
+.rotors svg{width:40px;height:40px}
+.rt{fill:#141920;stroke:#36414d;stroke-width:5}
+.tk{fill:none;stroke:#5a6677;stroke-width:3;stroke-dasharray:1 3.35}
+.rp{fill:none;stroke:var(--red);stroke-width:5;stroke-dasharray:94.25;stroke-dashoffset:94.25;transform:rotate(-90deg);transform-origin:20px 20px;transition:stroke-dashoffset .6s}
+.full .rp{stroke:#8fb4e0}
+.rotors text{fill:var(--chalk);font:600 13px "IBM Plex Mono",monospace;text-anchor:middle}
+.clear{display:grid;gap:3px;min-width:150px;font-size:13px;line-height:1.25;text-decoration:none}
+.clear b{font-family:"Special Elite",monospace;font-weight:400;font-size:15px}
+.meter{display:block;height:6px;background:#0f1318;border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#e0584e);transition:width .6s}
+.bar .btn{background:transparent;color:var(--chalk);border-color:#5b6878;min-height:40px;padding:6px 12px;font-size:14px;white-space:nowrap}
+@media(max-width:860px){.rotors span{display:none}.brand{display:none}.clear{min-width:100px}}
+@media(max-width:520px){.bar .btn{display:none}}
+</style>
+<header class="bar">
+  <a class="brand" href="#briefing">Nightingale</a>
+  <nav class="rotors" aria-label="Missions">
+    <a href="#briefing" data-m="briefing"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="15"/><circle class="tk" cx="20" cy="20" r="18.5"/><circle class="rp" cx="20" cy="20" r="15"/><text x="20" y="25">B</text></svg><span>Briefing</span></a>
+    <a href="#m1" data-m="m1"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="15"/><circle class="tk" cx="20" cy="20" r="18.5"/><circle class="rp" cx="20" cy="20" r="15"/><text x="20" y="25">1</text></svg><span>Codes</span></a>
+    <a href="#m2" data-m="m2"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="15"/><circle class="tk" cx="20" cy="20" r="18.5"/><circle class="rp" cx="20" cy="20" r="15"/><text x="20" y="25">2</text></svg><span>Tenses</span></a>
+    <a href="#m3" data-m="m3"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="15"/><circle class="tk" cx="20" cy="20" r="18.5"/><circle class="rp" cx="20" cy="20" r="15"/><text x="20" y="25">3</text></svg><span>Past perfect</span></a>
+    <a href="#m4" data-m="m4"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="15"/><circle class="tk" cx="20" cy="20" r="18.5"/><circle class="rp" cx="20" cy="20" r="15"/><text x="20" y="25">4</text></svg><span>Societies</span></a>
+    <a href="#field" data-m="field"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="15"/><circle class="tk" cx="20" cy="20" r="18.5"/><circle class="rp" cx="20" cy="20" r="15"/><text x="20" y="25">F</text></svg><span>Field work</span></a>
+    <a href="#exit" data-m="exit"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="15"/><circle class="tk" cx="20" cy="20" r="18.5"/><circle class="rp" cx="20" cy="20" r="15"/><text x="20" y="25">X</text></svg><span>Exit quiz</span></a>
+  </nav>
+  <a class="clear" href="#log" aria-live="polite" title="Open the mission log"><b id="lvl">Recruit</b><span id="pts">0 points</span><span class="meter"><i id="meter"></i></span></a>
+  <a class="btn" href="#log">Mission log</a>
+</header>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:30px max(3vw,12px) 72px}
+.view{display:none}.view.on{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+.folder{background:var(--manila);color:var(--ink);border-radius:4px 10px 10px 10px;padding:clamp(18px,3vw,36px);position:relative;margin-top:30px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.folder::before{content:attr(data-tab);position:absolute;left:0;top:-27px;background:var(--manila);color:var(--ink);font:15px "Special Elite",monospace;padding:5px 18px 2px;border-radius:8px 8px 0 0}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.mhead h2{font-size:clamp(32px,4.6vw,48px);margin:0}
+.mhead p{max-width:62ch;margin:.5em 0 0}
+.stamp{display:inline-block;font:20px "Special Elite",monospace;color:var(--red);border:3px double currentColor;padding:2px 12px;transform:rotate(-5deg);opacity:.85;border-radius:3px;white-space:nowrap}
+.stamp.blue{color:var(--blue)}
+.lpd{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.lpd span{font-size:13px;background:rgba(30,26,21,.1);padding:2px 9px;border-radius:20px}
+.sheet{background:var(--sheet);color:var(--ink);border-radius:3px;padding:clamp(16px,2.6vw,30px);margin:20px 0;box-shadow:0 1px 0 #d9ceb3,0 8px 18px rgba(60,45,20,.14)}
+.sheet h3{font-size:clamp(23px,2.7vw,29px)}
+.sheet h4{font-size:20px;margin-top:1.2em}
+.task{color:var(--muted);margin:-.2em 0 1em;max-width:72ch}
+.text{max-width:70ch}.text p{margin:0 0 .9em}
+.text h4{font-size:18px;margin:1.2em 0 .3em}
+.small{font-size:14px;color:var(--muted)}
+.note{background:#efe4c8;border-left:4px solid var(--blue);padding:12px 16px;border-radius:3px;margin:14px 0;max-width:76ch}
+.note.red{border-color:var(--red)}
+.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--sheet);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.light{background:var(--chalk);border-color:var(--chalk);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sq{width:44px;padding:0;font-size:22px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+select,input:not([type=radio]):not([type=range]),textarea{font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:#fffdf7;border:1.5px solid #b9ad92;border-radius:6px;min-height:44px;padding:8px 10px;width:100%}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid #e0584e;outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #d8cdb3;vertical-align:top}
+th{font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+/* exercises */
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:8px 16px;align-items:center;padding:8px 10px;border-radius:6px;border:2px solid transparent}
+.row+.row{border-top:1px dashed #d8cdb3}
+.ctl{display:grid;gap:4px}
+.n{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-right:8px;font:600 13px "IBM Plex Mono",monospace;background:var(--ink);color:var(--sheet);border-radius:50%;vertical-align:middle}
+.gap p{line-height:2.5;max-width:76ch}
+.gapw{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;border-radius:5px;border:2px solid transparent}
+.gapw input{width:auto;min-height:36px;padding:3px 8px;font:15px "IBM Plex Mono",monospace;border-width:0 0 2px;border-radius:4px 4px 0 0;background:#fff4d6}
+.ok{background:var(--okbg)!important;border-color:var(--blue)!important}
+.bad{background:var(--badbg)!important;border-color:var(--red)!important}
+.key{font:600 14px "IBM Plex Mono",monospace;color:var(--blue)}
+.key:empty{display:none}
+.mcq{border:2px solid transparent;border-radius:8px;padding:10px 12px;margin:0 0 8px;min-inline-size:0}
+.mcq legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:8px}
+.opts{display:grid;gap:6px;clear:both}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1.5px solid #cdbf9f;border-radius:6px;cursor:pointer;background:#fffdf7;min-height:44px;font-weight:400;font-size:16px}
+.opt input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.opt:has(input:checked){border-color:var(--ink);background:#f1e6c9}
+.mole{padding:10px 12px;border:2px solid transparent;border-radius:8px}
+.mole+.mole{border-top:1px dashed #d8cdb3}
+.mole p{margin:0 0 8px}
+.moc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.moc .opt{padding:8px 12px}
+.moc .fix{flex:1 1 200px;width:auto}
+.exfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:2px solid var(--ink)}
+.res{font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.bank span{font:14px "IBM Plex Mono",monospace;background:var(--ink);color:var(--sheet);padding:3px 10px;border-radius:3px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+<main>
+
+<!-- ============ BRIEFING ============ -->
+<style>
+.dossier{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,44px);align-items:center}
+.cover h1{font-size:clamp(40px,6vw,62px);margin:.1em 0 .25em}
+.lede{font-size:18px;max-width:52ch}
+.agent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.intercept{background:var(--sheet);border-left:6px solid var(--red);padding:16px 18px;border-radius:3px}
+.intercept .gap p{line-height:1.8}
+.cipher{font:600 clamp(22px,3.2vw,30px) "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);overflow-wrap:anywhere;margin:.3em 0}
+.wheel{width:100%;max-width:440px;display:block;margin:auto}
+.w-out{fill:#efe3c3;stroke:#1e1a15;stroke-width:3}
+.w-gap{fill:none;stroke:#1e1a15;stroke-width:2}
+.w-in{fill:#c9b37f;stroke:#1e1a15;stroke-width:2}
+.w-hub{fill:#1e1a15}
+.lo,.li{font:600 19px "IBM Plex Mono",monospace;text-anchor:middle;dominant-baseline:central;fill:#1e1a15}
+.li{fill:#7a1912}
+.w-sh{fill:#f8f3e6;font:700 40px "IBM Plex Mono",monospace;text-anchor:middle}
+.w-lab{fill:#c9b37f;font:15px "IBM Plex Sans",sans-serif;text-anchor:middle}
+.w-ptr{fill:var(--red)}
+.inner{transform-origin:200px 200px;transform-box:view-box;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.wctl{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.wctl input{width:auto;flex:1;max-width:220px;min-height:0;accent-color:var(--red);padding:0}
+.wctl output{font:600 16px "IBM Plex Mono",monospace;min-width:76px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.card{display:block;text-decoration:none;background:var(--desk2);border:1px solid var(--line);border-radius:8px;padding:16px 18px;color:var(--chalk)}
+.card:hover{border-color:var(--steel)}
+.card h3{font-size:23px;margin-bottom:.3em}
+.card p{margin:0;color:#c5cbd3;font-size:15px}
+.card small{display:block;color:var(--steel);margin-bottom:4px}
+.redact{background:#0b0e12;color:transparent;border-radius:2px;transition:color .8s,background .8s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.unlocked .redact{background:transparent;color:inherit}
+.goals{display:grid;gap:8px;padding:0;list-style:none;max-width:80ch}
+.goals li{padding:10px 14px;background:#fffdf7;border:1px solid #d8cdb3;border-radius:6px}
+.goals li span{float:right;font-size:13px;color:var(--blue);margin-left:10px}
+.deskh{margin:42px 0 6px;font-size:clamp(26px,3vw,34px)}
+@media(max-width:860px){.dossier{grid-template-columns:1fr}}
+@media(max-width:600px){.agent{grid-template-columns:1fr}}
+</style>
+<section id="v-briefing" class="view on">
+  <div class="folder" data-tab="Top secret · Unit 4">
+    <div class="dossier">
+      <div class="cover">
+        <span class="stamp">Classified</span>
+        <h1>Operation Nightingale</h1>
+        <p class="lede">Welcome, recruit. Inside this dossier are the files on codes, spies and secret societies. First, prove that you can think like a codebreaker.</p>
+        <form class="agent">
+          <label>Full name<input data-t="name" autocomplete="name" placeholder="First and last name"></label>
+          <label>Class<input data-t="cls" placeholder="e.g. 5 HW"></label>
+          <label>Codename<input data-t="code" placeholder="e.g. Nightjar"></label>
+        </form>
+        <div class="intercept">
+          <strong>Intercepted message</strong>
+          <p class="cipher">RJJY FY RNISNLMY</p>
+          <p class="small" style="margin:0 0 6px">The key is the number of letters in the word <b>SPIES</b>. Set the wheel to that shift. Find each red letter on the inner ring and read the black letter above it.</p>
+          <div data-ex="entry"></div>
+        </div>
+      </div>
+      <div id="wheel1"></div>
+    </div>
+  </div>
+
+  <h2 class="deskh">Your missions</h2>
+  <p>Work through the folders in order. Every exercise you check adds points to your <a href="#log">mission log</a>, and the rotors at the top show how much of each mission you have completed.</p>
+  <div class="map">
+    <a class="card" href="#m1"><small>Mission 1 · LPD 1, 2, 8</small><h3>Code of Silence</h3><p><span class="redact">Learn the language of spies and read how secret writing developed from Sparta to WhatsApp.</span></p></a>
+    <a class="card" href="#m2"><small>Mission 2 · LPD 9</small><h3>Cover Story</h3><p><span class="redact">Revise all the tenses with intercepted reports about MI6.</span></p></a>
+    <a class="card" href="#m3"><small>Mission 3 · LPD 9</small><h3>The Darkest Hour</h3><p><span class="redact">Master the past perfect with the stories of real WWII agents – and hunt a mole.</span></p></a>
+    <a class="card" href="#m4"><small>Mission 4 · LPD 1, 2, 6, 8</small><h3>Can You Keep a Secret?</h3><p><span class="redact">Profile your fellow agents and separate fact from fiction about the Illuminati.</span></p></a>
+    <a class="card" href="#field"><small>Field work · LPD 3, 4+, 5, 7</small><h3>Into the Field</h3><p><span class="redact">Read a spy story, write your own and investigate a secret society with your team.</span></p></a>
+    <a class="card" href="#exit"><small>Exit quiz · all LPDs</small><h3>Final Vetting</h3><p><span class="redact">Fifteen questions stand between you and full clearance.</span></p></a>
+  </div>
+
+  <div class="sheet">
+    <h3>What you will be able to do</h3>
+    <ul class="goals">
+      <li><span>LPD 1, 2</span>I can understand the main idea and the important details of texts about codes, spies and secret societies.</li>
+      <li><span>LPD 8</span>I can use spy and cryptography vocabulary and personality adjectives in context.</li>
+      <li><span>LPD 9</span>I can choose the right tense and use the past perfect to show what had happened earlier.</li>
+      <li><span>LPD 3, 4+</span>I can write a short spy story with flashbacks in the past perfect.</li>
+      <li><span>LPD 3, 5</span>I can prepare a group presentation about a secret society and answer questions from my audience.</li>
+      <li><span>LPD 6</span>I can compare Belgian and British spy history.</li>
+      <li><span>LPD 7</span>I can react personally to a short spy story.</li>
+      <li><span>LPD 10</span>I can use strategies: guess words from context, plan my writing, check my own work and check my sources.</li>
+    </ul>
+    <p class="small">Your answers are saved only in this browser on this device. On a shared computer, download your PDF from the mission log and press <b>Reset</b> when you have finished.</p>
+    <details>
+      <summary><b>Teacher notes</b></summary>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Part</th><th>Content</th><th>LPD (III-Eng-da)</th></tr></thead>
+        <tbody>
+          <tr><td>Mission 1</td><td>Vocabulary 1.1–1.3, reading 1.4, cipher 1.5</td><td>LPD 8 · LPD 1, 2 · LPD 10</td></tr>
+          <tr><td>Mission 2</td><td>Revision of the tenses (echo)</td><td>LPD 9</td></tr>
+          <tr><td>Mission 3</td><td>Past perfect simple vs past simple</td><td>LPD 9</td></tr>
+          <tr><td>Mission 4</td><td>Character traits, reading on the Illuminati, Belgian networks</td><td>LPD 8 · LPD 1, 2 · LPD 6</td></tr>
+          <tr><td>Field work</td><td>Reading room, spy story, group speaking</td><td>LPD 7 · LPD 3, 4+ · LPD 3, 5</td></tr>
+          <tr><td>Exit quiz</td><td>15 mixed questions, one attempt</td><td>LPD 1, 2, 6, 8, 9</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small">The links are based on the stored overview of leerplan Engels III-Eng-da. Texts aim at ERK A2+ to B1, which is the leerplan's guideline; questions marked ★ are B2 challenges. All texts were written for this app, so the workbook answers stay usable for tests. Writing and speaking are graded by the teacher with the rubrics shown. Mission scores keep the first attempt and the best attempt, and both appear in the PDF.</p>
+    </details>
+  </div>
+  <nav class="pager" data-p="briefing"></nav>
+</section>
+
+<!-- ============ MISSION 1 ============ -->
+<style>
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.fc{min-height:150px;border:1.5px solid #cdbf9f;border-radius:8px;background:#fffdf7;padding:14px;text-align:left;cursor:pointer;font:15px/1.45 "IBM Plex Sans",sans-serif;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.fc b{font:21px "Special Elite",monospace}
+.fc .st{font:13px "IBM Plex Mono",monospace;color:var(--red)}
+.fc .hint{color:var(--muted);font-size:14px;margin-top:auto}
+.fc .back{display:none}
+.fc.flip .hint{display:none}.fc.flip .back{display:block}
+.fc.seen{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+</style>
+<section id="v-m1" class="view">
+  <div class="folder" data-tab="File 1 · Code of silence">
+    <div class="mhead"><div><h2>Code of Silence</h2><p>Every agency has its own language. Learn the words that spies, codebreakers and cryptographers use – then read how secret writing has developed over 2,500 years.</p><div class="lpd"><span>LPD 8 vocabulary</span><span>LPD 1, 2 reading</span><span>LPD 10 strategies</span></div></div><span class="stamp">Eyes only</span></div>
+
+    <div class="sheet">
+      <h3>1.1 Agent flashcards</h3>
+      <p class="task">Say each word out loud. The syllable in CAPITALS carries the stress. Tap a card to see the Dutch meaning, a definition and an example. Study all 17 cards. <b id="fcCount"></b></p>
+      <div class="flash" id="flash"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>1.2 Match the definition</h3>
+      <p class="task">Choose the word that matches each definition.</p>
+      <div data-ex="m1match"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>1.3 Intercepted messages</h3>
+      <p class="task">Complete the three messages with words from the bank. Change the form if necessary (plural, past tense, -ing …).</p>
+      <div class="bank"><span>bug</span><span>cipher</span><span>clandestine</span><span>codebreaker</span><span>cryptographer</span><span>decrypt</span><span>espionage</span><span>infiltrate</span><span>informant</span><span>intercept</span><span>interrogation</span><span>surveillance</span></div>
+      <div data-ex="m1gap"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>1.4 Reading: Secret writing through the ages</h3>
+      <p class="task">Read the text. Then answer the questions. Strategy: read the questions first, then look for the paragraph that answers each one.</p>
+      <div class="text">
+        <p>For as long as people have had secrets, they have looked for ways to protect them. The story of secret writing is really a contest between two groups: the people who hide messages and the people who try to read them.</p>
+        <h4>Hiding, not scrambling</h4>
+        <p>The oldest tricks did not change the message at all – they simply hid it. This is called <i>steganography</i>, from the Greek for "covered writing". The Greek historian Herodotus described a man who shaved a servant's head, tattooed a warning on his scalp and waited for the hair to grow back before he sent him on his way. Centuries later, spies wrote between the lines of ordinary letters with lemon juice or milk, which only became visible when the paper was heated.</p>
+        <h4>Scrambling the letters</h4>
+        <p>Real cryptography changes the message itself. Around 500 BC, Spartan generals wound a strip of leather around a wooden stick called a <i>scytale</i> and wrote along it. When it was unwound, the strip showed only a jumble of letters; only someone with a stick of exactly the same thickness could read it. Julius Caesar went a step further: he replaced every letter with the letter three places further in the alphabet. Today a computer – or a patient pupil – can break a Caesar cipher in minutes, because there are only 25 possible shifts.</p>
+        <h4>The "indecipherable" cipher</h4>
+        <p>In the 16th century, the Vigenère cipher used a keyword to change the shift for every letter. For almost three hundred years, people called it <i>le chiffre indéchiffrable</i> – the cipher that nobody could read. It was finally cracked in the 19th century, when codebreakers such as Charles Babbage and Friedrich Kasiski discovered patterns in long messages.</p>
+        <h4>Machines at war</h4>
+        <p>In the Second World War, the German army trusted the Enigma machine, whose rotating wheels produced around 159 million million million possible settings. Polish mathematicians had already broken early versions of Enigma before the war, and in 1939 they shared their discoveries with Britain. At Bletchley Park, Alan Turing and his colleagues built on that work and read thousands of German messages a day.</p>
+        <h4>Keys for everyone</h4>
+        <p>Today, you use cryptography every time you send a WhatsApp message or pay online. Modern systems often use two keys: a public key that anyone can use to lock a message, and a private key that only the receiver has to unlock it. Experts are now preparing for quantum computers, which might one day break some of today's codes – and so the contest continues.</p>
+      </div>
+      <div data-ex="m1read"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>1.5 Cipher challenge</h3>
+      <p class="task">Write a short secret message (one or two sentences). Choose a shift on the wheel and the app encrypts it. Read your encrypted message to a classmate, tell them the shift, and let them decrypt it with the wheel on the briefing page.</p>
+      <div class="grid2">
+        <div>
+          <label>Your secret message<textarea data-t="c_plain" id="cPlain" placeholder="Meet me at the library after lunch."></textarea></label>
+          <p style="margin:12px 0 0">Encrypted with shift <b id="cShift">0</b>:</p>
+          <p class="cipher" id="cOut" aria-live="polite"></p>
+          <button class="btn" data-act="cipher-save">Add to my dossier</button>
+        </div>
+        <div id="wheel2"></div>
+      </div>
+    </div>
+  </div>
+  <nav class="pager" data-p="m1"></nav>
+</section>
+
+<!-- ============ MISSION 2 ============ -->
+<style>
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.links a{display:block;padding:12px 14px;border:1.5px solid #cdbf9f;border-radius:6px;background:#fffdf7;text-decoration:none}
+.links a:hover{border-color:var(--ink)}
+.links b{display:block;line-height:1.3}
+.links span{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font:12px "IBM Plex Mono",monospace;color:#fff;background:var(--red);padding:1px 6px;border-radius:3px;margin-bottom:4px}
+.tag.web{background:var(--blue)}
+.links .tag{color:#fff}
+.tense td:first-child{font-weight:600;white-space:nowrap}
+.tense em{color:var(--blue);font-style:normal}
+</style>
+<section id="v-m2" class="view">
+  <div class="folder" data-tab="File 2 · Cover story">
+    <div class="mhead"><div><h2>Cover Story</h2><p>A good agent never mixes up the timeline. Revise the tenses you already know before you move on to the past perfect.</p><div class="lpd"><span>LPD 9 grammar</span><span>LPD 10 strategies</span></div></div><span class="stamp blue">Echo</span></div>
+
+    <div class="sheet">
+      <h3>Tense briefing</h3>
+      <p class="task">Use this table as your cheat sheet during the exercises.</p>
+      <div class="scroll">
+      <table class="stack tense">
+        <thead><tr><th>Tense</th><th>Form</th><th>Use</th><th>Signal words</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Present simple</td><td>verb / verb + -s</td><td>facts, habits, routines</td><td>always, usually, every day</td><td>MI6 <em>recruits</em> people from all walks of life.</td></tr>
+          <tr><td>Present continuous</td><td>am / is / are + -ing</td><td>happening now; temporary</td><td>now, at the moment, look!</td><td>The agent <em>is waiting</em> at the station.</td></tr>
+          <tr><td>Present perfect</td><td>have / has + past participle</td><td>past with a link to now; experience</td><td>ever, never, yet, already, since, for, so far</td><td>We <em>have intercepted</em> three messages since Monday.</td></tr>
+          <tr><td>Past simple</td><td>verb + -ed / 2nd form</td><td>finished action at a finished time</td><td>yesterday, ago, last year, in 1942</td><td>Turing <em>joined</em> Bletchley Park in 1939.</td></tr>
+          <tr><td>Past continuous</td><td>was / were + -ing</td><td>action in progress in the past; background</td><td>while, when, at 8 pm yesterday</td><td>The guard <em>was sleeping</em> when the spy came in.</td></tr>
+          <tr><td>Past perfect</td><td>had + past participle</td><td>action before another past action</td><td>before, after, by the time, already</td><td>When the police arrived, the mole <em>had disappeared</em>.</td></tr>
+          <tr><td>Future</td><td>will + verb / am, is, are going to + verb</td><td>predictions, decisions, plans</td><td>tomorrow, next week, soon</td><td>I <em>will destroy</em> this message after reading it.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <h3>2.1 Tense radar</h3>
+      <p class="task">Which tense is the verb in bold?</p>
+      <div data-ex="m2radar"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>2.2 Signal words</h3>
+      <p class="task">Which tense do you usually need with these signal words?</p>
+      <div data-ex="m2signal"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>2.3 The agency that didn't exist</h3>
+      <p class="task">Fill in the verbs in the right tense. Look for signal words and ask yourself: is it now, finished, linked to now, or earlier than another past action?</p>
+      <div data-ex="m2gap"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>Grammar library</h3>
+      <p class="task">Stuck? Watch a short video or try extra exercises. The links open in a new tab.</p>
+      <div class="links glinks"></div>
+    </div>
+  </div>
+  <nav class="pager" data-p="m2"></nav>
+</section>
+
+<!-- ============ MISSION 3 ============ -->
+<style>
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;margin:22px 0 10px}
+.tl::before{content:"";position:absolute;left:0;right:14px;top:30px;height:4px;background:var(--ink)}
+.tl::after{content:"";position:absolute;right:0;top:24px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:16px solid var(--ink)}
+.tl>div{position:relative;padding:50px 6px 0;text-align:center}
+.tl>div::before{content:"";position:absolute;top:21px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--sheet);border:4px solid var(--ink)}
+.tl .e1::before{background:var(--red);border-color:var(--red)}
+.tl .e2::before{background:var(--blue);border-color:var(--blue)}
+.tl small{display:block;font:13px "IBM Plex Mono",monospace;color:var(--muted)}
+.tl .lab{display:block;font-weight:600;line-height:1.3;margin-top:4px}
+.tl .e1 .lab{color:var(--red)}.tl .e2 .lab{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:15px "IBM Plex Sans",sans-serif;padding:8px 12px;border-radius:20px;border:1.5px solid #b9ad92;background:#fffdf7;color:var(--ink);cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.ex-sent{font-size:19px;margin:14px 0 0}
+.ex-sent .r{color:var(--red);font-weight:600}.ex-sent .b{color:var(--blue);font-weight:600}
+</style>
+<section id="v-m3" class="view">
+  <div class="folder" data-tab="File 3 · The darkest hour">
+    <div class="mhead"><div><h2>The Darkest Hour</h2><p>During the Second World War, agents had to report exactly what had happened and when. The past perfect lets you look back from a moment in the past to something that happened even earlier.</p><div class="lpd"><span>LPD 9 grammar</span><span>LPD 1, 2 reading</span></div></div><span class="stamp">Top secret</span></div>
+
+    <div class="sheet">
+      <h3>3.1 Grammar briefing: the past perfect simple</h3>
+      <div class="tl" aria-live="polite">
+        <div class="e1"><small>further past</small><span class="lab" id="tl1">learnt Morse code</span><small id="tl1f">had learnt</small></div>
+        <div class="e2"><small>past</small><span class="lab" id="tl2">arrived in France</span><small id="tl2f">arrived</small></div>
+        <div><small>now</small><span class="lab">you are reading this</span></div>
+      </div>
+      <p class="ex-sent" id="tlS"></p>
+      <p class="small">Tap an example to see it on the timeline:</p>
+      <div class="chips" id="tlChips"></div>
+      <div class="grid2" style="margin-top:20px">
+        <div>
+          <h4>Form</h4>
+          <table>
+            <tr><th>+</th><td>She <b>had learnt</b> the code. / She<b>'d learnt</b> the code.</td></tr>
+            <tr><th>–</th><td>She <b>had not (hadn't) met</b> the contact.</td></tr>
+            <tr><th>?</th><td><b>Had</b> she <b>seen</b> the file?</td></tr>
+          </table>
+          <p class="small">had + past participle (3rd form): worked, broken, sent, taught, flown …</p>
+        </div>
+        <div>
+          <h4>Use</h4>
+          <p>Use the past perfect for the <b style="color:var(--red)">earlier</b> action and the past simple for the <b style="color:var(--blue)">later</b> action.</p>
+          <p>Signal words: <i>before, after, when, by the time, already, never … before, because</i>.</p>
+          <p>With <b>for</b> (whole period) and <b>since</b> (starting point): <i>Noor had been in Paris for three months / since June.</i></p>
+        </div>
+      </div>
+      <div class="note"><b>Agent's tip.</b> Don't use the past perfect for one single event: "The Romans <b>spoke</b> Latin", not "had spoken". You need a second moment in the past to look back from.</div>
+      <button class="btn" data-act="brief-done">Briefing understood</button> <span class="small" id="briefOk"></span>
+    </div>
+
+    <div class="sheet">
+      <h3>3.2 What happened first?</h3>
+      <p class="task">Read each sentence and choose the action that happened <b>first</b>.</p>
+      <div data-ex="m3first"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>3.3 Form it</h3>
+      <p class="task">Complete with the past perfect simple. Write all the words, e.g. <i>had not told</i> or <i>Had she seen</i>.</p>
+      <div data-ex="m3form"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>3.4 Agent Garbo: the spy who fooled Hitler</h3>
+      <p class="task">Past simple or past perfect? Fill in the verbs. ★ Some gaps need an adverb in the right place.</p>
+      <div data-ex="m3garbo"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>3.5 Join the clues</h3>
+      <p class="task">Two clues, one sentence. Choose the correct combination.</p>
+      <div data-ex="m3join"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>3.6 Mole hunt</h3>
+      <p class="task">Agent Swift's report reached London, but a mole has changed some of the verbs. Decide if each sentence is <b>correct</b> or <b>wrong</b>. If it is wrong, type the correct verb form (all the words, e.g. <i>had lost</i>). Agent Swift is a fictional agent.</p>
+      <div data-ex="m3mole"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>Grammar library</h3>
+      <p class="task">Watch, read and practise more.</p>
+      <div class="links glinks"></div>
+    </div>
+  </div>
+  <nav class="pager" data-p="m3"></nav>
+</section>
+
+<!-- ============ MISSION 4 ============ -->
+<section id="v-m4" class="view">
+  <div class="folder" data-tab="File 4 · Can you keep a secret?">
+    <div class="mhead"><div><h2>Can You Keep a Secret?</h2><p>Recruiters need to know exactly who they are dealing with. Learn to describe character, then find out how a small secret society grew into a global legend.</p><div class="lpd"><span>LPD 8 vocabulary</span><span>LPD 1, 2 reading</span><span>LPD 6 culture</span></div></div><span class="stamp">Restricted</span></div>
+
+    <div class="sheet">
+      <h3>4.1 Profile match</h3>
+      <p class="task">Which personality adjective fits each description?</p>
+      <div data-ex="m4prof"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>4.2 Synonyms and opposites</h3>
+      <p class="task">Read carefully: some items ask for a word that means the <b>same</b>, others for the <b>opposite</b>.</p>
+      <div data-ex="m4syn"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>4.3 Personnel files</h3>
+      <p class="task">Complete the recruiters' notes with the English adjective. The Dutch word is given. The recruits are fictional.</p>
+      <div data-ex="m4files"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>4.4 Reading: Fact or fiction? The real Illuminati</h3>
+      <p class="task">Read the text and answer the questions. Strategy: underline dates and names while you read – many questions are about them.</p>
+      <div class="text">
+        <p>Type "Illuminati" into a search engine and you will find pyramids, all-seeing eyes and claims that pop stars and presidents secretly run the world. But who were the real Illuminati – and how did a small group of 18th-century students and professors become the most famous secret society on the planet?</p>
+        <h4>A professor with a plan</h4>
+        <p>The real Order of the Illuminati was founded on 1 May 1776 in Ingolstadt, Bavaria (now part of Germany) by Adam Weishaupt, a young professor of law. Weishaupt was a child of the Enlightenment: he believed that reason and science, not superstition or the power of the Church, should guide society. Because these ideas were dangerous in Catholic Bavaria, the group met in secret. Members used code names – Weishaupt called himself "Spartacus" – and wrote their letters in cipher.</p>
+        <h4>Growing in the shadows</h4>
+        <p>At first, the order had only five members. To grow, the Illuminati infiltrated Masonic lodges and recruited Freemasons who shared their ideals. Within ten years, the society had attracted around 2,000 members, including writers, lawyers and noblemen. Even the famous German poet Goethe joined.</p>
+        <h4>A sudden end</h4>
+        <p>The success did not last. In 1784, the ruler of Bavaria, Karl Theodor, banned all secret societies. The police raided members' homes and published their secret papers to show the public how "dangerous" they were. Weishaupt fled, and by 1787 the Order of the Illuminati had disappeared.</p>
+        <h4>The myth begins</h4>
+        <p>That should have been the end of the story. However, when the French Revolution broke out in 1789, some writers needed someone to blame. In 1797, two authors claimed that the Illuminati had survived in secret and had planned the revolution. There was no real evidence, but the idea spread quickly.</p>
+        <h4>From novels to the internet</h4>
+        <p>In the 1970s, a series of comic science fiction novels, <i>The Illuminatus! Trilogy</i>, turned the old order into a group that secretly controlled world history. Many of the symbols that people link to the Illuminati today, such as the eye in the pyramid, became popular through this kind of fiction. The eye on the American one-dollar bill, for example, comes from the Great Seal of the United States, which was designed in 1782 and has no proven connection with the order. Novels and films like <i>Angels &amp; Demons</i> and countless online videos did the rest.</p>
+        <h4>So, fact or fiction?</h4>
+        <p>The Illuminati really existed – for about eleven years. Everything after that belongs to the world of rumours, novels and conspiracy theories. Perhaps the real lesson is how easily a secret can grow into a legend.</p>
+      </div>
+      <div data-ex="m4read"></div>
+    </div>
+
+    <div class="sheet">
+      <h3>4.5 Culture flash: Belgium's secret networks</h3>
+      <p class="task">Britain had Bletchley Park. Read how ordinary Belgians spied and smuggled in both world wars, then compare.</p>
+      <div class="text">
+        <p>During the First World War, a network called <b>La Dame Blanche</b> (The White Lady) was set up in Liège in 1916. Its members, many of them women, secretly watched the railway lines day and night and counted every German train that passed. They smuggled their reports across the Dutch border to British intelligence. By the end of the war, more than 1,000 people were working for the network.</p>
+        <p>During the Second World War, Andrée "Dédée" de Jongh, a 24-year-old woman from Brussels, founded the <b>Comet Line</b> (Comète) in 1941. The network hid Allied airmen who had been shot down over Belgium, gave them false papers and guided them through France and over the Pyrenees into Spain. Dédée crossed the mountains on foot again and again until the Germans arrested her in 1943. She survived the concentration camps, and her network helped hundreds of airmen to escape.</p>
+      </div>
+      <div data-ex="m4culture"></div>
+      <label style="margin-top:12px">Compare: how was spying in occupied Belgium different from the work at Bletchley Park? Would you have joined one of these networks? Why (not)? Write 3–4 sentences.<textarea data-t="cf1"></textarea></label>
+    </div>
+  </div>
+  <nav class="pager" data-p="m4"></nav>
+</section>
+
+<!-- ============ FIELD WORK ============ -->
+<style>
+.story{font:17px/1.7 "Special Elite","Courier New",monospace;background:#fffdf7;border:1px solid #d8cdb3;padding:clamp(16px,3vw,30px);border-radius:4px;max-width:70ch}
+.story p{margin:0 0 1em}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
+.pick{position:relative;display:block;border:1.5px solid #cdbf9f;border-radius:8px;padding:12px 14px;background:#fffdf7;cursor:pointer;font-weight:400;font-size:15px}
+.pick b{display:block;font-size:16px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.pick:has(input:checked){border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.pick:has(input:focus-visible){outline:3px solid #e0584e}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stats span{background:var(--ink);color:var(--sheet);padding:4px 10px;border-radius:3px;font:14px "IBM Plex Mono",monospace}
+.check{list-style:none;padding:0;display:grid;gap:4px}
+.check li::before{content:"○";display:inline-block;width:1.6em;color:var(--muted)}
+.check li.yes{color:var(--blue);font-weight:600}
+.check li.yes::before{content:"✓";color:var(--blue)}
+.preview{background:#fffdf7;border:1px solid #d8cdb3;padding:14px;border-radius:6px;white-space:pre-wrap;max-width:76ch;min-height:60px}
+mark{background:#f4c6c1;color:inherit;padding:0 2px;border-radius:2px}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.vchips span{font-size:13px;padding:2px 9px;border-radius:20px;border:1px solid #b9ad92}
+.vchips span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.phr div{background:#fffdf7;border:1px solid #d8cdb3;border-radius:6px;padding:12px 14px}
+.phr ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.ppok{font-size:14px;color:var(--blue);font-weight:600;min-height:1.4em}
+</style>
+<section id="v-field" class="view">
+  <div class="folder" data-tab="Field work · Operations">
+    <div class="mhead"><div><h2>Into the Field</h2><p>Training is over. Read a field report, write your own spy story and investigate a secret society with your team.</p><div class="lpd"><span>LPD 7 literature</span><span>LPD 3, 4+ writing</span><span>LPD 3, 5 speaking</span><span>LPD 10 strategies</span></div></div><span class="stamp">Active</span></div>
+
+    <div class="sheet">
+      <h3>C. The reading room: The last train from Lyon</h3>
+      <p class="task">Read the opening of this spy story (an original story written for this dossier). Notice how the writer uses the past perfect to tell you what had happened before.</p>
+      <div class="story">
+        <p>The station clock said 11.52 when Claire stepped onto the platform. Eight minutes. She had counted every minute since she had left the safe house that morning.</p>
+        <p>She kept her eyes on the floor. Three weeks earlier, a German officer had stopped her on this very platform and had asked for her papers. Her hands had been shaking so badly that she had almost dropped them. Tonight, she told herself, they would not shake.</p>
+        <p>The suitcase in her right hand looked ordinary – brown leather, a little worn at the corners. Nobody could see the radio transmitter that Henri had hidden under the false bottom. Henri. She had not heard from him since Tuesday. He had promised to be on this train, too.</p>
+        <p>"Mademoiselle?" A man in a grey coat was standing beside her. She had never seen him before, yet he smiled as if he knew her. "I believe you dropped this." He held out a cinema ticket – the signal they had agreed on in London, months ago.</p>
+        <p>Claire took the ticket. On the back, someone had written two words in pencil: NOT HENRI.</p>
+        <p>The train screamed into the station. Doors opened. The man in the grey coat had already disappeared into the crowd, and Claire suddenly understood why the platform felt so quiet. Every bench, every corner, every doorway was filled with men who were not reading their newspapers.</p>
+      </div>
+      <div data-ex="room" style="margin-top:16px"></div>
+      <h4>Your response</h4>
+      <div class="grid2">
+        <label>1. Which sentence created the most tension for you? Why?<textarea data-t="rr1"></textarea></label>
+        <label>2. What do you think had happened to Henri? Use the past perfect.<textarea data-t="rr2"></textarea></label>
+        <label>3. Find two past perfect forms in the story. What do they tell the reader?<textarea data-t="rr3"></textarea></label>
+        <label>4. Would you read the rest of this story? Why (not)?<textarea data-t="rr4"></textarea></label>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <h3>A. Creative writing: The night before</h3>
+      <p class="task">Write a spy story of <b>250–350 words</b>. Start at a dramatic moment, then use <b>flashbacks in the past perfect</b> to explain how your character got there – just like the story above.</p>
+      <h4>Step 1 · Choose your scenario</h4>
+      <div class="picks">
+        <label class="pick"><input type="radio" name="w_scn" data-t="w_scn" value="Bletchley Park, 1942"><b>Bletchley Park, 1942</b>A codebreaker discovers that someone in her hut has been copying decrypted messages.</label>
+        <label class="pick"><input type="radio" name="w_scn" data-t="w_scn" value="The Comet Line, Brussels, 1943"><b>The Comet Line, Brussels, 1943</b>A young courier has to guide a shot-down airman out of the city tonight.</label>
+        <label class="pick"><input type="radio" name="w_scn" data-t="w_scn" value="Trent Park, 1943"><b>Trent Park, 1943</b>A secret listener hears something in the German generals' conversation that changes everything.</label>
+        <label class="pick"><input type="radio" name="w_scn" data-t="w_scn" value="Berlin, August 1961"><b>Berlin, August 1961</b>The night the Wall goes up, an agent wakes up on the wrong side.</label>
+        <label class="pick"><input type="radio" name="w_scn" data-t="w_scn" value="London, today"><b>London, today</b>A cyber-spy finds a coded message hidden in a school's website.</label>
+      </div>
+      <h4>Step 2 · Plan</h4>
+      <div class="grid2">
+        <label>Title<input data-t="w_title" placeholder="e.g. Not Henri"></label>
+        <label>Narrator<select data-t="w_narr"><option value="">Choose…</option><option>First-person narrator (I …)</option><option>Third-person narrator (she / he …)</option></select></label>
+        <label>Characters (name + two character adjectives each)<textarea data-t="w_chars" placeholder="Agent Rose – courageous, stubborn …"></textarea></label>
+        <label>Timeline: what had happened before your opening scene?<textarea data-t="w_time" placeholder="1. She had been recruited in …&#10;2. Her contact had …"></textarea></label>
+      </div>
+      <h4>Step 3 · Write</h4>
+      <p class="small">Opening idea: "When the door finally opened, ___ realised that …" Your past perfect forms appear in red in the preview below.</p>
+      <label>Your story<textarea data-t="story" id="story" style="min-height:300px"></textarea></label>
+      <div class="stats" id="wStats"></div>
+      <div class="grid2">
+        <div><h4>Checklist</h4><ul class="check" id="wCheck"></ul></div>
+        <div><h4>Words you used</h4><p class="small" style="margin:0">Spy vocabulary</p><div class="vchips" id="wSpy"></div><p class="small" style="margin:6px 0 0">Character adjectives</p><div class="vchips" id="wAdj"></div></div>
+      </div>
+      <h4>Preview with past perfect highlighted</h4>
+      <div class="preview" id="wPrev"></div>
+      <h4>Step 4 · Check and assess yourself</h4>
+      <p class="task">Reread your story at least twice. Ask a classmate to proofread it. Then score yourself honestly (1 = not yet, 4 = excellent). Your teacher uses the same rubric.</p>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Criterion</th><th>What your teacher looks for</th><th>LPD</th><th>Me</th></tr></thead>
+        <tbody id="wRub"></tbody>
+      </table>
+      </div>
+      <p style="margin-top:14px"><button class="btn" data-act="write-file">File my story</button> <span class="small" id="wOk"></span></p>
+    </div>
+
+    <div class="sheet">
+      <h3>B. Group speaking: Society under investigation</h3>
+      <p class="task">In groups of 3–4, present a <b>5-minute investigative documentary pitch</b> about a secret society, followed by <b>2 minutes of questions</b> from the class. Your goal: decide whether the stories about your society are <b>fact, myth or somewhere in between</b>.</p>
+      <h4>Step 1 · Choose a society</h4>
+      <div class="picks">
+        <label class="pick"><input type="radio" name="sp_soc" data-t="sp_soc" value="The Illuminati"><b>The Illuminati</b>Bavaria, 1776. Banned after eleven years – famous ever since.</label>
+        <label class="pick"><input type="radio" name="sp_soc" data-t="sp_soc" value="The Freemasons"><b>The Freemasons</b>London, 1717. "Not a secret society, but a society with secrets."</label>
+        <label class="pick"><input type="radio" name="sp_soc" data-t="sp_soc" value="Skull and Bones"><b>Skull and Bones</b>Yale University, 1832. Presidents among its members.</label>
+        <label class="pick"><input type="radio" name="sp_soc" data-t="sp_soc" value="The Knights Templar"><b>The Knights Templar</b>Jerusalem, around 1119. Warrior monks, treasure legends.</label>
+        <label class="pick"><input type="radio" name="sp_soc" data-t="sp_soc" value="The Rosicrucians"><b>The Rosicrucians</b>Germany, early 1600s. Mysterious manifestos about hidden wisdom.</label>
+        <label class="pick"><input type="radio" name="sp_soc" data-t="sp_soc" value="The Cambridge Apostles"><b>The Cambridge Apostles</b>Cambridge, 1820. A debating club – and a recruiting ground for Soviet spies.</label>
+        <label class="pick"><input type="radio" name="sp_soc" data-t="sp_soc" value="The Order of Assassins"><b>The Order of Assassins</b>Persia and Syria, 11th–13th century. Fortress castles and legends.</label>
+      </div>
+      <h4>Step 2 · Divide the roles</h4>
+      <div class="grid2">
+        <label>Host and moderator (introduction, links, leads the Q&amp;A)<input data-t="sp_r1"></label>
+        <label>Historian (origin, history, facts)<input data-t="sp_r2"></label>
+        <label>Insider (symbols, rituals, famous members)<input data-t="sp_r3"></label>
+        <label>Myth-buster (conspiracy theories vs evidence)<input data-t="sp_r4"></label>
+      </div>
+      <h4>Step 3 · Research and outline (keywords only)</h4>
+      <div class="note"><b>Source check.</b> Who wrote it? Is it an expert, a museum, a university or a quality newspaper? How recent is it? Can you find the same fact in two other sources? Is it a fact, an opinion or a rumour? Avoid forums and conspiracy websites as evidence.</div>
+      <div class="grid2">
+        <label>Origin and history<textarea data-t="sp_o1"></textarea></label>
+        <label>Beliefs and aims<textarea data-t="sp_o2"></textarea></label>
+        <label>Symbols and rituals<textarea data-t="sp_o3"></textarea></label>
+        <label>Famous (or alleged) members<textarea data-t="sp_o4"></textarea></label>
+        <label>Myths vs evidence<textarea data-t="sp_o5"></textarea></label>
+        <label>Our verdict: fact, myth or in between? Why?<textarea data-t="sp_o6"></textarea></label>
+        <label>Sources we used (title + website)<textarea data-t="sp_src"></textarea></label>
+        <label>Character adjectives and spy words we will use<textarea data-t="sp_voc" placeholder="secretive, ambitious, clandestine, infiltrate …"></textarea></label>
+      </div>
+      <h4>Step 4 · Three past perfect sentences for your part</h4>
+      <p class="task">Write the sentences you will say. A ✓ appears when the app finds a past perfect.</p>
+      <div class="grid2">
+        <label>Sentence 1<input data-t="sp_pp1" placeholder="By the time the king banned them, they had …"><span class="ppok" data-pp="sp_pp1"></span></label>
+        <label>Sentence 2<input data-t="sp_pp2"><span class="ppok" data-pp="sp_pp2"></span></label>
+        <label>Sentence 3<input data-t="sp_pp3"><span class="ppok" data-pp="sp_pp3"></span></label>
+      </div>
+      <h4>Useful phrases</h4>
+      <div class="phr">
+        <div><b>Presenting</b><ul><li>Today we're going to investigate …</li><li>Let's start with the origins.</li><li>I'll now hand over to …</li><li>To sum up, our verdict is …</li></ul></div>
+        <div><b>Asking questions</b><ul><li>Could you tell us more about …?</li><li>What evidence is there that …?</li><li>Why do you think people still believe …?</li></ul></div>
+        <div><b>Reacting and interrupting</b><ul><li>That's a good point, but …</li><li>I see what you mean. However, …</li><li>Sorry to interrupt, but …</li><li>Let me add something to that.</li></ul></div>
+        <div><b>Handling questions</b><ul><li>That's a great question.</li><li>As far as we know, …</li><li>We couldn't find reliable evidence for that.</li><li>Let me check my notes.</li></ul></div>
+      </div>
+      <h4>Rubric</h4>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Criterion</th><th>What your teacher looks for</th><th>LPD</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td>Content and research</td><td>Accurate, relevant facts; myths clearly separated from evidence; reliable sources</td><td>LPD 3, 10</td><td>/4</td></tr>
+          <tr><td>Structure and teamwork</td><td>Clear introduction, body and verdict; fair roles; about 5 minutes</td><td>LPD 3</td><td>/4</td></tr>
+          <tr><td>Interaction</td><td>Answers questions, asks follow-up questions, reacts to others</td><td>LPD 5</td><td>/4</td></tr>
+          <tr><td>Vocabulary</td><td>Spy words and character adjectives used correctly</td><td>LPD 8</td><td>/4</td></tr>
+          <tr><td>Grammar</td><td>Correct tenses; at least 3 correct past perfect sentences per person</td><td>LPD 9</td><td>/4</td></tr>
+          <tr><td>Pronunciation and fluency</td><td>Clear, mostly fluent, correct word stress, speaks from keywords</td><td>LPD 3</td><td>/4</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h4>Peer feedback (for another group)</h4>
+      <div class="grid2">
+        <label>Group and society you watched<input data-t="pf_g"></label>
+        <label>Star 1: something they did well<input data-t="pf_s1"></label>
+        <label>Star 2: something else they did well<input data-t="pf_s2"></label>
+        <label>Wish: one thing they can improve<input data-t="pf_w"></label>
+      </div>
+      <p style="margin-top:14px"><button class="btn" data-act="speak-file">File our preparation</button> <span class="small" id="sOk"></span></p>
+    </div>
+  </div>
+  <nav class="pager" data-p="field"></nav>
+</section>
+
+<!-- ============ EXIT ============ -->
+<style>
+.cert{border:6px double var(--blue);padding:clamp(18px,4vw,36px);text-align:center;background:#fffdf7;border-radius:4px;margin-top:20px}
+.cert h3{font-size:clamp(28px,4vw,40px)}
+.cert .stamp{font-size:26px;margin:10px 0}
+</style>
+<section id="v-exit" class="view">
+  <div class="folder" data-tab="Exit · Final vetting">
+    <div class="mhead"><div><h2>Final Vetting</h2><p>Fifteen questions. One attempt. Score 70% or more to receive full clearance. Take your time and check every answer before you submit.</p><div class="lpd"><span>LPD 1, 2</span><span>LPD 6</span><span>LPD 8</span><span>LPD 9</span></div></div><span class="stamp">Vetting</span></div>
+    <div class="sheet">
+      <div data-ex="exit"></div>
+      <div id="cert"></div>
+    </div>
+  </div>
+  <nav class="pager" data-p="exit"></nav>
+</section>
+
+<!-- ============ LOG ============ -->
+<style>
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px;border:1.5px dashed #b9ad92;border-radius:8px;opacity:.45;font-size:14px}
+.badge b{font-size:16px}
+.badge.won{opacity:1;border-style:solid;border-color:var(--blue);background:#fffdf7}
+.badge svg{width:60px;height:60px}
+.logt td:nth-child(n+3){text-align:right;white-space:nowrap}
+.logt th:nth-child(n+3){text-align:right}
+.big{font:700 clamp(36px,6vw,56px) "Stardos Stencil",sans-serif;line-height:1}
+.totals{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+.totals small{display:block;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(10,12,16,.7);display:none;place-items:center;z-index:60;padding:16px}
+.overlay.on{display:grid}
+.overlay .sheet{max-width:440px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--sheet);padding:12px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:70;max-width:90vw;border:1px solid #4a4237}
+#toast.on{opacity:1}
+</style>
+<section id="v-log" class="view">
+  <div class="folder" data-tab="Mission log">
+    <div class="mhead"><div><h2>Mission Log</h2><p>Your scores, attempts and badges. Download everything as a PDF and hand it in to your teacher.</p></div><span class="stamp blue">Debrief</span></div>
+    <div class="sheet">
+      <div class="totals" id="totals"></div>
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" data-act="pdf">Download my dossier (PDF)</button><button class="btn ghost" data-act="reset">Reset</button></p>
+      <p class="small" id="pdfNote"></p>
+    </div>
+    <div class="sheet">
+      <h3>Badges</h3>
+      <div class="badges" id="badges"></div>
+    </div>
+    <div class="sheet">
+      <h3>Score list</h3>
+      <div class="scroll"><table class="logt"><thead><tr><th>Mission</th><th>Exercise</th><th>First try</th><th>Best</th><th>Attempts</th></tr></thead><tbody id="logBody"></tbody></table></div>
+      <p class="small">Writing and speaking are graded by your teacher; they show "filed" when you have handed in your work.</p>
+    </div>
+  </div>
+  <nav class="pager" data-p="log"></nav>
+</section>
+</main>
+
+<div class="overlay" id="resetBox" role="dialog" aria-modal="true" aria-labelledby="rbT">
+  <div class="sheet"><h3 id="rbT">Erase this dossier?</h3><p>All answers, scores and texts on this device will be deleted. Download your PDF first if you still need it.</p><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" data-act="reset-yes">Erase everything</button><button class="btn ghost" data-act="reset-no">Cancel</button></p></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:]+/g,'').replace(/\s+/g,' ').trim();
+const strip=s=>String(s??'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
+const KEY='nightingale-u4-v1';
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.ex=S.ex||{};S.done=S.done||{};S.text=S.text||{};S.flash=S.flash||[];
+let saveT;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}status()}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,350)}
+const toastEl=$('#toast');let toastT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),4200)}
+
+const TENSES=['present simple','present continuous','present perfect','past simple','past continuous','past perfect','future (will / going to)'];
+const ADJ=['ambitious','cautious','compassionate','considerate','courageous','envious','gullible','mischievous','prejudiced','resourceful','selfish','spontaneous','stubborn','superficial'];
+const VOCAB=[
+['cipher','CI-pher','een code, geheimschrift','a system of letters or symbols that hides the meaning of a message','The Germans believed their Enigma cipher was unbreakable.'],
+['clandestine','clan-DES-tine','geheim, heimelijk','done in secret, often because it is illegal','The agents met in a clandestine meeting in a dark car park.'],
+['codebreaker','CODE-break-er','een codekraker','someone who works out coded messages without knowing the key','Thousands of codebreakers worked at Bletchley Park.'],
+['cryptographer','cryp-TOG-ra-pher','een cryptograaf','an expert who designs or studies secret codes','A cryptographer invented a safer way to pay online.'],
+['informant','in-FOR-mant','een informant','someone who secretly gives information about other people','The Stasi had an informant in almost every block of flats.'],
+['to decrypt','to de-CRYPT','ontcijferen','to turn a coded message back into readable text','It took them three days to decrypt the message.'],
+['espionage','ES-pi-o-nage','spionage','secretly collecting information about another country or company','He was arrested for espionage and sent to prison.'],
+['to infiltrate','to IN-fil-trate','infiltreren','to secretly become part of a group to spy on it or harm it','The spy infiltrated the club to get close to NATO officers.'],
+['to intercept','to in-ter-CEPT','onderscheppen','to stop and catch something before it reaches its destination','The police intercepted the letter before it reached the embassy.'],
+['interrogation','in-ter-ro-GA-tion','een verhoor','a long session of intense questioning','After a twelve-hour interrogation, the suspect finally talked.'],
+['surveillance','sur-VEIL-lance','toezicht, observatie','the close watching of a person or place','The house was under surveillance day and night.'],
+['to bug','to BUG','afluisteren (met verborgen microfoons)','to hide a small microphone somewhere to listen secretly','The secret service had bugged the hotel room.'],
+['to encrypt','to en-CRYPT','versleutelen','to change a message into code so others cannot read it','WhatsApp encrypts your messages automatically.'],
+['to conceal','to con-CEAL','verbergen','to hide something carefully','She concealed the film inside a lipstick.'],
+['a recipient','a re-CIP-i-ent','een ontvanger','the person who receives a message or letter','Only the recipient had the key to the code.'],
+['a double agent','a dou-ble A-gent','een dubbelagent','a spy who pretends to work for one side but really works for the other','Garbo was the most successful double agent of the war.'],
+['a mole','a MOLE','een mol, infiltrant','a spy who works inside an organisation for a long time','For years, nobody suspected that the mole was the head of security.']];
+
+const EX={
+entry:{title:'Entry code',type:'gap',text:['Decrypted message: {meet at midnight/meetatmidnight}']},
+m1match:{title:'1.2 Match the definition',type:'select',opts:['clandestine','codebreaker','cryptographer','cipher','espionage','informant','interrogation','surveillance','to bug','to decrypt','to infiltrate','to intercept'],items:[
+{q:'a system of letters or symbols that hides the meaning of a message',a:'cipher'},
+{q:'to secretly become part of a group in order to spy on it or harm it',a:'to infiltrate'},
+{q:'a long session of intense questioning by the police or soldiers',a:'interrogation'},
+{q:'someone who secretly passes information about others to the police or a secret service',a:'informant'},
+{q:'to hide a small microphone in a room or phone in order to listen secretly',a:'to bug'},
+{q:'kept secret or done in secret, often because it is illegal',a:'clandestine'},
+{q:'an expert who designs or studies secret codes',a:'cryptographer'},
+{q:'to stop and catch a message or person before it reaches its destination',a:'to intercept'},
+{q:'the close watching of a person or place, especially by the police or army',a:'surveillance'},
+{q:'someone who works out the meaning of coded messages without knowing the key',a:'codebreaker'},
+{q:'the activity of secretly collecting information about another country or company',a:'espionage'},
+{q:'to turn a coded message back into normal, readable text',a:'to decrypt'}]},
+m1gap:{title:'1.3 Intercepted messages',type:'gap',text:[
+'<b>Message A – The Cambridge Five.</b> In the 1930s, Soviet intelligence recruited five brilliant students at Cambridge University. Over the next twenty years, these men {infiltrated} the highest levels of the British government and secret services. One of them, Kim Philby, even led the section that fought Soviet {espionage}! The five met their Soviet contacts in {clandestine} meetings in parks and pubs. MI5 kept Philby under {surveillance} for years, but it never found enough evidence. When he realised that he was about to face a new {interrogation}, he fled to Moscow in 1963.',
+'<b>Message B – The Stasi.</b> In East Germany, the Stasi used almost 190,000 unofficial {informants/informers} – ordinary people who reported on their neighbours, colleagues and even family members. Agents secretly {bugged} flats and offices and {intercepted} thousands of letters every day, which they opened with steam and sealed again.',
+'<b>Message C – Bletchley Park.</b> At Bletchley Park, thousands of {codebreakers} worked day and night to {decrypt} German messages. Mathematicians and {cryptographers} such as Alan Turing and Gordon Welchman designed machines that helped to crack the Enigma {cipher}.']},
+m1read:{title:'1.4 Reading: Secret writing',type:'mc',items:[
+{q:'What is the main idea of the text?',opts:['The history of secret writing is a long contest between code makers and codebreakers.','Modern computers have made secret writing impossible.','The Romans invented all the important codes.','Steganography is safer than cryptography.'],a:0},
+{q:'What is the difference between steganography and cryptography?',opts:['Steganography hides a message; cryptography changes the message itself.','Steganography changes the message; cryptography hides it.','Only the Greeks used steganography.','Cryptography always uses invisible ink.'],a:0},
+{q:'How could the receiver read a message written on a scytale?',opts:['By heating the leather strip.','By using a stick of exactly the same thickness.','By shifting each letter three places.','By using a keyword.'],a:1},
+{q:'Why is a Caesar cipher easy to break today?',opts:['Caesar published the key.','It needs a machine.','There are only 25 possible shifts.','It uses a keyword.'],a:2},
+{q:'"Indecipherable" (paragraph 4) means …',opts:['very old.','impossible to read without the key.','easy to understand.','written in French.'],a:1},
+{q:'Who first broke early versions of Enigma?',opts:['Alan Turing on his own.','Charles Babbage.','Polish mathematicians.','The German army.'],a:2},
+{q:'Which statement about modern encryption is true according to the text?',opts:['Everybody uses one shared key.','Many systems lock with a public key and unlock with a private key.','The public key is used to unlock messages.','Quantum computers have already broken all codes.'],a:1},
+{q:'★ What does the last sentence suggest?',opts:['Codebreakers have finally won.','Pupils should stop using WhatsApp.','Cryptography will soon disappear.','The story of secret writing is not over.'],a:3}]},
+m2radar:{title:'2.1 Tense radar',type:'select',opts:TENSES,items:[
+{q:'The agent <b>is waiting</b> for her contact at the station right now.',a:'present continuous'},
+{q:'MI6 <b>recruits</b> people from all walks of life.',a:'present simple'},
+{q:'We <b>have intercepted</b> three messages since Monday.',a:'present perfect'},
+{q:'Bletchley Park <b>cracked</b> the naval Enigma code in 1941.',a:'past simple'},
+{q:'The guard <b>was sleeping</b> when the spy entered the building.',a:'past continuous'},
+{q:'By the time the police arrived, the mole <b>had disappeared</b>.',a:'past perfect'},
+{q:'Don\'t worry, I <b>will destroy</b> the file after reading it.',a:'future (will / going to)'},
+{q:'<b>Have</b> you ever <b>met</b> a real spy?',a:'present perfect'},
+{q:'Every morning, the codebreakers <b>check</b> the new settings.',a:'present simple'},
+{q:'In the spring of 1944, thousands of agents <b>were preparing</b> for D-Day.',a:'past continuous'},
+{q:'She <b>had never seen</b> a cipher machine before she came to Bletchley.',a:'past perfect'},
+{q:'Look! Someone <b>is following</b> us.',a:'present continuous'}]},
+m2signal:{title:'2.2 Signal words',type:'select',opts:TENSES,items:[
+{q:'at the moment, right now',a:'present continuous'},
+{q:'usually, every day, always',a:'present simple'},
+{q:'ever, so far, since 2020',a:'present perfect'},
+{q:'ago, last year, in 1942',a:'past simple'},
+{q:'while … (two longer actions in the past)',a:'past continuous'},
+{q:'by the time … (in a story about the past)',a:'past perfect'},
+{q:'tomorrow, next week, in 2034',a:'future (will / going to)'},
+{q:'never … before (looking back from a past moment)',a:'past perfect'}]},
+m2gap:{title:'2.3 The agency that didn\'t exist',type:'gap',text:[
+'Most people {know} (know) MI6 from the James Bond films, but for a long time the British government {refused} (refuse) to admit that the service even existed. Officially, MI6 only {became} (become) "real" in 1994, when Parliament {passed} (pass) the Intelligence Services Act. Since then, the service {has slowly opened/has opened slowly} (slowly / open) its doors to the public.',
+'While the Cold War {was going on} (go on), MI6 {was} (be) based in Century House, an ugly office block in south London. By the time it moved to its famous green and cream headquarters at Vauxhall Cross in 1994, the service {had worked} (work) at Century House for thirty years. In September 2000, attackers {fired} (fire) a rocket at the new building. Luckily, it {caused} (cause) only minor damage and nobody {was} (be) hurt.',
+'Today, the service {employs} (employ) thousands of people, and at the moment it {is looking} (look) for recruits with very different talents: languages, technology, psychology. Its headquarters {has appeared} (appear) in several Bond films, so it is probably the most famous spy building in the world. MI6 {has existed} (exist) since 1909, which means it {will celebrate/is going to celebrate} (celebrate) its 125th birthday in 2034. So, {have you ever thought} (you / ever / think) about a career in intelligence?']},
+m3first:{title:'3.2 What happened first?',type:'mc',items:[
+{q:'"When Noor arrived in France in 1943, she had already learnt how to use a secret radio."',opts:['Noor arrived in France.','Noor learnt how to use a secret radio.'],a:1},
+{q:'"The Gestapo called Virginia Hall \'the limping lady\' because informants had described her."',opts:['Informants described her.','The Gestapo called her \'the limping lady\'.'],a:0},
+{q:'"Josephine Baker hid the notes in her sheet music after she had written them in invisible ink."',opts:['She hid the notes in her sheet music.','She wrote the notes in invisible ink.'],a:1},
+{q:'"The codebreakers celebrated because they had finally cracked the day\'s Enigma settings."',opts:['They cracked the settings.','They celebrated.'],a:0},
+{q:'"The spy burned the letter because she had already memorised it."',opts:['She burned the letter.','She memorised the letter.'],a:1},
+{q:'"The radio was silent. Someone had cut the wires."',opts:['Someone cut the wires.','The radio was silent.'],a:0},
+{q:'"After the agent had checked the street twice, she knocked on the door."',opts:['She knocked on the door.','She checked the street.'],a:1},
+{q:'"By the time the Germans searched the flat, the radio operator had moved to a new address."',opts:['The radio operator moved.','The Germans searched the flat.'],a:0}]},
+m3form:{title:'3.3 Form it',type:'gap',text:[
+'1. Noor {had learnt/had learned} (learn) Morse code before she flew to France.',
+'2. The informant {had not told/hadn\'t told} (not / tell) anyone about the meeting.',
+'3. {Had the agents destroyed} (the agents / destroy) the files before the police arrived?',
+'4. By 1943, the codebreakers {had broken} (break) many of the German codes.',
+'5. She knew the man was a mole because she {had seen} (see) him at the embassy.',
+'6. The recruits were exhausted. They {had not slept/hadn\'t slept} (not / sleep) for two days.',
+'7. When we found the safe house, the spies {had already left} (already / leave).',
+'8. Nobody could read the letter because someone {had written} (write) it in invisible ink.',
+'9. The agent recognised the code because her instructor {had taught} (teach) it to her in London.',
+'10. He {had never flown} (never / fly) in a plane before he jumped into occupied France.']},
+m3garbo:{title:'3.4 Agent Garbo',type:'gap',text:[
+'Juan Pujol García was a Spaniard who hated both Hitler and Stalin. In 1941, he {offered} (offer) his services to the British, but they {turned} (turn) him down. So Pujol {came up} (come up) with a bold plan: he {decided} (decide) to become a German spy first. The Germans {accepted} (accept) him and sent him to Britain – or so they thought. In fact, Pujol {had never set} (never / set) foot in Britain. He {stayed} (stay) in Lisbon, where he wrote "reports" that he {had copied} (copy) from a tourist guidebook, magazines and railway timetables.',
+'When the British finally {realised/realized} (realise) who he was, they {had already intercepted} (already / intercept) many of his messages. In 1942, they {recruited} (recruit) him and gave him the code name Garbo, because he was "the best actor in the world". By 1944, Garbo and his British handler {had created} (create) a network of 27 imaginary agents.',
+'His greatest moment {came} (come) on D-Day. After the Allies {had landed} (land) in Normandy, Garbo {told} (tell) Berlin that the invasion was only a trick and that the real attack would come at Calais. Hitler {believed} (believe) him and kept his troops waiting near Calais for weeks. In 1944, Garbo {received} (receive) an Iron Cross from the Germans – and a British medal from King George VI!']},
+m3join:{title:'3.5 Join the clues',type:'mc',items:[
+{q:'Clues: The spy escaped. Then the police arrived.',opts:['When the police arrived, the spy escaped.','When the police arrived, the spy had escaped.','When the police had arrived, the spy has escaped.'],a:1},
+{q:'Clues: She memorised the code. Then she burned the paper.',opts:['After she had memorised the code, she burned the paper.','After she memorised the code, she had burned the paper.','After she has memorised the code, she burned the paper.'],a:0},
+{q:'Clues: The agent left the café. Ten minutes later his contact came in.',opts:['By the time his contact had come in, the agent left the café.','By the time his contact comes in, the agent had left the café.','By the time his contact came in, the agent had left the café.'],a:2},
+{q:'Clues: Virginia Hall lost her leg in 1933. She joined the SOE in 1941.',opts:['Hall had joined the SOE before she lost her leg.','Hall had lost her leg before she joined the SOE.','Hall lost her leg after she had joined the SOE.'],a:1},
+{q:'Clues: Nobody warned him. He walked straight into the trap.',opts:['He walked straight into the trap because nobody had warned him.','He had walked straight into the trap because nobody warned him.','He walks straight into the trap because nobody had warned him.'],a:0},
+{q:'★ Clues: The codebreakers worked for 20 hours. Then they cracked the message.',opts:['The codebreakers have worked for 20 hours when they cracked the message.','The codebreakers had worked for 20 hours when they finally cracked the message.','The codebreakers worked for 20 hours when they had finally cracked the message.'],a:1}]},
+m3mole:{title:'3.6 Mole hunt',type:'mole',items:[
+{s:'On 3 March, Agent Swift arrived in Lyon.',fix:''},
+{s:'She had met her contact two days before she has received the radio.',fix:'received'},
+{s:'When she reached the safe house, someone had already searched it.',fix:''},
+{s:'At the station she realised that she lose her notebook on the train.',fix:'had lost'},
+{s:'She burned all her notes because she didn\'t want the Gestapo to find them.',fix:''},
+{s:'By the time London answered, Swift had leave the city.',fix:'had left'},
+{s:'She hadn\'t eat anything for two days when she finally found shelter.',fix:'hadn\'t eaten/had not eaten'},
+{s:'A farmer gave her food after he had heard her story.',fix:''},
+{s:'Two weeks later, she has crossed the Pyrenees into Spain.',fix:'crossed'},
+{s:'When she arrived in London, she had been away for six months.',fix:''}]},
+m4prof:{title:'4.1 Profile match',type:'select',opts:ADJ,items:[
+{q:'You dream of reaching the top and work hard to become successful.',a:'ambitious'},
+{q:'You always think twice and avoid taking unnecessary risks.',a:'cautious'},
+{q:'You feel deeply for people who suffer and want to help them.',a:'compassionate'},
+{q:'You always think about other people\'s feelings and needs.',a:'considerate'},
+{q:'You are not afraid to face danger.',a:'courageous'},
+{q:'You want what other people have.',a:'envious'},
+{q:'You believe everything people tell you, so you are easily fooled.',a:'gullible'},
+{q:'You love playing harmless tricks and causing a little trouble.',a:'mischievous'},
+{q:'You judge people unfairly before you even know them.',a:'prejudiced'},
+{q:'You always find a clever way out of a difficult situation.',a:'resourceful'},
+{q:'You only think about yourself and your own advantage.',a:'selfish'},
+{q:'You do things on the spur of the moment, without planning.',a:'spontaneous'},
+{q:'Once you have made up your mind, nobody can change it.',a:'stubborn'},
+{q:'You only care about appearances and never look below the surface.',a:'superficial'}]},
+m4syn:{title:'4.2 Synonyms and opposites',type:'select',opts:ADJ,items:[
+{q:'Same meaning as <b>jealous</b>',a:'envious'},
+{q:'Same meaning as <b>careful</b>',a:'cautious'},
+{q:'Same meaning as <b>thoughtful</b>',a:'considerate'},
+{q:'Same meaning as <b>naughty</b>',a:'mischievous'},
+{q:'Same meaning as <b>headstrong</b>',a:'stubborn'},
+{q:'Same meaning as <b>biased</b>',a:'prejudiced'},
+{q:'Opposite of <b>cowardly</b>',a:'courageous'},
+{q:'Opposite of <b>lazy</b>',a:'ambitious'},
+{q:'Opposite of <b>thorough</b>',a:'superficial'},
+{q:'Opposite of <b>suspicious</b>',a:'gullible'},
+{q:'Opposite of <b>calculated</b>',a:'spontaneous'},
+{q:'Opposite of <b>heartless</b>',a:'compassionate'}]},
+m4files:{title:'4.3 Personnel files',type:'gap',text:[
+'<b>Recruit "Nightjar".</b> Nightjar is extremely {courageous} (moedig): she once climbed out of a third-floor window to escape. She is also very {resourceful} (vindingrijk) and can open any lock with a hairpin. However, she can be {stubborn} (koppig) and rarely listens to orders. Risk: she sometimes acts in a {spontaneous} (spontaan) way without telling her team.',
+'<b>Recruit "Kestrel".</b> Kestrel is {ambitious} (ambitieus) and wants to become head of the agency one day. Colleagues describe him as {selfish} (egoïstisch), because he never shares information. He is also {envious} (jaloers) of Nightjar\'s success. Advice: do not trust him with sensitive files.',
+'<b>Recruit "Wren".</b> Wren is kind, {considerate} (attent) and {compassionate} (medelevend); informants trust her immediately. Unfortunately, she is also a little {gullible} (goedgelovig) and once believed a double agent\'s story. She needs to become more {cautious} (voorzichtig). Her {mischievous} (ondeugend) sense of humour keeps the team\'s spirits up.',
+'<b>Note to all recruiters.</b> Never judge a recruit on looks alone. A {superficial} (oppervlakkig) first impression can be wrong, and {prejudiced} (bevooroordeeld) officers make bad decisions.']},
+m4read:{title:'4.4 Reading: The real Illuminati',type:'mc',items:[
+{q:'What is the main purpose of the text?',opts:['To prove that the Illuminati still control the world.','To separate the real history of the Illuminati from the myths.','To persuade readers to join a secret society.','To review the film Angels & Demons.'],a:1},
+{q:'Why did the Illuminati meet in secret?',opts:['They were planning a revolution.','Weishaupt was very shy.','Their Enlightenment ideas were seen as dangerous in Catholic Bavaria.','The police were looking for them because of a theft.'],a:2},
+{q:'How did the Illuminati find new members?',opts:['They recruited Freemasons who shared their ideas.','They advertised in newspapers.','The Church sent them new members.','They only accepted Weishaupt\'s students.'],a:0},
+{q:'What happened in 1784?',opts:['Weishaupt founded the order.','The French Revolution started.','The Great Seal of the United States was designed.','The ruler of Bavaria banned all secret societies.'],a:3},
+{q:'Why did some writers blame the Illuminati for the French Revolution?',opts:['Weishaupt confessed it.','They needed someone to blame, although there was no real evidence.','The police had found secret plans in Paris.','Illuminati members led the revolution.'],a:1},
+{q:'According to the text, the eye in the pyramid …',opts:['was the official Illuminati logo.','was designed by Weishaupt himself.','became popular through fiction and has no proven link with the order.','appears on all Bavarian coins.'],a:2},
+{q:'★ "Raided" (paragraph 4) most likely means …',opts:['entered suddenly in order to search.','protected.','decorated.','sold.'],a:0},
+{q:'Which title fits the final paragraph best?',opts:['How to join the Illuminati','A secret that became a legend','The fall of Bavaria','Goethe\'s secret life'],a:1},
+{q:'True or false? The order had thousands of members from the very start.',opts:['True','False'],a:1},
+{q:'True or false? The real Order of the Illuminati existed for about eleven years.',opts:['True','False'],a:0}]},
+m4culture:{title:'4.5 Culture flash',type:'mc',items:[
+{q:'What did La Dame Blanche mainly do?',opts:['It cracked German codes.','It watched the railway lines and reported German train movements.','It printed secret newspapers.','It trained British codebreakers.'],a:1},
+{q:'Who did the Comet Line help?',opts:['German soldiers who wanted to desert.','British codebreakers.','Allied airmen who had been shot down.','Belgian politicians.'],a:2},
+{q:'★ What is the main difference with Bletchley Park?',opts:['The Belgian networks were made up of volunteers working in occupied territory.','The Belgian networks used computers.','Bletchley Park was in Belgium.','There is no real difference.'],a:0}]},
+room:{title:'C. Reading room',type:'mc',items:[
+{q:'Why does Claire feel so nervous on the platform?',opts:['She is late for the train.','Something frightening had happened to her there before.','She has lost her suitcase.','She has never travelled by train.'],a:1},
+{q:'★ What do the words NOT HENRI most likely suggest?',opts:['Claire should take the next train.','Henri bought the cinema ticket.','Henri may have been caught or may have betrayed her, so the plan has changed.','The man in the grey coat is Henri.'],a:2}]},
+exit:{title:'Final vetting',type:'mc',once:true,items:[
+{q:'A person who secretly joins an organisation to spy on it ___ it.',opts:['intercepts','infiltrates','decrypts','conceals'],a:1},
+{q:'The police kept the house under ___ for weeks.',opts:['espionage','interrogation','surveillance','cipher'],a:2},
+{q:'Which verb means "ontcijferen"?',opts:['to encrypt','to conceal','to intercept','to decrypt'],a:3},
+{q:'Someone who designs and studies secret codes is a …',opts:['cryptographer','recipient','mole','informant'],a:0},
+{q:'The meeting was ___: nobody was supposed to know about it.',opts:['gullible','clandestine','superficial','considerate'],a:1},
+{q:'When we arrived at the station, the train ___.',opts:['has already left','already leaves','had already left','is already leaving'],a:2},
+{q:'She ___ the code before she met her contact.',opts:['had memorised','has memorised','memorises','had memorise'],a:0},
+{q:'By the time the war ended, Bletchley Park ___ thousands of messages.',opts:['decrypts','has decrypted','is decrypting','had decrypted'],a:3},
+{q:'At the moment, the agency ___ new recruits.',opts:['is looking for','looks for','had looked for','looked for'],a:0},
+{q:'MI6 ___ since 1909.',opts:['exists','existed','has existed','is existing'],a:2},
+{q:'Someone who believes everything people say is …',opts:['cautious','gullible','stubborn','resourceful'],a:1},
+{q:'The opposite of cowardly is …',opts:['envious','selfish','mischievous','courageous'],a:3},
+{q:'She always finds a clever solution to every problem. She is very …',opts:['resourceful','prejudiced','superficial','spontaneous'],a:0},
+{q:'According to the reading text, the Illuminati were founded …',opts:['in London in 1717.','at Yale in 1832.','in Bavaria in 1776.','in Paris in 1789.'],a:2},
+{q:'The Comet Line helped …',opts:['German generals to escape from Trent Park.','Allied airmen to escape through France to Spain.','codebreakers to crack Enigma.','Belgian trains to reach the Netherlands.'],a:1}]}
+};
+for(const e of Object.values(EX)){
+  if(e.type==='gap'){e.keys=[];e.hints=[];const re=/\{([^}]+)\}\s*(?:\(([^)]+)\))?/g;let m;const all=e.text.join(' ');while((m=re.exec(all))){e.keys.push(m[1]);e.hints.push(m[2]||'')}e.pts=e.keys.length}
+  else e.pts=e.items.length;
+}
+const MIS=[
+{id:'briefing',name:'Briefing',items:['entry']},
+{id:'m1',name:'Mission 1',items:['flash','m1match','m1gap','m1read','m1cipher']},
+{id:'m2',name:'Mission 2',items:['m2radar','m2signal','m2gap']},
+{id:'m3',name:'Mission 3',items:['m3brief','m3first','m3form','m3garbo','m3join','m3mole']},
+{id:'m4',name:'Mission 4',items:['m4prof','m4syn','m4files','m4read','m4culture']},
+{id:'field',name:'Field work',items:['room','write','speak']},
+{id:'exit',name:'Exit quiz',items:['exit']}];
+const UNSC={flash:'1.1 Agent flashcards',m1cipher:'1.5 Cipher challenge',m3brief:'3.1 Grammar briefing',write:'A. Spy story (teacher-graded)',speak:'B. Group speaking (teacher-graded)'};
+const SCORED=Object.keys(EX);
+const MAXP=SCORED.reduce((a,id)=>a+EX[id].pts,0);
+const VIEWS=['briefing','m1','m2','m3','m4','field','exit','log'];
+const VNAME={briefing:'Briefing',m1:'Mission 1',m2:'Mission 2',m3:'Mission 3',m4:'Mission 4',field:'Field work',exit:'Exit quiz',log:'Mission log'};
+const LINKS=[
+['YouTube','The Grammar Gameshow, episode 13: the past perfect','BBC Learning English · quiz-show video','https://www.youtube.com/watch?v=05HXVE05vjg'],
+['YouTube','English In A Minute: the past perfect tense','BBC Learning English · search result on YouTube','https://www.youtube.com/results?search_query=BBC+Learning+English+English+In+A+Minute+past+perfect+tense'],
+['YouTube','Narrative tenses: past simple, continuous and perfect','BBC Learning English · search result on YouTube','https://www.youtube.com/results?search_query=BBC+Learning+English+narrative+tenses'],
+['YouTube','Present perfect or past simple?','BBC Learning English · search result on YouTube','https://www.youtube.com/results?search_query=BBC+Learning+English+present+perfect+or+past+simple'],
+['Website','Past perfect: explanation and exercises','British Council LearnEnglish · B1–B2','https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/past-perfect'],
+['Website','Murder Mystery, scene 2: language focus','British Council · past simple and past perfect in a mystery','https://learnenglish.britishcouncil.org/general-english/video-series/word-street/wots-murder-mystery/murder-mystery-scene-2-language-focus'],
+['Website','Telling a story: narrative tenses','British Council English Online · two-minute lesson','https://englishonline.britishcouncil.org/blog/mini-english-lessons/telling-a-story-narrative-tenses/'],
+['Website','How to use the past perfect','Perfect English Grammar · rules and examples','https://www.perfect-english-grammar.com/past-perfect-use.html'],
+['Website','Past simple or past perfect? Exercise','Perfect English Grammar · with answers','https://perfect-english-grammar.com/past-perfect-exercise-3.html'],
+['Website','Using narrative tenses','Cambridge Dictionary blog','https://dictionaryblog.cambridge.org/2017/07/26/when-no-one-was-looking-she-opened-the-door-using-narrative-tenses']];
+const WRUB=[['Task and plot','Clear setting, characters and a dramatic opening with a flashback','LPD 3'],['Creativity and atmosphere','Original ideas, tension, vivid details','LPD 4+'],['Tenses and past perfect','At least 6 correct past perfect forms; consistent past tenses','LPD 9'],['Vocabulary','At least 5 spy words and 2 character adjectives, used correctly','LPD 8'],['Structure','Paragraphs, linking words, a clear ending or cliffhanger','LPD 3'],['Accuracy','Spelling, punctuation, word order','LPD 3']];
+const SPY=[['cipher',/\bciphers?\b/i],['clandestine',/\bclandestine/i],['codebreaker',/\bcode-?breakers?\b/i],['cryptographer',/\bcryptographers?\b/i],['informant',/\binformants?\b/i],['decrypt',/\bdecrypt(s|ed|ing|ion)?\b/i],['espionage',/\bespionage\b/i],['infiltrate',/\binfiltrat(e|es|ed|ing|ion)\b/i],['intercept',/\bintercept(s|ed|ing|ion)?\b/i],['interrogation',/\binterrogat(e|es|ed|ing|ion|ions|or|ors)\b/i],['surveillance',/\bsurveillance\b/i],['bug',/\bbug(s|ged|ging)?\b/i],['encrypt',/\bencrypt(s|ed|ing|ion)?\b/i],['conceal',/\bconceal(s|ed|ing)?\b/i],['recipient',/\brecipients?\b/i],['double agent',/\bdouble agents?\b/i],['mole',/\bmoles?\b/i]];
+const IRR=new Set('been done gone seen taken given written known broken chosen spoken stolen forgotten hidden eaten fallen driven ridden risen shaken flown grown thrown drawn shown sworn worn torn begun run swum sung rung drunk sunk come become overcome made had said paid laid told sold found bought brought thought caught taught fought sought left felt kept slept swept meant met lost sent spent built lent bent heard held read led fed fled got gotten shot hit hurt cut put set let shut quit split spread cost burst understood stood won dug hung struck stuck sat spun slid lit crept wept knelt dealt dreamt learnt burnt spelt smelt spoilt sprung woken forgiven forbidden mistaken undertaken beaten bitten bled bred dived froze frozen ground shone slain sped spat strode strove swung wound wrung'.split(' '));
+const PPRE=/\b(had|hadn['’]t|['’]d)\s+((?:(?:not|never|already|just|ever|finally|always|also|recently|secretly|once|suddenly|long|still)\s+)*)([a-z]+)\b/gi;
+function ppFind(t){const out=[];let m;PPRE.lastIndex=0;while((m=PPRE.exec(t))){const w=m[3].toLowerCase();if(IRR.has(w)||(w.length>3&&/ed$/.test(w)&&w!=='need'))out.push([m.index,m[0].length])}return out}
+const words=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
+const best=id=>(S.ex[id]&&S.ex[id].best)||0;
+const tried=id=>!!(S.ex[id]&&S.ex[id].attempts);
+const isDone=x=>EX[x]?tried(x):!!S.done[x];
+const caesar=(t,s)=>String(t).toUpperCase().replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65+s)%26+65));
+
+/* ---------- exercises ---------- */
+function host(id){return $(`[data-ex="${id}"]`)}
+function itemEls(id){const h=host(id),t=EX[id].type;return $$(t==='select'?'.row':t==='gap'?'.gapw':t==='mc'?'.mcq':'.mole',h)}
+function renderEx(id){
+  const e=EX[id],h=host(id);if(!h)return;let body='';
+  if(e.type==='select')body=e.items.map((it,i)=>`<div class="row"><div class="q"><span class="n">${i+1}</span>${it.q}</div><div class="ctl"><select data-k="${i}" aria-label="Answer ${i+1}"><option value="">Choose…</option>${e.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select><span class="key"></span></div></div>`).join('');
+  else if(e.type==='gap'){let k=0;body='<div class="gap">'+e.text.map(p=>'<p>'+p.split(/\{([^}]+)\}/).map((s,j)=>{if(j%2===0)return s;const n=k++;return `<span class="gapw"><input data-k="${n}" size="${Math.max(7,s.split('/')[0].length+2)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${n+1}"><span class="key"></span></span>`}).join('')+'</p>').join('')+'</div>'}
+  else if(e.type==='mc')body=e.items.map((it,i)=>`<fieldset class="mcq"><legend><span class="n">${i+1}</span>${esc(it.q)}</legend><div class="opts">${it.opts.map((o,j)=>`<label class="opt"><input type="radio" name="${id}-${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div><span class="key"></span></fieldset>`).join('');
+  else if(e.type==='mole')body=e.items.map((it,i)=>`<div class="mole"><p><span class="n">${i+1}</span>${esc(it.s)}</p><div class="moc"><label class="opt"><input type="radio" name="${id}-${i}" value="c"><span>Correct</span></label><label class="opt"><input type="radio" name="${id}-${i}" value="w"><span>Wrong</span></label><input class="fix" data-fix="${i}" placeholder="Correct verb form" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Correction for sentence ${i+1}"></div><span class="key"></span></div>`).join('');
+  h.innerHTML=`<div class="exbody">${body}</div><div class="exfoot"><button class="btn" data-act="check">${e.once?'Submit final answers':'Check answers'}</button><button class="btn ghost" data-act="reveal" hidden>Show the key</button><span class="res" aria-live="polite"></span></div>`;
+  const st=S.ex[id];
+  if(st&&st.ans){
+    if(e.type==='select'||e.type==='gap')$$('[data-k]',h).forEach((el,i)=>{el.value=st.ans[i]||''});
+    else if(e.type==='mc')st.ans.forEach((v,i)=>{if(v!=='')(h.querySelector(`input[name="${id}-${i}"][value="${v}"]`)||{}).checked=true});
+    else st.ans.forEach((v,i)=>{if(v.c)(h.querySelector(`input[name="${id}-${i}"][value="${v.c}"]`)||{}).checked=true;h.querySelector(`[data-fix="${i}"]`).value=v.f||''});
+  }
+  paint(id);
+}
+function getAns(id){
+  const e=EX[id],h=host(id);
+  if(e.type==='select'||e.type==='gap')return $$('[data-k]',h).map(x=>x.value);
+  if(e.type==='mc')return e.items.map((_,i)=>{const r=h.querySelector(`input[name="${id}-${i}"]:checked`);return r?r.value:''});
+  return e.items.map((_,i)=>{const r=h.querySelector(`input[name="${id}-${i}"]:checked`);return{c:r?r.value:'',f:h.querySelector(`[data-fix="${i}"]`).value}});
+}
+function right(e,i,v){
+  if(e.type==='select')return v===e.items[i].a;
+  if(e.type==='gap')return e.keys[i].split('/').map(norm).includes(norm(v));
+  if(e.type==='mc')return v!==''&&+v===e.items[i].a;
+  const it=e.items[i];return it.fix?(v.c==='w'&&it.fix.split('/').map(norm).includes(norm(v.f))):v.c==='c';
+}
+function keyText(e,i){
+  if(e.type==='select')return '→ '+e.items[i].a;
+  if(e.type==='gap')return e.keys[i].split('/')[0];
+  if(e.type==='mc')return 'Key: '+e.items[i].opts[e.items[i].a];
+  const f=e.items[i].fix;return f?'Wrong → '+f.split('/')[0]:'Correct';
+}
+const answered=v=>typeof v==='string'?v.trim()!=='':!!(v&&v.c);
+function check(id){
+  const e=EX[id],st=S.ex[id]||(S.ex[id]={});if(st.revealed)return;
+  const ans=getAns(id);
+  if(e.once&&!ans.every(answered)){toast('Answer every question before you submit.');return}
+  if(!ans.some(answered)){toast('Fill in some answers first.');return}
+  const r=ans.map((v,i)=>right(e,i,v)),sc=r.filter(Boolean).length;
+  st.ans=ans;st.marks=r;st.attempts=(st.attempts||0)+1;if(st.first==null)st.first=sc;st.best=Math.max(st.best||0,sc);st.last=sc;
+  if(e.once)st.revealed=true;
+  save();paint(id);
+  toast(sc===e.pts?`Perfect: ${sc}/${e.pts}. Well done, agent!`:`${sc}/${e.pts}. Correct the red answers and check again.`);
+  if(id==='entry')unlock();
+  if(id==='exit')renderCert();
+}
+function paint(id){
+  const e=EX[id],st=S.ex[id]||{},h=host(id);if(!h)return;const els=itemEls(id);
+  els.forEach((el,i)=>{const m=st.marks?st.marks[i]:null;el.classList.toggle('ok',m===true);el.classList.toggle('bad',m===false);const k=el.querySelector('.key');if(k)k.textContent=st.revealed&&m!==true?keyText(e,i):''});
+  const cb=$('[data-act="check"]',h),rb=$('[data-act="reveal"]',h),res=$('.res',h);
+  if(st.revealed){$$('input,select',h).forEach(x=>x.disabled=true);cb.hidden=true;rb.hidden=true}
+  else rb.hidden=!st.attempts||!!e.once;
+  res.textContent=st.attempts?(e.once?`Final score: ${st.best}/${e.pts}`:`Last check ${st.last}/${e.pts} · best ${st.best} · first try ${st.first} · ${st.attempts} attempt${st.attempts>1?'s':''}${st.revealed?' · key shown':''}`):`${e.pts} point${e.pts>1?'s':''}`;
+}
+function reveal(id,b){
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure? This locks the exercise';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Show the key'}},4000);return}
+  const st=S.ex[id]||(S.ex[id]={});st.revealed=true;save();paint(id);
+}
+function onAns(ev){
+  const t=ev.target;if(t.closest('[data-t]'))return;const h=t.closest('[data-ex]');if(!h)return;
+  const id=h.dataset.ex,st=S.ex[id]||(S.ex[id]={});if(st.revealed)return;
+  st.ans=getAns(id);
+  const it=t.closest('.row,.gapw,.mcq,.mole');if(it){it.classList.remove('ok','bad');const i=itemEls(id).indexOf(it);if(st.marks&&i>-1)st.marks[i]=null}
+  saveSoon();
+}
+document.addEventListener('input',onAns);document.addEventListener('change',onAns);
+
+/* ---------- text fields ---------- */
+function onText(ev){
+  const el=ev.target.closest('[data-t]');if(!el)return;const k=el.dataset.t;
+  if(el.type==='radio'){if(el.checked)S.text[k]=el.value}else S.text[k]=el.value;
+  saveSoon();
+  if(k==='story'||k==='w_title'||k==='w_scn')writeStats();
+  if(k==='c_plain')cipherOut();
+  if(/^sp_pp/.test(k))ppMarks();
+}
+document.addEventListener('input',onText);document.addEventListener('change',onText);
+function bindText(){$$('[data-t]').forEach(el=>{const k=el.dataset.t,v=S.text[k];if(v==null)return;if(el.type==='radio')el.checked=v===el.value;else el.value=v})}
+
+/* ---------- wheel ---------- */
+function wheel(box,init,onChange){
+  const step=360/26,L=i=>String.fromCharCode(65+i);
+  const ring=(r,c)=>Array.from({length:26},(_,i)=>{const a=i*step*Math.PI/180,x=(200+r*Math.sin(a)).toFixed(1),y=(200-r*Math.cos(a)).toFixed(1);return `<text class="${c}" x="${x}" y="${y}" transform="rotate(${(i*step).toFixed(2)} ${x} ${y})">${L(i)}</text>`}).join('');
+  box.innerHTML=`<svg viewBox="0 0 400 400" class="wheel" role="img" aria-label="Caesar cipher wheel"><circle cx="200" cy="200" r="194" class="w-out"/><circle cx="200" cy="200" r="141" class="w-gap"/>${ring(167,'lo')}<g class="inner"><circle cx="200" cy="200" r="136" class="w-in"/>${ring(115,'li')}<circle cx="200" cy="200" r="86" class="w-hub"/></g><path d="M200 30 l-9 -16 h18z" class="w-ptr"/><text x="200" y="203" class="w-sh">0</text><text x="200" y="232" class="w-lab">shift</text></svg><div class="wctl"><button class="btn sq" type="button" data-d="-1" aria-label="Shift down">−</button><input type="range" min="0" max="25" value="0" aria-label="Shift"><button class="btn sq" type="button" data-d="1" aria-label="Shift up">+</button><output>A → A</output></div>`;
+  const g=$('.inner',box),sh=$('.w-sh',box),rng=$('input',box),out=$('output',box);let cur=0;
+  function set(n){cur=((n%26)+26)%26;g.style.transform=`rotate(${-cur*step}deg)`;sh.textContent=cur;rng.value=cur;out.textContent=`A → ${L(cur)}`;if(onChange)onChange(cur)}
+  $$('[data-d]',box).forEach(b=>b.addEventListener('click',()=>set(cur+ +b.dataset.d)));
+  rng.addEventListener('input',()=>set(+rng.value));
+  set(init||0);
+}
+function cipherOut(){const s=+(S.text.c_shift||0);$('#cShift').textContent=s;$('#cOut').textContent=caesar(S.text.c_plain||'',s)}
+
+/* ---------- flashcards ---------- */
+function renderFlash(){
+  $('#flash').innerHTML=VOCAB.map((v,i)=>`<button type="button" class="fc${S.flash.includes(i)?' seen':''}" data-fc="${i}"><b>${esc(v[0])}</b><span class="st">${esc(v[1])}</span><span class="hint">Tap to reveal</span><span class="back"><strong>${esc(v[2])}</strong><br>${esc(v[3])}<br><em>"${esc(v[4])}"</em></span></button>`).join('');
+  fcCount();
+}
+function fcCount(){$('#fcCount').textContent=`(${S.flash.length}/${VOCAB.length} studied)`}
+
+/* ---------- past perfect timeline ---------- */
+const TL=[
+['When Noor <span class="b">arrived</span> in France, she <span class="r">had already learnt</span> Morse code.','learnt Morse code','had learnt','arrived in France','arrived'],
+['By the time the police <span class="b">came</span>, the spy <span class="r">had escaped</span>.','the spy escaped','had escaped','the police came','came'],
+['Dahl <span class="r">had crashed</span> his plane before he <span class="b">became</span> a spy.','crashed his plane','had crashed','became a spy','became'],
+['I <span class="b">recognised</span> him because I <span class="r">had seen</span> his photo in the file.','saw his photo','had seen','recognised him','recognised']];
+function tl(i){const t=TL[i];$('#tl1').textContent=t[1];$('#tl1f').textContent=t[2];$('#tl2').textContent=t[3];$('#tl2f').textContent=t[4];$('#tlS').innerHTML=t[0];$$('#tlChips .chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===i))}
+
+/* ---------- writing ---------- */
+function writeStats(){
+  const t=S.text.story||'',w=words(t),pp=ppFind(t);
+  const spy=SPY.filter(([,re])=>re.test(t)).map(x=>x[0]),adj=ADJ.filter(a=>new RegExp('\\b'+a+'\\b','i').test(t));
+  $('#wStats').innerHTML=`<span>${w} words</span><span>${pp.length} past perfect</span><span>${spy.length} spy words</span><span>${adj.length} adjectives</span>`;
+  const items=[[!!S.text.w_scn,'Scenario chosen'],[!!(S.text.w_title||'').trim(),'Title'],[w>=250&&w<=350,'250–350 words'],[pp.length>=6,'At least 6 past perfect forms'],[spy.length>=5,'At least 5 spy words'],[adj.length>=2,'At least 2 character adjectives']];
+  $('#wCheck').innerHTML=items.map(([ok,l])=>`<li class="${ok?'yes':''}">${l}</li>`).join('');
+  $('#wSpy').innerHTML=SPY.map(([n])=>`<span class="${spy.includes(n)?'on':''}">${n}</span>`).join('');
+  $('#wAdj').innerHTML=ADJ.map(a=>`<span class="${adj.includes(a)?'on':''}">${a}</span>`).join('');
+  let out='',p=0;for(const[i,l]of pp){out+=esc(t.slice(p,i))+'<mark>'+esc(t.slice(i,i+l))+'</mark>';p=i+l}out+=esc(t.slice(p));
+  $('#wPrev').innerHTML=out||'<span class="small">Your story will appear here.</span>';
+  return{w,pp:pp.length,spy,adj,items};
+}
+function renderRubric(){$('#wRub').innerHTML=WRUB.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><select data-t="w_sa${i}" aria-label="Self-assessment ${r[0]}" style="min-width:76px"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>`).join('')}
+function ppMarks(){$$('[data-pp]').forEach(s=>{s.textContent=ppFind(S.text[s.dataset.pp]||'').length?'✓ past perfect found':''})}
+
+/* ---------- status ---------- */
+const LEVELS=[[0,'Recruit'],[.2,'Trainee'],[.4,'Field agent'],[.6,'Senior agent'],[.8,'Station chief']];
+function status(){
+  let all=0,dn=0;
+  MIS.forEach(m=>{const d=m.items.filter(isDone).length;all+=m.items.length;dn+=d;const a=$(`.rotors a[data-m="${m.id}"]`);if(!a)return;$('.rp',a).style.strokeDashoffset=(94.25*(1-d/m.items.length)).toFixed(2);a.classList.toggle('full',d===m.items.length);a.title=`${m.name}: ${d}/${m.items.length} tasks`});
+  const f=dn/all,pts=SCORED.reduce((a,id)=>a+best(id),0);
+  let lv='Recruit';LEVELS.forEach(([t,n])=>{if(f>=t)lv=n});
+  if(tried('exit')&&best('exit')/EX.exit.pts>=.7&&f>=.8)lv='Full clearance';
+  $('#lvl').textContent=lv;$('#pts').textContent=`${Math.round(f*100)}% done · ${pts}/${MAXP} pts`;$('#meter').style.width=(f*100).toFixed(1)+'%';
+  return{f,pts,lv};
+}
+function unlock(){if(best('entry')>=1)document.body.classList.add('unlocked')}
+
+/* ---------- badges, log, certificate ---------- */
+const pct=ids=>{const m=ids.reduce((a,id)=>a+EX[id].pts,0);return ids.reduce((a,id)=>a+best(id),0)/m};
+const BADGES=[
+['Codebreaker','Cracked the entry code and sent your own cipher',()=>best('entry')>=1&&!!S.done.m1cipher],
+['Lexicon','80% or more on the Mission 1 vocabulary tasks',()=>pct(['m1match','m1gap'])>=.8],
+['Time traveller','80% or more on the past perfect tasks',()=>pct(['m3first','m3form','m3garbo','m3join'])>=.8],
+['Mole hunter','At least 8 out of 10 in the mole hunt',()=>best('m3mole')>=8],
+['Profiler','80% or more on the character tasks',()=>pct(['m4prof','m4syn','m4files'])>=.8],
+['Storyteller','Filed your spy story',()=>!!S.done.write],
+['Cleared','Passed the final vetting with 70% or more',()=>tried('exit')&&best('exit')/EX.exit.pts>=.7]];
+function seal(l){return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#1c4f92" stroke-width="3" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="22" fill="#1c4f92"/><text x="32" y="40" fill="#f8f3e6" font-family="Stardos Stencil, sans-serif" font-size="22" text-anchor="middle">${l}</text></svg>`}
+function renderLog(){
+  const s=status();
+  $('#totals').innerHTML=`<div><small>Points</small><span class="big">${s.pts}</span> / ${MAXP}</div><div><small>Completed</small><span class="big">${Math.round(s.f*100)}%</span></div><div><small>Clearance</small><span class="big" style="font-size:clamp(24px,3.4vw,32px)">${esc(s.lv)}</span></div><div><small>Agent</small><b>${esc(S.text.name||'–')}</b><br>${esc(S.text.code?'Codename '+S.text.code:'')}${S.text.cls?' · '+esc(S.text.cls):''}</div>`;
+  $('#badges').innerHTML=BADGES.map(([n,d,f])=>`<div class="badge${f()?' won':''}">${seal(n[0])}<b>${n}</b><span>${d}</span></div>`).join('');
+  $('#logBody').innerHTML=MIS.map(m=>m.items.map(x=>{if(EX[x]){const st=S.ex[x]||{};return `<tr><td>${m.name}</td><td>${esc(EX[x].title)}</td><td>${st.attempts?st.first+'/'+EX[x].pts:'–'}</td><td>${st.attempts?st.best+'/'+EX[x].pts:'–'}</td><td>${st.attempts||0}${st.revealed&&!EX[x].once?' · key':''}</td></tr>`}return `<tr><td>${m.name}</td><td>${esc(UNSC[x])}</td><td colspan="3">${S.done[x]?'filed ✓':'open'}</td></tr>`}).join('')).join('');
+}
+function renderCert(){
+  const c=$('#cert');if(!tried('exit')){c.innerHTML='';return}
+  const sc=best('exit'),ok=sc/EX.exit.pts>=.7,d=new Date();
+  c.innerHTML=ok?`<div class="cert"><p class="small">Operation Nightingale · Unit 4</p><h3>Certificate of clearance</h3><p>This certifies that</p><p style="font:24px 'Special Elite',monospace">${esc(S.text.name||'Agent')}${S.text.code?' · codename '+esc(S.text.code):''}</p><p>has passed the final vetting with <b>${sc}/${EX.exit.pts}</b>.</p><span class="stamp blue">Cleared</span><p class="small">${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}</p></div>`:`<div class="note red"><b>Not cleared yet: ${sc}/${EX.exit.pts}.</b> You needed 11 or more. Study the keys above and talk to your teacher about a new vetting.</div>`;
+}
+
+/* ---------- PDF ---------- */
+let dlP=null;
+function getDL(){if(!dlP)dlP=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null);return dlP}
+getDL();
+function makePDF(){
+  const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+  const d=new J({unit:'mm',format:'a4'}),L=15,W=180;let y=18;
+  const clean=s=>strip(s).replace(/[‘’´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/★\s?/g,'').replace(/[✓]/g,'v').replace(/[^\x00-\xFF\n]/g,'');
+  const need=h=>{if(y+h>283){d.addPage();y=18}};
+  const P=(s,o={})=>{const sz=o.size||10;d.setFont('helvetica',o.b?'bold':o.i?'italic':'normal');d.setFontSize(sz);d.setTextColor(...(o.c||[30,26,21]));const x=o.x||0;const lines=d.splitTextToSize(clean(s),W-x);const lh=sz*.43;lines.forEach(ln=>{need(lh);d.text(ln,L+x,y);y+=lh});y+=o.after==null?1.2:o.after};
+  const H=(s)=>{need(14);y+=3;d.setDrawColor(30,26,21);d.setLineWidth(.4);d.line(L,y-4.5,L+W,y-4.5);P(s,{size:13,b:true,after:1.5})};
+  const s=status(),dt=new Date();
+  d.setFillColor(29,35,43);d.rect(0,0,210,46,'F');d.setTextColor(236,231,218);d.setFont('helvetica','bold');d.setFontSize(22);d.text('Operation Nightingale',L,20);
+  d.setFont('helvetica','normal');d.setFontSize(11);d.text('Unit 4 - Shrouded in mystery · Agent dossier'.replace('·','-'),L,28);
+  d.text(clean(`Agent: ${S.text.name||'-'}   Class: ${S.text.cls||'-'}   Codename: ${S.text.code||'-'}`),L,36);
+  d.text(`Date: ${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}`,L,42);
+  d.setTextColor(179,38,30);d.setFont('helvetica','bold');d.setFontSize(14);d.text('CLASSIFIED',195,20,{align:'right'});
+  y=56;
+  P(`Points: ${s.pts} / ${MAXP}    Completed: ${Math.round(s.f*100)}%    Clearance: ${s.lv}`,{size:12,b:true,after:2});
+  P('Badges: '+(BADGES.filter(b=>b[2]()).map(b=>b[0]).join(', ')||'none yet'),{after:3});
+  H('Score list');
+  MIS.forEach(m=>m.items.forEach(x=>{if(EX[x]){const st=S.ex[x]||{};P(`${m.name} - ${EX[x].title}: ${st.attempts?`best ${st.best}/${EX[x].pts}, first try ${st.first}/${EX[x].pts}, ${st.attempts} attempt(s)${st.revealed&&!EX[x].once?', key shown':''}`:'not done'}`,{after:.6})}else P(`${m.name} - ${UNSC[x]}: ${S.done[x]?'filed':'open'}`,{after:.6})}));
+  SCORED.forEach(id=>{
+    const e=EX[id],st=S.ex[id];if(!st||!st.ans)return;H(e.title+(st.attempts?`  (${st.best}/${e.pts})`:''));
+    st.ans.forEach((v,i)=>{
+      const ok=st.attempts?(right(e,i,v)?'correct':'wrong'):'not checked',col=ok==='correct'?[28,79,146]:ok==='wrong'?[179,38,30]:[95,86,71];
+      let q,a;
+      if(e.type==='select'){q=e.items[i].q;a=v}
+      else if(e.type==='gap'){q=`Gap ${i+1}${e.hints[i]?' ('+e.hints[i]+')':''}`;a=v}
+      else if(e.type==='mc'){q=e.items[i].q;a=v===''?'':e.items[i].opts[+v]}
+      else{q=e.items[i].s;a=v.c==='w'?'Wrong -> '+(v.f||'(no correction)'):v.c==='c'?'Correct':''}
+      P(`${i+1}. ${q}`,{after:.3});P(`Answer: ${a||'(no answer)'}  [${ok}]${st.revealed&&ok==='wrong'?'  Key: '+keyText(e,i).replace(/^Key: /,''):''}`,{x:6,c:col,after:1.2});
+    });
+  });
+  const T=(label,k)=>{const v=(S.text[k]||'').trim();P(label,{b:true,after:.3});P(v||'(empty)',{x:4,i:!v,after:2})};
+  H('1.5 Cipher challenge');T('My message','c_plain');P(`Shift ${S.text.c_shift||0}: ${caesar(S.text.c_plain||'',+(S.text.c_shift||0))}`,{x:4,after:2});
+  H('4.5 Culture flash - comparison');T('Belgian networks vs Bletchley Park','cf1');
+  H('C. Reading room - personal response');T('1. Most tense sentence','rr1');T('2. What had happened to Henri?','rr2');T('3. Past perfect in the story','rr3');T('4. Would I read on?','rr4');
+  const ws=writeStats();
+  H('A. Creative writing - spy story');
+  P(`Scenario: ${S.text.w_scn||'-'}    Narrator: ${S.text.w_narr||'-'}`,{after:1});
+  T('Characters','w_chars');T('Timeline (what had happened before)','w_time');
+  P(clean(S.text.w_title||'Untitled story'),{size:12,b:true,after:1});P((S.text.story||'').trim()||'(no story yet)',{after:2});
+  P(`${ws.w} words · ${ws.pp} past perfect forms · spy words: ${ws.spy.join(', ')||'-'} · adjectives: ${ws.adj.join(', ')||'-'}`.replace(/·/g,'|'),{i:true,after:1});
+  P('Checklist: '+ws.items.map(([ok,l])=>`${l} ${ok?'(yes)':'(no)'}`).join('; '),{after:1});
+  P('Self-assessment (1-4): '+WRUB.map((r,i)=>`${r[0]} ${S.text['w_sa'+i]||'-'}`).join('; '),{after:2});
+  H('B. Group speaking - preparation');
+  P(`Society: ${S.text.sp_soc||'-'}`,{b:true,after:1});
+  P(`Host: ${S.text.sp_r1||'-'} | Historian: ${S.text.sp_r2||'-'} | Insider: ${S.text.sp_r3||'-'} | Myth-buster: ${S.text.sp_r4||'-'}`,{after:2});
+  [['Origin and history','sp_o1'],['Beliefs and aims','sp_o2'],['Symbols and rituals','sp_o3'],['Famous (or alleged) members','sp_o4'],['Myths vs evidence','sp_o5'],['Our verdict','sp_o6'],['Sources','sp_src'],['Vocabulary we will use','sp_voc'],['Past perfect sentence 1','sp_pp1'],['Past perfect sentence 2','sp_pp2'],['Past perfect sentence 3','sp_pp3']].forEach(([l,k])=>T(l,k));
+  H('Peer feedback');P(`Group watched: ${S.text.pf_g||'-'}`,{after:1});P(`Star: ${S.text.pf_s1||'-'}`,{after:1});P(`Star: ${S.text.pf_s2||'-'}`,{after:1});P(`Wish: ${S.text.pf_w||'-'}`,{after:1});
+  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(120,112,98);d.text(clean(`Operation Nightingale - ${S.text.name||'agent'} - page ${i}/${n}`),105,292,{align:'center'})}
+  return d;
+}
+async function doPDF(btn){
+  const d=makePDF();
+  if(!d){toast('The PDF tool could not load. Check your internet connection and reload the page.');return}
+  const nm=String(S.text.code||S.text.name||'agent').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'-')||'agent';
+  const fn=`Operation-Nightingale-${nm}.pdf`;
+  if(window.claude&&typeof window.claude.use==='function'){
+    btn.disabled=true;
+    const dl=await Promise.race([getDL(),new Promise(r=>setTimeout(()=>r(null),6000))]);
+    btn.disabled=false;
+    if(dl){try{await dl.save({filename:fn,data:d.output('blob')});toast('Your dossier PDF has been saved.')}catch(err){toast(err&&err.code==='declined'?'Download cancelled.':'The PDF could not be saved here. Open the app in a normal browser tab to download it.')}return}
+    toast('Downloads are not available in this view. Open the app in a normal browser tab.');return;
+  }
+  try{d.save(fn);toast('Your dossier PDF is downloading.')}catch(e){toast('The download was blocked by the browser.')}
+}
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',ev=>{
+  const fc=ev.target.closest('[data-fc]');
+  if(fc){fc.classList.toggle('flip');fc.classList.add('seen');const i=+fc.dataset.fc;if(!S.flash.includes(i))S.flash.push(i);if(S.flash.length>=VOCAB.length)S.done.flash=true;fcCount();save();return}
+  const ch=ev.target.closest('#tlChips .chip');if(ch){tl(+ch.dataset.i);return}
+  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,h=b.closest('[data-ex]');
+  if(h){if(a==='check')check(h.dataset.ex);if(a==='reveal')reveal(h.dataset.ex,b);return}
+  if(a==='brief-done'){S.done.m3brief=true;save();$('#briefOk').textContent='Filed ✓';toast('Briefing filed. On to exercise 3.2!')}
+  if(a==='cipher-save'){if(words(S.text.c_plain)<3){toast('Write a message of at least three words first.');return}S.done.m1cipher=true;save();toast('Encrypted message added to your dossier.')}
+  if(a==='write-file'){const ws=writeStats();if(ws.w<250){toast(`Your story has ${ws.w} words. Write at least 250 before you file it.`);return}S.done.write=true;save();$('#wOk').textContent='Filed ✓ – it will appear in your PDF.';toast('Story filed. Download your PDF from the mission log.')}
+  if(a==='speak-file'){if(!S.text.sp_soc){toast('Choose a secret society first.');return}const f=['sp_o1','sp_o2','sp_o3','sp_o4','sp_o5','sp_o6'].filter(k=>(S.text[k]||'').trim()).length;if(f<3){toast('Fill in at least three parts of the outline first.');return}S.done.speak=true;save();$('#sOk').textContent='Filed ✓';toast('Preparation filed. Good luck with your presentation!')}
+  if(a==='pdf')doPDF(b);
+  if(a==='reset')$('#resetBox').classList.add('on');
+  if(a==='reset-no')$('#resetBox').classList.remove('on');
+  if(a==='reset-yes'){try{localStorage.removeItem(KEY)}catch(e){}S={ex:{},done:{},text:{},flash:[]};$('#resetBox').classList.remove('on');init();location.hash='briefing';toast('Dossier erased.')}
+});
+
+/* ---------- routing ---------- */
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='briefing';
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  $$('.rotors a').forEach(a=>a.classList.toggle('cur',a.dataset.m===v));
+  if(v==='log')renderLog();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+$$('.pager').forEach(p=>{const i=VIEWS.indexOf(p.dataset.p),pr=VIEWS[i-1],nx=VIEWS[i+1];p.innerHTML=(pr?`<a class="btn light" href="#${pr}">← ${VNAME[pr]}</a>`:'<span></span>')+(nx?`<a class="btn red" href="#${nx}">${VNAME[nx]} →</a>`:'')});
+$$('.glinks').forEach(g=>{g.innerHTML=LINKS.map(l=>`<a href="${l[3]}" target="_blank" rel="noopener"><span class="tag${l[0]==='Website'?' web':''}">${l[0]}</span><b>${esc(l[1])}</b><span>${esc(l[2])}</span></a>`).join('')});
+$('#tlChips').innerHTML=TL.map((t,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${['Noor','The police','Roald Dahl','The photo'][i]}</button>`).join('');
+
+function init(){
+  $$('[data-t]').forEach(el=>{if(el.type==='radio')el.checked=false;else if(el.tagName!=='SELECT'||!el.closest('#wRub'))el.value=''});
+  renderRubric();bindText();
+  SCORED.forEach(renderEx);renderFlash();
+  wheel($('#wheel1'),0);
+  wheel($('#wheel2'),+(S.text.c_shift||0),n=>{S.text.c_shift=n;cipherOut();saveSoon()});
+  cipherOut();tl(0);writeStats();ppMarks();renderCert();
+  $('#briefOk').textContent=S.done.m3brief?'Filed ✓':'';$('#wOk').textContent=S.done.write?'Filed ✓':'';$('#sOk').textContent=S.done.speak?'Filed ✓':'';
+  document.body.classList.toggle('unlocked',best('entry')>=1);
+  status();
+}
+init();route();
+}
+</script>
+</body>
+</html>

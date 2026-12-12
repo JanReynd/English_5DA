@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case File 5 – In the Big House</title>
+<meta name="claude:search" content="An interactive English learning app for secondary-school pupils about prisons, courts, justice and human rights, with practice of the zero, first, second and third conditionals. Pupils work through stations styled as a police case file: vocabulary matching, gap fills, a courtroom labelling task, a reading and a listening task, a poem, a prison-break writing game, a group mock trial and an exit quiz, then export their work as a PDF. Similar to a digital workbook or escape-room style grammar trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a police case file a pupil works through: official, a little tongue-in-cheek, never childish.
+   IDEA: a manila evidence folder with paper sheets, rubber stamps, booking placard and folder tabs.
+   PICTURE: the booking-desk height chart with the pupil's own placard; a drawn courtroom; a prison-bar progress meter.
+   COLOUR and TYPE: manila ground, ink-navy text, stamp red accent, carbon-blue "cleared"; Zilla Slab heads, Source Sans 3 body, Special Elite for stamps.
+   LAYOUT: sticky status bar, folder tabs, one station at a time, Rap Sheet drawer on the right. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9dcbc,#1c1a17);--folder:light-dark(#dccb9f,#2a2620);--paper:light-dark(#fffdf7,#24221e);--paper2:light-dark(#f6f0e1,#2c2924);
+--ink:light-dark(#1b2333,#ece5d6);--muted:light-dark(#555c6b,#b4ad9f);--line:light-dark(#cbbd98,#4a443a);
+--stamp:light-dark(#b3261e,#ff7a6e);--blue:light-dark(#1f4e8c,#8db4ff);--ok:light-dark(#1f4e8c,#8db4ff);--warn:light-dark(#8a5a00,#ffc66b);
+--shadow:light-dark(0 1px 0 #fff inset,0 1px 0 #0000) ;--card:0 1px 2px rgb(40 30 10/.12),0 6px 18px rgb(40 30 10/.10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Zilla Slab",Georgia,serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:22px}h4{font-size:18px}
+p{margin:.4em 0 .8em}a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tw{font-family:"Special Elite","Courier New",monospace}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;font-weight:700}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.red{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:#141821;color:#f3efe4;box-shadow:0 2px 10px rgb(0 0 0/.25)}
+.top .row{display:flex;align-items:center;gap:16px;padding:8px max(3vw,12px);flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:"Zilla Slab",serif;font-size:20px}
+.brand span{font-size:13px;opacity:.75}
+.meter{flex:1 1 260px;display:flex;flex-direction:column;gap:3px}
+.meter .lab{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
+.bars{position:relative;height:22px;border-radius:4px;background:#0c111b;overflow:hidden;border:1px solid rgb(255 255 255/.25)}
+.bars .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#f6d77a,#fff3c8);transition:width .6s ease}
+.bars::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16px,#3a4150 16px 21px,#7b8496 21px 22px,transparent 22px 22px)}
+.badge{display:flex;align-items:center;gap:10px}
+.badge .who{font-size:14px;text-align:right;line-height:1.2}
+.badge .who b{display:block;font-family:"Special Elite",monospace;font-weight:400;font-size:15px;white-space:nowrap}
+.top .btn{border-color:#f3efe4;background:transparent;color:#f3efe4;min-height:40px}
+.badge{margin-left:auto}
+@media(max-width:600px){.top .row{gap:8px 12px}.brand span{display:none}.meter{order:3;flex-basis:100%}}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(3vw,12px) 0;background:var(--folder);scrollbar-width:thin;position:sticky;top:var(--toph,64px);z-index:20;border-bottom:2px solid var(--line)}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:8px 14px 7px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;min-height:44px}
+.tabs a[aria-current=page]{background:var(--paper);box-shadow:0 -3px 0 var(--stamp) inset}
+.tabs a .dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--muted)}
+.tabs a .dot.part{background:var(--warn);border-color:var(--warn)}
+.tabs a .dot.done{background:var(--ok);border-color:var(--ok)}
+.tabs a.staff{display:none}
+body.teacher .tabs a.staff{display:flex;background:#1b2333;color:#fff}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,12px) 80px}
+section.st{display:none}section.st.on{display:block}
+.st-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:22px}
+.st-head .lead{max-width:70ch;color:var(--muted);font-size:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;border:1.5px solid var(--blue);color:var(--blue);border-radius:99px;padding:2px 10px;white-space:nowrap;font-weight:600}
+.sheet{background:var(--paper);border-radius:6px;box-shadow:var(--card);padding:clamp(16px,2.4vw,28px);margin:0 0 22px;position:relative;border:1px solid var(--line)}
+.sheet.clip::before{content:"";position:absolute;top:-10px;left:28px;width:46px;height:20px;border:3px solid #8b8f99;border-bottom:0;border-radius:10px 10px 0 0}
+.ex header{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:12px}
+.ex header h3{margin:0}
+.instr{color:var(--muted);font-style:italic}
+.ex footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.stamp{font-family:"Special Elite",monospace;font-size:20px;border:3px solid currentColor;border-radius:6px;padding:2px 12px;transform:rotate(-4deg);display:inline-block;letter-spacing:.02em}
+.stamp.ok{color:var(--ok)}.stamp.no{color:var(--stamp)}
+.stamp.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:rotate(-14deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.note{font-size:14px;color:var(--muted)}
+.key{display:none;font-size:14px;font-weight:700;color:var(--stamp);background:light-dark(#fde8e6,#3a1f1c);border-radius:4px;padding:0 6px;margin-left:4px;white-space:normal}
+body.teacher .key{display:inline}
+body.teacher .keyblock{display:block}
+.keyblock{display:none;border-left:4px solid var(--stamp);background:light-dark(#fde8e6,#3a1f1c);padding:10px 14px;border-radius:4px;margin-top:10px}
+@media(max-width:600px){.st-head{grid-template-columns:1fr}.badge .who{display:none}body{font-size:16px}}
+</style>
+<header class="top" id="top">
+  <div class="row">
+    <div class="brand"><b>Case File 5</b><span>In the Big House · English 3rd grade</span></div>
+    <div class="meter" aria-label="Progress to parole">
+      <div class="lab"><span id="mDay">Day 1 of your sentence</span><span id="mPct">0% · score 0%</span></div>
+      <div class="bars"><div class="fill" id="mFill"></div></div>
+    </div>
+    <div class="badge">
+      <div class="who"><span id="bName">Not booked yet</span><b id="bNr">#——</b></div>
+      <button class="btn sm" data-act="rap" aria-controls="rap">Rap Sheet</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Stations"></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:stretch}
+.chart{position:relative;align-self:start;height:clamp(380px,52vw,520px);border-radius:6px;overflow:hidden;background:
+ repeating-linear-gradient(180deg,transparent 0 37px,light-dark(#8c8f96,#5b5f68) 37px 38px),linear-gradient(180deg,light-dark(#eef0f2,#2b2e34),light-dark(#d8dce2,#22252b));border:1px solid var(--line);box-shadow:var(--card)}
+.chart .ticks{position:absolute;inset:0 auto 0 0;width:58px;display:flex;flex-direction:column;justify-content:space-between;padding:20px 0 8px 10px;font-family:"Special Elite",monospace;font-size:14px;color:light-dark(#4b4f58,#aab0bb)}
+.placard{position:absolute;left:50%;bottom:34px;transform:translateX(-46%) rotate(-1.5deg);width:min(82%,360px);background:#141821;color:#f3efe4;border-radius:6px;padding:16px 18px;box-shadow:0 10px 30px rgb(0 0 0/.35);border:4px solid #2c3343}
+.placard .l1{font-family:"Special Elite",monospace;font-size:14px;opacity:.75;display:flex;justify-content:space-between}
+.placard .nm{font-family:"Special Elite",monospace;font-size:clamp(22px,3vw,30px);margin:6px 0 2px;overflow-wrap:anywhere}
+.placard .nr{font-family:"Special Elite",monospace;font-size:clamp(28px,4vw,40px);color:#f6d77a}
+.sil{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;width:150px;height:200px}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-weight:600}
+.form input,.form select,textarea{min-height:44px;font-size:16px;padding:8px 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper2)}
+textarea{width:100%;line-height:1.5}
+.goals{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.goals li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.goals .chip{margin-top:2px}
+.route{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.route a{display:block;text-decoration:none;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.route a b{display:block;font-family:"Zilla Slab",serif;font-size:17px}
+.route a span{font-size:14px;color:var(--muted)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.chart{height:380px}}
+</style>
+<main id="main"></main>
+
+<style>
+.rap{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:50;box-shadow:-8px 0 30px rgb(0 0 0/.3);transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column}
+.rap.open{transform:none}
+.rap header{padding:16px 18px;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rap header h3{margin:0;color:var(--paper)}
+.rap .body{overflow:auto;padding:12px 18px 30px}
+.rap table{width:100%;border-collapse:collapse;font-size:15px}
+.rap td,.rap th{padding:7px 4px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+.rap td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rap .st-row td{font-family:"Zilla Slab",serif;font-weight:700;padding-top:14px;border-bottom:2px solid var(--line)}
+.rap .tot{font-size:18px;font-weight:700}
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:45;display:none}
+.scrim.on{display:block}
+.dlg{position:fixed;inset:0;display:none;place-items:center;z-index:60;background:rgb(0 0 0/.45);padding:16px}
+.dlg.on{display:grid}
+.dlg .sheet{width:min(440px,100%);margin:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:8px;z-index:70;display:none;max-width:92vw}
+.toast.on{display:block}
+.foot{text-align:center;padding:24px 12px 40px;color:var(--muted);font-size:14px}
+.foot button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<aside class="rap" id="rap" aria-label="Rap Sheet">
+  <header><h3>Rap Sheet</h3><button class="btn sm" data-act="rap">Close</button></header>
+  <div class="body" id="rapBody"></div>
+</aside>
+<div class="scrim" id="scrim" data-act="rap"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="sheet">
+    <h3 id="dlgT">Staff only</h3>
+    <p class="note">Enter the teacher code to open the answer keys, the real verdicts and the Staff Room.</p>
+    <form class="form" id="dlgF">
+      <label>Teacher code<input id="dlgCode" type="password" autocomplete="off"></label>
+      <p class="note" id="dlgMsg" role="status"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" type="submit">Open</button><button class="btn" type="button" data-act="dlgclose">Cancel</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="foot">Case File 5 · Unit 5 "In the Big House" · All texts in this app were written for practice; laws and court cases are real and sourced in the Staff Room. · <button data-act="staff" id="staffBtn">Staff only</button></div>
+
+<style>
+/* exercise widgets */
+.gaptext{line-height:2.3}
+.gap{display:inline-block;width:auto;min-width:9ch;max-width:100%;border:0;border-bottom:2px solid var(--ink);background:var(--paper2);padding:2px 6px;border-radius:4px 4px 0 0;font-size:16px;min-height:34px}
+.gap.right,.inp.right,select.right{border-color:var(--ok);background:light-dark(#e4edf9,#1d2a40)}
+.gap.wrong,.inp.wrong,select.wrong{border-color:var(--stamp);background:light-dark(#fbe3e1,#3d2220)}
+.hint{font-size:14px;color:var(--muted);margin:0 3px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:10px;border:1px dashed var(--line);border-radius:6px;background:var(--paper2)}
+.bank span{font-family:"Special Elite",monospace;font-size:15px;padding:2px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 18px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pi{display:flex;gap:10px;align-items:center;text-align:left;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper2);cursor:pointer;font-size:16px}
+.pi .tag{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--muted);color:var(--muted)}
+.pi.sel{border-color:var(--blue);box-shadow:0 0 0 3px light-dark(#c9dbf5,#26406a)}
+.pi.set .tag{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pi.right{border-color:var(--ok)}.pi.wrong{border-color:var(--stamp);background:light-dark(#fbe3e1,#3d2220)}
+.mcq{display:grid;gap:16px;counter-reset:q}
+.mcq fieldset{border:0;margin:0;padding:0}
+.mcq legend{font-weight:700;padding:0;margin-bottom:6px}
+.mcq legend::before{counter-increment:q;content:counter(q) ". ";color:var(--stamp)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;border:1.5px solid transparent;cursor:pointer;min-height:40px}
+.opt:hover{background:var(--paper2)}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none}
+.opt.right{border-color:var(--ok);background:light-dark(#e4edf9,#1d2a40)}
+.opt.wrong{border-color:var(--stamp);background:light-dark(#fbe3e1,#3d2220)}
+.rows{display:grid;gap:10px}
+.row1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper2)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{min-width:44px;min-height:40px;border:1.5px solid var(--ink);background:var(--paper);border-radius:6px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.row1.right{border-color:var(--ok);box-shadow:inset 4px 0 var(--ok)}.row1.wrong{border-color:var(--stamp);box-shadow:inset 4px 0 var(--stamp)}
+.inp{min-height:40px;border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--paper);font-size:16px;width:100%}
+select{min-height:40px;border:1.5px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--paper);font-size:16px;max-width:100%}
+@media(max-width:600px){.pairs{grid-template-columns:1fr}.row1{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* flashcards */
+.deck{display:grid;grid-auto-flow:column;grid-auto-columns:min(100%,420px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.card{scroll-snap-align:start;min-height:220px;border-radius:10px;border:1px solid var(--line);background:var(--paper2);padding:18px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:16px}
+.card .w{font-family:"Zilla Slab",serif;font-size:30px;font-weight:700}
+.card .nl{font-family:"Special Elite",monospace;color:var(--stamp);font-size:18px}
+.card .back{display:none}.card.flip .back{display:block}.card.flip .front-hint{display:none}
+.card .ex{color:var(--muted);font-style:italic}
+.decknav{display:flex;gap:10px;align-items:center}
+/* courtroom */
+.court{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.court .fig{position:relative;min-height:0}
+.court svg{width:100%;height:auto;display:block;border-radius:6px;background:light-dark(#f3ead4,#2a2620);border:1px solid var(--line)}
+.court ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.court li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center}
+.court li b{width:30px;height:30px;border-radius:50%;background:var(--stamp);color:#fff;display:grid;place-items:center;font-size:14px}
+@media(max-width:820px){.court{grid-template-columns:1fr}}
+/* grammar */
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:22px}
+.gcard{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:6px;padding:14px 16px;box-shadow:var(--card)}
+.gcard h4{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.gcard .f{font-family:"Special Elite",monospace;font-size:15px;background:var(--paper2);border-radius:4px;padding:6px 8px;margin:6px 0}
+.gcard ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.scale{position:relative;margin:8px 0 26px;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--ok),light-dark(#d8cfba,#4a443a) 55%,var(--stamp))}
+.scale span{position:absolute;top:22px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+.scale span::before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:10px;background:var(--ink)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.links a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper2);text-decoration:none;color:var(--ink)}
+.links a b{display:block;color:var(--blue)}
+.links a span{font-size:14px;color:var(--muted)}
+</style>
+
+<style>
+/* reading, listening, poem */
+.article{columns:2 300px;column-gap:32px}
+.article p{break-inside:avoid;margin:0 0 12px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px}
+.article p::before{content:attr(data-n);font-family:"Special Elite",monospace;color:var(--stamp);font-size:15px}
+.gl{border-bottom:1.5px dotted var(--blue);cursor:help;position:relative}
+.gl:hover::after,.gl:focus::after{content:attr(data-nl);position:absolute;left:0;bottom:120%;background:var(--ink);color:var(--paper);font-size:14px;padding:3px 8px;border-radius:4px;white-space:nowrap;z-index:5}
+.radio{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#141821;color:#f3efe4;border-radius:10px;padding:16px 20px}
+.radio .dial{width:74px;height:74px;border-radius:50%;border:5px solid #f6d77a;display:grid;place-items:center;font-family:"Special Elite",monospace;font-size:13px;text-align:center;line-height:1.1}
+.radio .dial.live{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgb(246 215 122/.25)}}
+.radio .btn{border-color:#f3efe4;background:transparent;color:#f3efe4}
+.poem{font-family:"Zilla Slab",serif;font-size:19px;line-height:1.6;white-space:pre-line;padding-left:18px;border-left:4px solid var(--line);margin:0 0 16px}
+.poem small{display:block;font-family:"Source Sans 3",sans-serif;font-size:13px;color:var(--muted)}
+.gloss{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted)}
+.gloss b{color:var(--ink)}
+/* prison break */
+.rooms{display:grid;gap:18px}
+.room{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+.door{position:relative;height:210px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#5b6170,#7a8191 50%,#5b6170);border:4px solid #2c3343;overflow:hidden}
+.door::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,#20252f 18px 24px)}
+.door .lock{position:absolute;right:12px;top:50%;width:26px;height:34px;border-radius:5px;background:#f6d77a;border:3px solid #2c3343}
+.door .num{position:absolute;left:8px;top:8px;font-family:"Special Elite",monospace;background:#141821;color:#f6d77a;padding:2px 8px;border-radius:3px;z-index:2}
+.door.open::before{transform:translateX(-85%);transition:transform 1s ease}
+.door.open{background:linear-gradient(180deg,#fff3c8,#f6d77a)}
+.door.open .lock{display:none}
+.room.locked{opacity:.45;pointer-events:none;filter:grayscale(.6)}
+.fb{font-size:15px;margin:4px 0 0;padding-left:10px;border-left:3px solid var(--line)}
+.fb.ok{border-color:var(--ok);color:var(--ok)}.fb.no{border-color:var(--stamp);color:var(--stamp)}
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:10px 0}
+.counter{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--paper2)}
+.counter b{display:block;font-size:24px;font-family:"Zilla Slab",serif}
+.counter.met{border-color:var(--ok);box-shadow:inset 0 -4px var(--ok)}
+.used{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.used span{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--muted)}
+.used span.on{border-color:var(--ok);color:var(--ok);font-weight:700}
+@media(max-width:600px){.room{grid-template-columns:1fr}.door{height:120px}}
+/* tribunal */
+.toggle{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.toggle button{min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid var(--ink);background:var(--paper);font-weight:700;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.case{text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--paper2);padding:12px 14px;cursor:pointer;min-height:44px}
+.case b{display:block;font-family:"Zilla Slab",serif;font-size:18px}
+.case span{font-size:14px;color:var(--muted)}
+.case[aria-pressed=true]{border-color:var(--stamp);box-shadow:0 0 0 3px light-dark(#f6c9c4,#5a2723)}
+.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.timer .t{font-family:"Special Elite",monospace;font-size:44px;min-width:4ch}
+.timer.end .t{color:var(--stamp);animation:pulse 1s infinite}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.role{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--paper2);font-size:15px}
+.role b{display:block;font-family:"Zilla Slab",serif;font-size:17px}
+table.rub{width:100%;border-collapse:collapse;font-size:14px}
+table.rub th,table.rub td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.rub th{background:var(--paper2)}
+.scroll{overflow-x:auto}
+.stack-sm td::before{display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>
+const STATIONS=[
+ {id:'booking',t:'Booking Desk',lpd:[]},
+ {id:'cell-block-a',t:'Cell Block A',lpd:['LPD 8','LPD 2']},
+ {id:'courtroom',t:'The Courtroom',lpd:['LPD 8','LPD 6']},
+ {id:'grammar-lab',t:'Grammar Lab',lpd:['LPD 9','LPD 10']},
+ {id:'reading-room',t:'Reading Room',lpd:['LPD 1','LPD 2','LPD 6']},
+ {id:'radio-room',t:'Radio Room',lpd:['LPD 1','LPD 2']},
+ {id:'literature-cell',t:'Literature Cell',lpd:['LPD 7','LPD 6']},
+ {id:'prison-break',t:'Prison Break',lpd:['LPD 3','LPD 4+','LPD 9']},
+ {id:'tribunal',t:'The Tribunal',lpd:['LPD 5','LPD 6','LPD 3']},
+ {id:'exit-quiz',t:'Exit Quiz',lpd:['LPD 8','LPD 9','LPD 1']},
+ {id:'release',t:'Release Papers',lpd:['LPD 10']},
+ {id:'staff-room',t:'Staff Room',lpd:[],staff:true}
+];
+
+const GOALS=[
+ ['LPD 1–2','I can understand the main idea and important details of a text or news report about prisons and justice.'],
+ ['LPD 8','I can use the words for prisons, courts, punishments and human rights in context.'],
+ ['LPD 9','I can form and use the zero, first, second and third conditional.'],
+ ['LPD 3 · 4+','I can write a creative text in which I use conditionals.'],
+ ['LPD 5','I can take part in a group discussion or mock trial about a strange law or court case.'],
+ ['LPD 6','I can compare laws and prisons in other countries with the situation in Belgium.'],
+ ['LPD 7','I can give my personal reaction to a poem about prison.'],
+ ['LPD 10','I can use strategies: glossaries, hints, self-checks and feedback.']
+];
+
+/* ---------- Cell Block A ---------- */
+const VOC_A=[
+ ['a sentence','een straf, een vonnis','the punishment a judge gives to someone who is found guilty','He is serving a ten-year sentence for robbery.'],
+ ['incarceration','opsluiting','the state of being locked up in a prison','The US has one of the highest rates of incarceration in the world.'],
+ ['an inmate','een gevangene','a person who is kept in a prison','Two inmates share one small cell.'],
+ ['a jail','een gevangenis','a place where people are locked up, often for a short time or while they wait for their trial','She spent the night in jail after the arrest.'],
+ ['parole','voorwaardelijke vrijlating','permission to leave prison early, on condition that you behave well','If he behaves well, he will get parole next year.'],
+ ['to release','vrijlaten','to set someone free','The prisoner was released after six years.'],
+ ['bail','borgtocht','money you pay so that you can stay out of prison until your trial','The judge set bail at 10,000 dollars.'],
+ ['a trial','een proces','the examination of a case in court to decide if someone is guilty','The trial will last three weeks.'],
+ ['to imprison','opsluiten','to put someone in prison','Some countries imprison people for what they write online.']
+];
+const GAP_A={id:'a-gap',st:'cell-block-a',lpd:'LPD 8 · LPD 2',t:'File: Locked up in America',
+ instr:'Complete the text with the words from the evidence bag. Change the form if necessary (plural, past tense …).',
+ bank:['bail','imprison','incarceration','inmate','jail','parole','release','sentence','trial'],
+ text:`The United States has one of the highest rates of [[incarceration]] in the world: for many years, about one in every hundred American adults was behind bars. Many people who are arrested cannot pay [[bail]], so they wait for their [[trial]] in [[jail]] for weeks or even months. When the judge finally gives them a [[sentence]], it is often a long one, because of strict "three-strikes laws": after a third serious crime, a judge can [[imprison]] an offender for life. Some [[inmates]] hope to get [[parole]] after a few years if they behave well. But even when prisoners are [[released]], it is hard for them to find a job and a home.`};
+
+/* ---------- Courtroom ---------- */
+const COURT=['the judge','a wig','the court clerk','the witness stand','the witness','the jury box','the jury','the prosecutor','the lawyer / the solicitor','the accused','the security officer','the gallery'];
+const WHO={id:'c-who',st:'courtroom',lpd:'LPD 8',t:'Who does what in court?',instr:'Click a person on the left, then the matching action on the right.',
+ left:['the accused','the judge','the jury','the solicitor','the witness','the prosecutor','the court clerk','the security officer'],
+ right:['to plead (not) guilty','to sentence the convicted person','to decide the verdict','to defend the accused','to testify','to present the case against the accused','to write down everything that is said','to keep everyone in the courtroom safe']};
+const COMP={id:'c-comp',st:'courtroom',lpd:'LPD 8',t:'Punishment builder',instr:'Build the compound noun that matches each definition: choose the first and the second word.',
+ w1:['ankle','community','criminal','death','electric','house','life','restraining','suspended'],
+ w2:['arrest','chair','imprisonment','monitor','order','penalty','record','sentence'],
+ items:[
+ ['a chair that was used to kill criminals with electricity','electric','chair'],
+ ['a list of all the crimes someone has been found guilty of before','criminal','record'],
+ ['a prison term that only starts if the offender commits another crime within a fixed period','suspended','sentence'],
+ ['an order from a court that forbids someone to contact or come near another person','restraining','order'],
+ ['being in prison for the rest of your life','life','imprisonment'],
+ ['having to stay at home instead of going to prison','house','arrest'],
+ ['unpaid work for the community instead of a prison sentence','community','sentence'],
+ ['an electronic device on someone\'s leg that tells the police where they are','ankle','monitor'],
+ ['being executed as a punishment','death','penalty']]};
+const GAP_TR={id:'c-tr',st:'courtroom',lpd:'LPD 8',t:'Two bizarre (made-up) court stories',
+ instr:'Translate the Dutch words into English. Don\'t write the article (a/the) if it is already in the text.',
+ text:`<b>Case 1 – The karaoke defence.</b> A young man was [[accused::beschuldigd]] of stealing a microphone. In the [[courtroom|court::rechtszaal]] he [[pleaded guilty::bekende schuld]], but asked if he could sing for the [[judge::rechter]]. The [[prosecutor::aanklager]] objected, and the people in the [[gallery::publiekstribune]] started laughing. In the end, the judge [[sentenced::veroordeelde]] him to a [[community sentence::werkstraf]] of 80 hours – at a care home, where he now sings for the residents every Friday.<br><br>
+<b>Case 2 – The honest witness.</b> During a burglary trial, the [[witness::getuige]] was called to the [[witness stand::getuigenbank]]. When the prosecutor asked her to point at the burglar, she pointed at the [[lawyer|solicitor::advocaat]] of the defence. "Sorry," she said, "without my glasses everyone in a suit looks the same." The [[jury::jury]] in the [[jury box::jurybank]] could not stop smiling, and even the [[court clerk::griffier]] had to stop writing for a moment. The [[security officers|security officer|guards::bewakers]] asked the gallery to be quiet. Because the burglar already had a [[criminal record::strafblad]], he was given a [[suspended sentence::voorwaardelijke straf]] and an [[ankle monitor::enkelband]].`};
+const GAP_HR={id:'c-hr',st:'courtroom',lpd:'LPD 8 · LPD 6',t:'Human Rights Desk',
+ instr:'Amnesty International writes about these situations every day. Translate the Dutch words into English.',
+ text:`Amnesty International campaigns for people who are in prison only because they said what they think: [[prisoners of conscience::gewetensgevangenen]]. In some countries, a journalist can be [[charged with|accused of::beschuldigd van]] [[insulting::beledigen]] the president, and such an "offence" is [[punishable::strafbaar]] by years in prison. Some prisoners are kept in [[solitary confinement::eenzame opsluiting]] for months, without any contact with other people. When thousands of people send letters, a prisoner is sometimes [[released on bail::vrijgelaten op borgtocht]], or the charges [[are dropped::worden ingetrokken]]. Amnesty also fights against [[torture::foltering]], the [[death penalty::doodstraf]] and [[human trafficking::mensenhandel]].`};
+
+/* ---------- Grammar lab ---------- */
+const GCARDS=[
+ {n:'Zero',c:'#3f7d6e',f:'If/When + present simple, present simple',use:'Facts, rules and things that are always true.',ex:'If an inmate breaks the rules, he loses his privileges.',tips:['You can use <i>when</i> instead of <i>if</i>.','Comma only when the if-clause comes first.'],pos:8},
+ {n:'First',c:'#1f4e8c',f:'If + present simple, will + infinitive',use:'Real, likely situations in the future.',ex:'If I behave well, the parole board will release me.',tips:['<i>unless</i> = if not','<i>as soon as / when</i> for things you expect to happen','Never <s>will</s> in the if-clause!'],pos:34},
+ {n:'Second',c:'#8a5a00',f:'If + past simple, would + infinitive',use:'Unlikely or impossible situations now or in the future.',ex:'If I were the president, I would free all prisoners of conscience.',tips:['<i>If I were</i> (formal) / <i>If I was</i> (informal)','<i>could / might</i> instead of <i>would</i>'],pos:66},
+ {n:'Third',c:'#b3261e',f:'If + past perfect, would have + past participle',use:'An imaginary past: it did NOT happen.',ex:'If they hadn\'t stopped the experiment, it would have escalated.',tips:['<i>could have / might have</i> are possible too','Never <s>would have</s> in the if-clause!'],pos:92}];
+const G0={id:'g-0',st:'grammar-lab',lpd:'LPD 9',t:'Cell 0 – House rules at Halden',instr:'Complete with the zero conditional.',
+ text:`1. If an inmate [[breaks::break]] the rules, he [[loses::lose]] his privileges.<br>2. When the weather [[is::be]] good, the prisoners [[play::play]] football outside.<br>3. If a guard [[feels::feel]] threatened, he [[pushes::push]] a panic button.<br>4. Visitors [[do not get::not / get]] in if they [[do not show::not / show]] their ID.<br>5. When a new prisoner [[arrives::arrive]], the guards [[search::search]] his bag.<br>6. If you [[heat::heat]] metal, it [[expands::expand]].`};
+const G1={id:'g-1',st:'grammar-lab',lpd:'LPD 9',t:'Cell 1 – Dex makes plans for parole',instr:'Complete with the first conditional.',
+ text:`1. If I [[behave::behave]] well, the parole board [[will release::release]] me in May.<br>2. I [[will look::look]] for a job as soon as I [[get::get]] out.<br>3. Unless my lawyer [[finds::find]] new evidence, I [[will stay::stay]] here for two more years.<br>4. If my sister [[visits::visit]] me on Sunday, I [[will give::give]] her a letter for Mum.<br>5. The guards [[will not trust::not / trust]] you if you [[lie::lie]] to them.<br>6. When the warden [[signs::sign]] the papers, I [[will be::be]] a free man.`};
+const G2={id:'g-2',st:'grammar-lab',lpd:'LPD 9',t:'Cell 2 – Human rights: what if …?',instr:'Complete with the second conditional.',
+ text:`1. If more people [[signed::sign]] the petition, the government [[would feel::feel]] the pressure.<br>2. If I [[were|was::be]] the president, I [[would free::free]] all prisoners of conscience.<br>3. Journalists [[would not be::not / be]] afraid if the country [[respected::respect]] freedom of speech.<br>4. If Amnesty [[had::have]] more money, it [[could help::can / help]] even more people.<br>5. What [[would you do::you / do]] if your best friend [[was|were::be]] arrested for a post online?<br>6. If I [[knew::know]] the minister's email address, I [[would write::write]] to him today.`};
+const G3={id:'g-3',st:'grammar-lab',lpd:'LPD 9',t:'Cell 3 – Looking back on Stanford',instr:'Complete with the third conditional.',
+ text:`1. If Zimbardo [[had not placed::not / place]] an ad, nobody [[would have applied::apply]].<br>2. If the guards [[had not got|had not gotten::not / get]] so much power, they [[would not have become::not / become]] so cruel.<br>3. The experiment [[would have lasted::last]] two weeks if his girlfriend [[had not protested::not / protest]].<br>4. If I [[had been::be]] a prisoner, I [[would have left::leave]] after one day.<br>5. If the researchers [[had known::know]] the effects, they [[might have stopped::might / stop]] earlier.<br>6. Doug Korpi [[would not have studied::not / study]] psychology if he [[had not taken part::not / take part]] in the study.`};
+const SORT={id:'g-sort',st:'grammar-lab',lpd:'LPD 9',t:'Sort the evidence: which conditional?',instr:'Click 0, 1, 2 or 3 for each sentence.',
+ items:[['If you commit a crime in Singapore, you pay a heavy fine.',0],['If the jury believes the witness, the accused will go to prison.',1],['If I were a judge, I would give more community sentences.',2],['If the guard had checked the cells, he would have found the dummy heads.',3],['When prisoners arrive at Halden, they get their own room.',0],['She\'ll get parole if she behaves well.',1],['If prisons were nicer, fewer people would reoffend.',2],['The Anglin brothers would have drowned if the water had been even colder.',3],['Unless you sign the petition, nothing will change.',1],['If you don\'t flush a public toilet in Singapore, you can get a fine.',0],['What would you do if you found the keys to the cell?',2],['If Milgram hadn\'t done his experiment, we wouldn\'t have understood obedience so well.',3]]};
+const HALVES={id:'g-halves',st:'grammar-lab',lpd:'LPD 9',t:'Match the sentence halves',instr:'Click an if-clause, then the main clause that fits.',
+ left:['If the alarm goes off,','If you help me escape,','If I had a boat,','If he hadn\'t stolen that car,','Unless the judge believes my story,','If the prison walls were lower,'],
+ right:['the guards lock all the doors.','I\'ll share the money with you.','I would sail away tonight.','he wouldn\'t have ended up in jail.','I will spend ten years behind bars.','more inmates would try to escape.']};
+const INSP={id:'g-insp',st:'grammar-lab',lpd:'LPD 9 · LPD 10',t:'Guard inspection: spot the mistake',instr:'Is the sentence OK or wrong? If it is wrong, type the correct verb form(s) of the faulty part.',
+ items:[['If you will commit a crime, you will go to prison.','commit','will commit'],['If I were you, I would talk to a lawyer.',null],['If they had found the raft, they would caught the men.','would have caught','would caught'],['When it rains, the prisoners stay inside.',null],['If I knew the answer, I will tell you.','would tell','will tell'],['If the judge had listened, she would have understood.',null],['If he wouldn\'t steal, he wouldn\'t be in jail.','did not steal','would not steal'],['Unless you don\'t pay bail, you will stay in jail.','pay','do not pay']]};
+const LINKS=[
+ ['British Council – LearnEnglish','Zero, first and second conditionals: explanation + interactive exercises','https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second'],
+ ['LearnEnglish Teens','Conditionals: a short video with a conversation and exercises','https://learnenglishteens.britishcouncil.org/grammar/b1-b2-grammar/conditionals'],
+ ['engVid (Gill)','Video: the 4 conditionals, with a quiz afterwards','https://www.engvid.com/learn-english-grammar-the-4-conditionals/'],
+ ['YouTube – English with Lucy','Video: "The Conditionals – 0, 1, 2 & 3" (+ free PDF and quiz)','https://www.youtube.com/results?search_query=English+with+Lucy+THE+CONDITIONALS+0+1+2+3+quiz'],
+ ['YouTube – BBC Learning English','English In A Minute: the third conditional','https://www.youtube.com/results?search_query=BBC+Learning+English+In+A+Minute+3rd+conditional'],
+ ['YouTube – BBC Learning English','6 Minute Grammar: the second conditional','https://www.youtube.com/results?search_query=BBC+Learning+English+6+minute+grammar+second+conditional'],
+ ['Perfect English Grammar','Third conditional exercise 1 (with downloadable PDF)','https://perfect-english-grammar.com/third-conditional-exercise-1.html']];
+
+/* ---------- Reading ---------- */
+const ARTICLE=[
+ 'Imagine a prison without bars on the windows. The cells have a private bathroom, a fridge and a flat-screen TV. Outside, there are birch trees, a jogging track and a climbing wall. It sounds like a student hostel, but it is Halden Prison in the south-east of Norway, one of the country\'s high-security prisons. It opened in 2010 and holds around 250 men, some of whom have committed very serious <span class="gl" tabindex="0" data-nl="misdaden">crimes</span>, including murder.',
+ 'Halden is built on a simple idea: the loss of freedom is the punishment, so the prison itself should not make that punishment worse. Prisoners lose their liberty, but not their rights. Because almost every inmate will one day return to society, the Norwegians believe that prison should prepare people for that day. The question they ask is simple: what kind of <span class="gl" tabindex="0" data-nl="buur">neighbour</span> do we want when a prisoner is released?',
+ 'You can see this idea in the design. Halden looks more like a small campus than a fortress: separate buildings are spread over a wooded area, and the high wall around them is partly hidden by trees. Every morning, inmates walk from their housing unit to work or classes, just like people outside <span class="gl" tabindex="0" data-nl="pendelen">commute</span> to their jobs. The architects used brick, wood and lots of glass, so there is natural light and less noise.',
+ 'The prison officers do not carry guns. They eat meals and play sports with the inmates, and many of them are women. Norwegian officers are trained for two years at a special college, and their job is to be a <span class="gl" tabindex="0" data-nl="begeleider, coach">mentor</span> as well as a guard. Inmates can take courses, learn a trade such as cooking or carpentry, and there is even a music studio.',
+ 'Does it work? Norway has one of the lowest reoffending rates in the world: only about one in five released prisoners is convicted again within two years. In the United States, about two out of three released prisoners are arrested again within three years. <span class="gl" tabindex="0" data-nl="critici">Critics</span> say that this comparison is not completely fair, because Norway is a small, rich country with far fewer prisoners. A place at Halden is also very expensive for taxpayers.',
+ 'Still, other countries are watching. Prison officials from several countries, including the United States, have visited Norwegian prisons to learn from them. Perhaps the real question is not how comfortable a prison should be, but what it should achieve. If a prison turns people into better neighbours, isn\'t that what everyone wants?'];
+const READ_Q={id:'r-mcq',st:'reading-room',lpd:'LPD 1 · LPD 2',t:'Questions on the article',instr:'Choose the best answer.',
+ qs:[
+ ['What is the text mainly about?',['A famous escape from Halden Prison','How and why Halden Prison treats prisoners differently','Why Norway has hardly any criminals','How you can become a prison officer in Norway'],1],
+ ['Who is held at Halden?',['Only people with short sentences','Only foreign prisoners','Men, including some who have committed very serious crimes','Young offenders under 18'],2],
+ ['"The loss of freedom is the punishment" (¶2) means that …',['prisoners should suffer as much as possible','losing your freedom is enough; the prison should not add extra suffering','prisoners can leave whenever they want','the guards decide who is free'],1],
+ ['Why do the inmates walk to work or classes every morning?',['The buildings are too small','To copy life outside prison','As an extra punishment','Because cars are not allowed'],1],
+ ['Which of these is NOT said about the officers?',['They do not carry guns','They are trained for two years','They eat with the inmates','They live inside the prison'],3],
+ ['What do critics say?',['Halden is too dangerous','Comparing Norway with the US is not completely fair','Halden is too cheap','Norway has more prisoners than the US'],1],
+ ['What does "reoffending" (¶5) mean?',['Committing a crime again','Being released early','Attacking a guard','Appealing against a sentence'],0],
+ ['What is the writer\'s main aim?',['To inform readers about Halden and make them think about what prison is for','To explain how to build a prison','To advertise jobs in Norway','To tell a funny story'],0]]};
+const READ_P={id:'r-par',st:'reading-room',lpd:'LPD 2',t:'Find the evidence',instr:'Type the number of the paragraph (¶1–¶6) where you find the information.',
+ items:[['Why Norway wants to prepare prisoners for life after prison','2'],['Numbers about reoffending in two countries','5'],['What the cells look like','1'],['What inmates can learn during their sentence','4']]};
+
+/* ---------- Listening ---------- */
+const RADIO=[
+ ['A','Good evening, this is the evening news. Our top story tonight: three prisoners have escaped from Alcatraz, the federal prison on an island in San Francisco Bay. Our reporter is at the harbour.'],
+ ['R','Thank you. This morning, guards found something very strange in three cells. In the beds were dummy heads, made of soap, toilet paper and real hair. The real prisoners, Frank Morris and the brothers John and Clarence Anglin, were gone.'],
+ ['R','Officials say the men used sharpened spoons to dig through the walls of their cells, slowly, over many months. Last night they climbed through a ventilation shaft onto the roof, climbed down a pipe and reached the shore. There they probably used a raft made from more than fifty raincoats. A fourth man, Allen West, stayed behind. He could not get out of his cell in time.'],
+ ['A','Is there any chance that they survived?'],
+ ['R','The water in the bay is very cold and the currents are strong. Experts say that if you fall into that water, you lose your strength within minutes. But so far, nobody has found any bodies. The police and the army are searching the coast, and the public is warned not to approach the men.'],
+ ['A','Thank you. Alcatraz was supposed to be escape-proof. Tonight, many people are asking: if three men can escape from The Rock, which prison is really safe? More news after the break.']];
+const LIST_Q={id:'l-mcq',st:'radio-room',lpd:'LPD 1 · LPD 2',t:'Radio bulletin, 12 June 1962',instr:'Listen (maximum two times) and choose the correct answer.',
+ qs:[
+ ['When did the guards discover the escape?',['During the night count','In the morning','A week later','At lunchtime'],1],
+ ['What were the dummy heads made of?',['Wood and paint','Soap, toilet paper and real hair','Bread and newspaper','Clay and wool'],1],
+ ['What did the men use to dig through the walls?',['A drill','Sharpened spoons','Kitchen knives','Their bare hands'],1],
+ ['How did they get onto the roof?',['Through a ventilation shaft','Up the stairs','With a rope','Through a window'],0],
+ ['Why didn\'t Allen West escape?',['He changed his mind','He could not get out of his cell in time','A guard saw him','He was ill'],1],
+ ['What does the reporter say about the men\'s chances?',['They certainly survived','The water is dangerous, but no bodies have been found','They have already been caught','They reached Mexico'],1],
+ ['"If you fall into that water, you lose your strength within minutes." Which conditional is this?',['Zero','First','Second','Third'],0]]};
+
+/* ---------- Literature ---------- */
+const POEM=[
+ {part:'Part I',txt:'I never saw a man who looked\nWith such a wistful eye\nUpon that little tent of blue\nWhich prisoners call the sky,\nAnd at every drifting cloud that went\nWith sails of silver by.'},
+ {part:'Part V',txt:'I know not whether Laws be right,\nOr whether Laws be wrong;\nAll that we know who lie in gaol\nIs that the wall is strong;\nAnd that each day is like a year,\nA year whose days are long.'},
+ {part:'Part V',txt:'The vilest deeds like poison weeds\nBloom well in prison-air:\nIt is only what is good in Man\nThat wastes and withers there:\nPale Anguish keeps the heavy gate,\nAnd the Warder is Despair.'}];
+const GLOSS=[['wistful','weemoedig, vol verlangen'],['tent of blue','the small piece of sky a prisoner can see'],['drifting','drijvend'],['I know not','= I do not know (old English)'],['gaol','= jail (old British spelling)'],['vilest','meest verachtelijke'],['deeds','daden'],['to bloom','bloeien'],['to wither','verdorren'],['anguish','angst, kwelling'],['warder','cipier'],['despair','wanhoop']];
+const LIT_Q={id:'p-mcq',st:'literature-cell',lpd:'LPD 7',t:'Reading the poem',instr:'Choose the best answer.',
+ qs:[
+ ['Why does the speaker call the sky "that little tent of blue"?',['Prisoners can only see a small piece of sky','It is raining','The prisoners sleep in tents','The sky is painted on the ceiling'],0],
+ ['What do the lines "All that we know who lie in gaol / Is that the wall is strong" suggest?',['Prisoners only know they cannot get out; they are not sure the law is fair','The prison has just been built','The prisoners like the wall','Laws are always right'],0],
+ ['According to stanza 3, what grows well in "prison-air"?',['Flowers','Bad deeds and cruelty','Hope','Friendship'],1],
+ ['"And the Warder is Despair": Despair is presented as a guard. What is this figure of speech called?',['A personification','A rhyme','A question','A comparison with "like"'],0]]};
+const LIT_OPEN=[
+ ['lit1','Which line or image touches you most? Quote it and explain why in 2–3 sentences.'],
+ ['lit2','Halden says: "the loss of freedom is the punishment". Would Wilde agree, judging from stanza 3? Explain.'],
+ ['lit3','If you were the prisoner in stanza 1, what would you think about when you looked at the sky? (Use the second conditional.)']];
+
+/* ---------- Prison break ---------- */
+const ROOMS=[
+ {n:1,type:0,t:'The Rules Room',scene:'Blackwater Island Penitentiary, Block D. The door to the corridor is locked. On the wall hangs a list of prison rules, but half of it has been scratched away. Rewrite two rules so the guard thinks you have studied them.',task:'Write two prison rules with the <b>zero conditional</b> (if/when + present simple, present simple).',ex:'If an inmate is late for the head count, he loses his phone call.'},
+ {n:2,type:1,t:'The Plan Room',scene:'You and your cellmate Ray are in the laundry room. Tonight is the night. Explain your plan to Ray, step by step.',task:'Write two sentences with the <b>first conditional</b> (if + present simple, will + infinitive).',ex:'If the guard falls asleep at 2 a.m., I will take his keys.'},
+ {n:3,type:2,t:'The Daydream Cell',scene:'Hiding in a cupboard, you wait for the guards to pass. Your mind starts to wander to things that are unlikely or impossible.',task:'Write two sentences with the <b>second conditional</b> (if + past simple, would + infinitive).',ex:'If I had a helicopter, I would fly straight over the wall.'},
+ {n:4,type:3,t:'The Aftermath',scene:'You made it over the wall – you are free! But Ray was caught at the very last moment. Days later, you read about it in the newspaper and think about what went wrong for him.',task:'Write two sentences with the <b>third conditional</b> (if + past perfect, would have + past participle).',ex:'If Ray hadn\'t stopped to tie his shoes, the dog wouldn\'t have found him.'}];
+const UNITWORDS=['sentence','incarceration','inmate','jail','parole','release','bail','trial','imprison','judge','jury','witness','prosecutor','lawyer','solicitor','accused','guilty','verdict','testify','court','courtroom','gallery','guard','warden','cell','escape','raft','criminal record','suspended sentence','community sentence','house arrest','ankle monitor','restraining order','life imprisonment','death penalty','solitary confinement','charged','convict','prisoner','punishment','offender','reoffend','head count','behind bars'];
+
+/* ---------- Tribunal ---------- */
+const LAWS=[
+ {id:'L1',where:'Singapore',t:'No chewing gum for sale',facts:'Since 1992 it has been illegal to import or sell chewing gum in Singapore. The government said people stuck gum on the door sensors of the new metro trains, which caused delays, and cleaning gum off the streets cost a lot of money. Chewing gum is not illegal itself, and since 2004 you can buy medical gum (for example nicotine gum) from a pharmacist.',q:'If Belgium banned chewing gum, would our streets be cleaner? Would the ban be fair?'},
+ {id:'L2',where:'Singapore',t:'Flush – or pay',facts:'In Singapore, you can get a fine if you do not flush a public toilet after using it. The rule is part of a strict set of laws to keep the city clean, together with fines for spitting and littering.',q:'If you got a fine for not flushing, would people change their behaviour? Should the government decide this?'},
+ {id:'L3',where:'Switzerland',t:'Never just one guinea pig',facts:'Since 2008, Swiss animal welfare rules say that social animals such as guinea pigs must have contact with animals of their own kind. Keeping just one guinea pig counts as mistreatment. When one of two guinea pigs dies, owners have a problem – there is even a "rent-a-guinea-pig" service.',q:'If animals had the same rights as people, what would change? Is this law going too far?'},
+ {id:'L4',where:'Rome, Italy',t:'Don\'t sit on the Spanish Steps',facts:'Since 2019, tourists are not allowed to sit, eat or drink on the famous Spanish Steps in Rome. The steps are a monument. The fine is 250 euros, and up to 400 euros if you make them dirty or damage them.',q:'If you were the mayor of Bruges or Ghent, would you introduce a law like this? Why (not)?'},
+ {id:'L5',where:'Venice, Italy',t:'Don\'t feed the pigeons',facts:'Since 2008, feeding pigeons is forbidden in St Mark\'s Square too, after it had already been banned in the rest of Venice. The city says the birds damage the monuments and make everything dirty. The sellers of bird seed protested because they lost their jobs. The fine can be up to 500 euros.',q:'If you saw a tourist feeding pigeons, would you report them? Who is more important here: tourists, sellers or monuments?'},
+ {id:'L6',where:'Greece',t:'No high heels at the Acropolis',facts:'Since 2009, visitors are not allowed to wear high heels at major ancient sites in Greece, such as the Acropolis. Thin heels press hard on a small spot and can crack the ancient marble.',q:'If you could protect one Belgian monument with a strange law, which monument and which law would it be?'},
+ {id:'L7',where:'England and Wales',t:'Never drunk in charge of a cow',facts:'Under the Licensing Act of 1872, which is still law, it is an offence to be drunk while you are in charge of a carriage, a horse, cattle or a steam engine on a public road. In 1872 farmers took their cows to market along the road.',q:'If you could get rid of one old law, which would it be? Should old laws like this be removed?'}];
+const CASES=[
+ {id:'C1',where:'USA · 1992–1994',t:'The hot coffee case',facts:'Stella Liebeck, a 79-year-old woman, bought a coffee at a McDonald\'s drive-through. She was in the passenger seat of a parked car and held the cup between her knees to add milk and sugar, when it spilled. She got third-degree burns and needed skin operations. McDonald\'s served its coffee much hotter than most restaurants and had received many complaints before. She asked McDonald\'s to pay her medical bills, but the company offered very little, so she went to court.',q:'Is McDonald\'s responsible? Should the company pay, and how much?',verdict:'A jury found McDonald\'s 80% responsible (Liebeck 20%). She was awarded $160,000 for her injuries plus $2.7 million in punitive damages (about two days of McDonald\'s coffee sales). The judge reduced the total to $640,000, and the two sides later settled privately for an unknown amount.'},
+ {id:'C2',where:'Washington DC, USA · 2005–2007',t:'The $54 million trousers',facts:'Roy Pearson, a judge himself, took his suit trousers to a small dry-cleaning shop run by a family of Korean immigrants. The shop could not find them at first and later offered a pair that he said were not his. The shop had signs saying "Satisfaction Guaranteed". Pearson sued the family for 67 million dollars, later 54 million, saying the sign was a false promise.',q:'Should the family pay? What is a fair outcome?',verdict:'In June 2007 Judge Judith Bartnoff ruled for the dry cleaners: Pearson got nothing and had to pay the family\'s court costs. He had not proven the trousers were not his, and the sign did not mean an unlimited promise. The family had spent more than $100,000 defending themselves (helped by donations) and later closed that shop.'},
+ {id:'C3',where:'France · 2019',t:'Maurice the rooster',facts:'On the island of Oléron, Corinne Fesseau had a rooster called Maurice who crowed every morning. Her neighbours, a retired couple who had a holiday home next door, took her to court for noise nuisance and wanted Maurice silenced or moved. About 140,000 people signed a petition to save Maurice.',q:'Does a rooster have the right to crow in the countryside? Who should win?',verdict:'In September 2019 a court in Rochefort rejected the complaint: Maurice could keep crowing. The neighbours had to pay Fesseau 1,000 euros in damages plus the court costs.'},
+ {id:'C4',where:'Italy · 2011–2016',t:'The hungry thief',facts:'Roman Ostriakov, a homeless man in Genoa, paid for some breadsticks in a supermarket but hid two pieces of cheese and a packet of sausages in his pocket, worth 4.07 euros. Another customer told the staff, and he was arrested.',q:'Is stealing food because you are hungry a crime? What punishment, if any?',verdict:'In 2015 he was found guilty: six months in prison and a 100-euro fine. In May 2016 Italy\'s highest court (the Supreme Court of Cassation) cancelled the conviction: taking a small amount of food because of an urgent need to eat is not a crime.'},
+ {id:'C5',where:'The Netherlands · 2018',t:'The man who felt 49',facts:'Emile Ratelband, a 69-year-old Dutch TV personality, asked the court in Arnhem to change his official date of birth by 20 years. He said he felt 49, and that his real age led to discrimination, for example on dating apps and when looking for work. He compared it to changing your name or gender.',q:'Should people be allowed to change their legal age? What would happen if everybody could?',verdict:'In December 2018 the court refused. He was free to feel 20 years younger, but changing his date of birth would make 20 years of records disappear, and rights and duties linked to age (voting, going to school, driving) would lose their meaning.'},
+ {id:'C6',where:'Connecticut, USA · 2011–2015',t:'The birthday hug',facts:'At his eighth birthday party, a boy jumped into his aunt\'s arms, shouting "Auntie Jen, I love you!" She fell and broke her wrist. A few years later she sued her nephew for 127,000 dollars, saying that a reasonable eight-year-old should know that such a greeting could hurt someone. She later said she had to sue the boy to get money from the family\'s home insurance.',q:'Is the boy responsible? Who should pay?',verdict:'In October 2015 a jury of six found the boy not liable after about 25 minutes. The aunt got nothing.'},
+ {id:'C7',where:'Indonesia / USA · 2011–2018',t:'The monkey selfie',facts:'A wildlife photographer, David Slater, left his camera in an Indonesian forest. A crested macaque monkey, later called Naruto, pressed the button and took selfies. Slater published the photos in a book. The animal rights group PETA went to court in the monkey\'s name, saying Naruto was the author and owned the photos.',q:'Can an animal own a photo and take a human to court?',verdict:'No. A federal court dismissed the case in 2016, and in April 2018 the US Court of Appeals for the Ninth Circuit ruled that animals cannot sue for copyright, because the law only gives that right to humans.'}];
+const ROLES=[
+ ['Judge','Opens and closes the session, gives everyone a turn, keeps time and announces the verdict with reasons.'],
+ ['Prosecutor','Law card: argues that the law is necessary. Case card: argues for the person who went to court.'],
+ ['Defence lawyer','Law card: argues against the law. Case card: argues for the other side.'],
+ ['Witness 1','Plays a person who is directly involved (a tourist, a neighbour, a shop owner …). Invents realistic details.'],
+ ['Witness 2','Plays an expert (a city cleaner, a vet, a doctor, a historian …) who gives facts.'],
+ ['Jury / class','Listens, asks one question each and votes. Uses the rubric to give feedback.']];
+const PHRASES=[
+ ['Opening','Your Honour, members of the jury, … · I will prove that … · This case is about …'],
+ ['Questioning','Where were you when …? · Could you tell the court what you saw? · Is it true that …?'],
+ ['Reacting','Objection, Your Honour! · Objection sustained / overruled. · With all due respect, …'],
+ ['Conditionals','If this law didn\'t exist, … would … · If she had known …, she would have … · Unless the court …, … will …'],
+ ['Closing','For all these reasons, … · I rest my case. · The court finds the accused (not) guilty.']];
+const RUBRIC=[
+ ['Content & arguments','Few or unclear arguments','Some relevant arguments','Clear, relevant arguments','Convincing arguments with examples'],
+ ['Interaction','Hardly reacts to others','Reacts sometimes','Reacts and asks questions','Builds on others, natural interaction'],
+ ['Vocabulary of the unit','Hardly any unit words','A few unit words','Several unit words, mostly correct','Many unit words, used correctly'],
+ ['Conditionals','None or wrong','One, with errors','Two or more, mostly correct','Several types, correct'],
+ ['Fluency & pronunciation','Many pauses, hard to follow','Some pauses','Fairly fluent, clear','Fluent and clear']];
+
+/* ---------- Exit quiz ---------- */
+const QUIZ={id:'q-exit',st:'exit-quiz',lpd:'LPD 8 · LPD 9 · LPD 1',t:'Exit quiz',instr:'One attempt only. Read each question carefully.',
+ qs:[
+ ['A person who is kept in prison is an …',['inmate','witness','prosecutor','court clerk'],0],
+ ['The lawyer who tries to prove that the accused is guilty is the …',['solicitor','prosecutor','judge','court clerk'],1],
+ ['When you are allowed to leave prison early because of good behaviour, you get …',['bail','parole','a trial','a wig'],1],
+ ['He can\'t come near his ex-wife any more: the court gave him a …',['restraining order','suspended sentence','criminal record','community sentence'],0],
+ ['The witness stood in the … and promised to tell the truth.',['jury box','gallery','witness stand','cell'],2],
+ ['If prisoners … the rules at Halden, they lose privileges.',['break','broke','will break','had broken'],0],
+ ['If the parole board … yes, I\'ll be home for Christmas.',['will say','says','said','would say'],1],
+ ['If I … the president, I would free all prisoners of conscience.',['am','will be','were','had been'],2],
+ ['If they hadn\'t built a raft, they … the island.',['won\'t leave','wouldn\'t leave','didn\'t leave','wouldn\'t have left'],3],
+ ['Which sentence is about an imaginary PAST?',['If he confesses, he will get a shorter sentence.','If he confessed, he would get a shorter sentence.','If he had confessed, he would have got a shorter sentence.','When people confess, they get shorter sentences.'],2],
+ ['Unless you pay bail, you … in jail.',['will stay','would stay','had stayed','stayed'],0],
+ ['Which sentence is correct?',['If I would know, I would tell you.','If I knew, I would tell you.','If I know, I would tell you.','If I had know, I would tell you.'],1],
+ ['At Halden Prison, the officers …',['carry guns','do not carry guns','never talk to inmates','live in the cells'],1],
+ ['In the radio bulletin, Allen West …',['led the escape','built the raft alone','stayed behind','was caught in the water'],2],
+ ['People who are in prison only because of their opinions are called …',['prisoners of conscience','inmates on parole','accused witnesses','security officers'],0]]};
+
+const SOURCES=[
+ ['Singapore gum ban (1992; medical gum since 2004)','https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore'],
+ ['Singapore fines for not flushing public toilets','https://www.nbcnews.com/id/wbna5066384'],
+ ['Swiss rule on social animals (guinea pigs)','https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212'],
+ ['Rome, Spanish Steps sitting ban (2019)','https://www.washingtontimes.com/news/2019/aug/7/rome-enforces-ban-on-sitting-on-spanish-steps/'],
+ ['Venice, ban on feeding pigeons (city page)','https://comune.venezia.it/en/node/7156'],
+ ['Greece, high heels at ancient sites (2009)','https://www.keeptalkinggreece.com/2017/10/31/greece-ancient-sites-high-heels/'],
+ ['Licensing Act 1872, section 12','https://www.legislation.gov.uk/ukpga/Vict/35-36/94/section/12'],
+ ['Liebeck v. McDonald\'s','https://www.law.cornell.edu/wex/Liebeck_v_McDonalds_Restaurants_1994'],
+ ['Pearson v. Chung (pants case)','https://abcnews.go.com/TheLaw/story?id=3303910'],
+ ['Maurice the rooster','https://www.voanews.com/a/europe_french-rooster-wins-battle-crow/6175279.html'],
+ ['Ostriakov food theft ruling','https://www.csmonitor.com/World/Europe/2016/0504/Stealing-food-not-a-crime-if-you-really-need-it-Italian-court-rules'],
+ ['Ratelband age case (Rechtspraak)','https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-gelderland/nieuws/2018/12/district-court-refuses-to-amend-emil-ratelbands-date-of-birth'],
+ ['Aunt v. nephew hug case','https://www.npr.org/2015/10/14/448544919/woman-sues-nephew-for-127-000-over-her-broken-wrist'],
+ ['Naruto v. Slater (monkey selfie)','https://law.justia.com/cases/federal/appellate-courts/ca9/16-15469/16-15469-2018-04-23.html'],
+ ['The Ballad of Reading Gaol (Project Gutenberg)','https://www.gutenberg.org/ebooks/301']];
+</script>
+<script>
+{
+const KEY='casefile5-v1', CODEHASH='10a942dd';
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||S.v!==1)S={v:1,student:{},ans:{},sc:{},att:{},txt:{},tri:{opt:'A',card:null,role:''},self:{},plays:0,rooms:{},locked:{}};
+for(const k of ['student','ans','sc','att','txt','tri','self','rooms','locked'])S[k]=S[k]||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let TEACHER=false;try{TEACHER=sessionStorage.getItem('cf5t')==='1'}catch(e){}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fnv=s=>{let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0};
+const shuf=(n,seed)=>{const a=[...Array(n).keys()];let x=fnv(seed)||1;for(let i=n-1;i>0;i--){x=Math.imul(x^(x>>>15),2246822507)>>>0;x=(x^(x>>>13))>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}if(n>2&&a.every((v,i)=>v===i))a.push(a.shift());return a};
+const L=i=>String.fromCharCode(65+i);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)};
+const wc=t=>(String(t||'').trim().match(/[A-Za-zÀ-ÿ'’-]+/g)||[]).length;
+
+/* ---------- normalising answers ---------- */
+function norm(t){return String(t||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().replace(/[.!?,;:]+$/,'')}
+function expand(t){t=norm(t);
+ t=t.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'cannot').replace(/\bcan not\b/g,'cannot').replace(/\bshan't\b/g,'shall not')
+  .replace(/n't\b/g,' not').replace(/'ll\b/g,' will').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/\bi'm\b/g,'i am').replace(/'d have\b/g,' would have');
+ return t.replace(/\s+/g,' ').trim()}
+const same=(v,answers)=>{const e=expand(v);return e!==''&&answers.some(a=>expand(a)===e)};
+
+/* ---------- registry ---------- */
+const EX={};const ORDER=[];
+function reg(ex,type,max){ex.type=type;ex.max=max;EX[ex.id]=ex;ORDER.push(ex.id)}
+const TASKS={}; // id -> {t,st,done()}
+function task(id,t,st,done){TASKS[id]={id,t,st,done};ORDER.push(id)}
+function prepGap(ex){ex._ans=[];ex.text.replace(/\[\[(.+?)\]\]/g,(m,inner)=>{ex._ans.push(inner.split('::')[0].split('|'));return m})}
+[GAP_A,GAP_TR,GAP_HR,G0,G1,G2,G3].forEach(prepGap);
+
+const COURTEX={id:'c-court',st:'courtroom',lpd:'LPD 8',t:'Label the courtroom',instr:'Choose the right word for every number on the drawing.'};
+const PAIRS_A={id:'a-match',st:'cell-block-a',lpd:'LPD 8',t:'Match the words',instr:'Click a word on the left, then its definition on the right.',left:VOC_A.map(v=>v[0]),right:VOC_A.map(v=>v[2])};
+reg(PAIRS_A,'pairs',9);reg(GAP_A,'gap',GAP_A._ans.length);
+reg(COURTEX,'court',12);reg(WHO,'pairs',WHO.left.length);reg(COMP,'comp',COMP.items.length);reg(GAP_TR,'gap',GAP_TR._ans.length);reg(GAP_HR,'gap',GAP_HR._ans.length);
+[G0,G1,G2,G3].forEach(g=>reg(g,'gap',g._ans.length));reg(SORT,'sort',SORT.items.length);reg(HALVES,'pairs',HALVES.left.length);reg(INSP,'insp',INSP.items.length);
+reg(READ_Q,'mcq',READ_Q.qs.length);reg(READ_P,'par',READ_P.items.length);
+reg(LIST_Q,'mcq',LIST_Q.qs.length);
+reg(LIT_Q,'mcq',LIT_Q.qs.length);
+task('p-open','Literature: my answers','literature-cell',()=>LIT_OPEN.every(([k])=>wc(S.txt[k])>=12));
+const ROOMEX={id:'pb-rooms',st:'prison-break',lpd:'LPD 9 · LPD 4+',t:'Escape rooms'};reg(ROOMEX,'rooms',8);
+const DIARY={id:'pb-diary',st:'prison-break',lpd:'LPD 3 · LPD 4+ · LPD 9',t:'The Escape Diary (self-check)'};reg(DIARY,'diary',6);
+task('tri-notes','Tribunal: my role and notes','tribunal',()=>!!S.tri.card&&!!S.tri.role&&wc(S.txt.tri)>=30);
+reg(QUIZ,'mcq',QUIZ.qs.length);
+task('self','Self-assessment','release',()=>GOALS.every((g,i)=>S.self[i]!=null));
+
+/* ---------- scoring & status ---------- */
+function setScore(id,s,m,silent){S.sc[id]={s,m};if(!silent)S.att[id]=(S.att[id]||0)+1;save();const r=$('#res-'+id);if(r)r.innerHTML=resHTML(id,!silent);renderStatus()}
+function resHTML(id,pop){const r=S.sc[id];if(!r)return'';const ok=r.m===0||r.s/r.m>=.8;return `<span class="stamp ${ok?'ok':'no'} ${pop?'pop':''}">${ok?'CLEARED':'REVIEW'} ${r.s}/${r.m}</span>`}
+const isDone=id=>TASKS[id]?TASKS[id].done():!!S.sc[id];
+function stats(){let done=0,tot=0,s=0,m=0;for(const id of ORDER){tot++;if(isDone(id))done++;if(EX[id]){m+=EX[id].max;if(S.sc[id])s+=S.sc[id].s}}return{done,tot,pct:Math.round(done/tot*100),score:m?Math.round(s/m*100):0,s,m}}
+function stStatus(st){const ids=ORDER.filter(id=>(EX[id]||TASKS[id]).st===st);if(!ids.length)return'';const d=ids.filter(isDone).length;return d===0?'':d===ids.length?'done':'part'}
+function renderStatus(){const x=stats();$('#mFill').style.width=x.pct+'%';$('#mPct').textContent=`${x.pct}% done · score ${x.score}%`;
+ $('#mDay').textContent=x.pct>=100?'PAROLE GRANTED – you are free!':`Sentence served: ${x.done} of ${x.tot} tasks`;
+ for(const st of STATIONS){const d=$(`#tabs a[href="#${st.id}"] .dot`);if(d)d.className='dot '+stStatus(st.id)}
+ renderRap();const sm=$('#relSum');if(sm)sm.innerHTML=summaryTable()}
+function renderRap(){const x=stats();let h=`<p class="tot">Total: ${x.s} / ${x.m} points (${x.score}%)</p><p class="note">${x.done} of ${x.tot} tasks completed. Attempts are counted every time you press Check.</p><table><thead><tr><th>Exercise</th><th class="n">Score</th><th class="n">Tries</th></tr></thead><tbody>`;
+ for(const st of STATIONS){const ids=ORDER.filter(id=>(EX[id]||TASKS[id]).st===st.id);if(!ids.length)continue;h+=`<tr class="st-row"><td colspan="3">${esc(st.t)}</td></tr>`;
+  for(const id of ids){const e=EX[id],t=TASKS[id];if(e){const r=S.sc[id];h+=`<tr><td>${esc(e.t)}</td><td class="n">${r?r.s+'/'+r.m:'–'}</td><td class="n">${S.att[id]||0}</td></tr>`}else h+=`<tr><td>${esc(t.t)}</td><td class="n">${t.done()?'filed':'–'}</td><td class="n"></td></tr>`}}
+ $('#rapBody').innerHTML=h+'</tbody></table>'}
+function summaryTable(){let h='<table class="stack"><thead><tr><th>Station</th><th>Done</th><th>Score</th></tr></thead><tbody>';for(const st of STATIONS){const ids=ORDER.filter(id=>(EX[id]||TASKS[id]).st===st.id);if(!ids.length)continue;let s=0,m=0,d=0;for(const id of ids){if(isDone(id))d++;if(EX[id]){m+=EX[id].max;if(S.sc[id])s+=S.sc[id].s}}h+=`<tr><td>${esc(st.t)}</td><td>${d}/${ids.length}</td><td>${m?s+'/'+m:'–'}</td></tr>`}return h+'</tbody></table>'}
+
+/* ---------- exercise frames ---------- */
+function frame(ex,inner,o={}){return `<article class="ex sheet" id="ex-${ex.id}"><header><h3>${ex.t}</h3><span class="chip">${ex.lpd}</span></header>${ex.instr?`<p class="instr">${ex.instr}</p>`:''}<div id="b-${ex.id}">${inner}</div><footer>${o.noCheck?'':`<button class="btn pri" data-act="check" data-ex="${ex.id}" ${S.locked[ex.id]?'disabled':''}>${o.label||'Check'}</button>`}${o.noRetry?'':`<button class="btn" data-act="retry" data-ex="${ex.id}">Clear marks</button>`}<span class="res" id="res-${ex.id}">${resHTML(ex.id)}</span></footer></article>`}
+function gapBody(ex){const v=S.ans[ex.id]||[];let i=0;return (ex.bank?`<div class="bank" aria-label="Evidence bag">${ex.bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:'')+`<div class="gaptext">`+ex.text.replace(/\[\[(.+?)\]\]/g,(m,inner)=>{const [a,h]=inner.split('::');const ans=a.split('|');const idx=i++;const w=Math.max(8,Math.min(24,ans[0].length+3));return `<input class="gap" data-ex="${ex.id}" data-i="${idx}" aria-label="Gap ${idx+1}${h?' – '+esc(h):''}" style="width:${w}ch" value="${esc(v[idx]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false">${h?`<span class="hint">(${esc(h)})</span>`:''}<span class="key">${esc(ans.join(' / '))}</span>`})+'</div>'}
+function pairsBody(ex){const a=S.ans[ex.id]||{};const ord=shuf(ex.right.length,ex.id);const inv={};for(const l in a)inv[a[l]]=+l;
+ return `<div class="pairs"><div class="col">${ex.left.map((w,i)=>`<button class="pi ${PSEL[ex.id]===i?'sel':''} ${a[i]!=null?'set':''}" data-act="pl" data-ex="${ex.id}" data-i="${i}" aria-pressed="${PSEL[ex.id]===i}"><span class="tag">${L(i)}</span><span>${esc(w)}</span></button>`).join('')}</div><div class="col">${ord.map(r=>`<button class="pi ${inv[r]!=null?'set':''}" data-act="pr" data-ex="${ex.id}" data-i="${r}"><span class="tag">${inv[r]!=null?L(inv[r]):'?'}</span><span>${esc(ex.right[r])}</span><span class="key">${L(r)}</span></button>`).join('')}</div></div>`}
+const PSEL={};
+function mcqBody(ex){const a=S.ans[ex.id]||[];const lk=S.locked[ex.id];return `<div class="mcq">${ex.qs.map(([q,o,k],qi)=>`<fieldset><legend>${esc(q)}</legend>${o.map((t,oi)=>`<label class="opt" data-q="${qi}" data-o="${oi}"><input type="radio" name="${ex.id}-${qi}" value="${oi}" data-ex="${ex.id}" data-q="${qi}" ${a[qi]===oi?'checked':''} ${lk?'disabled':''}><span>${esc(t)}${oi===k?'<span class="key">✓</span>':''}</span></label>`).join('')}</fieldset>`).join('')}</div>`}
+function sortBody(ex){const a=S.ans[ex.id]||[];return `<div class="rows">${ex.items.map(([s,k],i)=>`<div class="row1" data-i="${i}"><span>${i+1}. ${esc(s)} <span class="key">${k}</span></span><div class="seg" role="group" aria-label="Type">${[0,1,2,3].map(v=>`<button data-act="sort" data-ex="${ex.id}" data-i="${i}" data-v="${v}" aria-pressed="${a[i]===v}">${v}</button>`).join('')}</div></div>`).join('')}</div>`}
+function inspBody(ex){const a=S.ans[ex.id]||{v:[],c:[]};return `<div class="rows">${ex.items.map(([s,k],i)=>`<div class="row1" data-i="${i}"><div><span>${i+1}. ${esc(s)}</span>${k?`<span class="key">→ ${esc(k)}</span>`:'<span class="key">OK</span>'}<input class="inp" data-ex="${ex.id}" data-c="${i}" placeholder="Correct form (only if wrong)" value="${esc(a.c[i]||'')}" style="margin-top:6px;${a.v[i]==='wrong'?'':'display:none'}" aria-label="Correction for sentence ${i+1}"></div><div class="seg" role="group" aria-label="Verdict"><button data-act="insp" data-ex="${ex.id}" data-i="${i}" data-v="ok" aria-pressed="${a.v[i]==='ok'}">OK</button><button data-act="insp" data-ex="${ex.id}" data-i="${i}" data-v="wrong" aria-pressed="${a.v[i]==='wrong'}">Wrong</button></div></div>`).join('')}</div>`}
+function courtBody(){const a=S.ans['c-court']||[];const ord=shuf(COURT.length,'court-opts');return `<div class="court"><div class="fig">${courtSVG()}</div><ol>${COURT.map((c,i)=>`<li><b>${i+1}</b><select data-ex="c-court" data-i="${i}" aria-label="Number ${i+1}"><option value="">– choose –</option>${ord.map(o=>`<option value="${o}" ${a[i]===o?'selected':''}>${esc(COURT[o])}</option>`).join('')}</select><span class="key">${esc(c)}</span></li>`).join('')}</ol></div>`}
+function compBody(ex){const a=S.ans[ex.id]||[];return `<div class="rows">${ex.items.map(([d,w1,w2],i)=>`<div class="row1" data-i="${i}"><span>${L(i).toLowerCase()}. ${esc(d)} <span class="key">${w1} ${w2}</span></span><div class="seg"><select data-ex="${ex.id}" data-i="${i}" data-p="0" aria-label="First word ${i+1}"><option value="">…</option>${ex.w1.map(w=>`<option ${a[i]&&a[i][0]===w?'selected':''}>${w}</option>`).join('')}</select><select data-ex="${ex.id}" data-i="${i}" data-p="1" aria-label="Second word ${i+1}"><option value="">…</option>${ex.w2.map(w=>`<option ${a[i]&&a[i][1]===w?'selected':''}>${w}</option>`).join('')}</select></div></div>`).join('')}</div>`}
+function parBody(ex){const a=S.ans[ex.id]||[];return `<div class="rows">${ex.items.map(([q,k],i)=>`<div class="row1" data-i="${i}"><span>${esc(q)} <span class="key">¶${k}</span></span><input class="inp" style="width:7ch" inputmode="numeric" data-ex="${ex.id}" data-i="${i}" value="${esc(a[i]||'')}" aria-label="Paragraph number"></div>`).join('')}</div>`}
+const BODY={gap:gapBody,pairs:pairsBody,mcq:mcqBody,sort:sortBody,insp:inspBody,court:courtBody,comp:compBody,par:parBody};
+const exHTML=(ex,o)=>frame(ex,BODY[ex.type](ex),o);
+const rerender=id=>{const b=$('#b-'+id);if(b)b.innerHTML=BODY[EX[id].type](EX[id]);if(S.sc[id])check(id,true)};
+
+/* ---------- checking ---------- */
+function mark(el,ok){el.classList.remove('right','wrong');el.classList.add(ok?'right':'wrong')}
+function check(id,silent){const ex=EX[id];let s=0,m=ex.max;
+ if(ex.type==='gap'){$$(`#b-${id} .gap`).forEach(inp=>{const ok=same(inp.value,ex._ans[+inp.dataset.i]);mark(inp,ok);if(ok)s++})}
+ else if(ex.type==='pairs'){const a=S.ans[id]||{};$$(`#b-${id} [data-act=pl]`).forEach(b=>{const i=+b.dataset.i;const ok=a[i]===i;if(a[i]!=null||!silent)mark(b,ok);if(ok)s++})}
+ else if(ex.type==='mcq'){const a=S.ans[id]||[];ex.qs.forEach((q,qi)=>{$$(`#b-${id} .opt[data-q="${qi}"]`).forEach(l=>l.classList.remove('right','wrong'));if(a[qi]==null)return;const l=$(`#b-${id} .opt[data-q="${qi}"][data-o="${a[qi]}"]`);const ok=a[qi]===q[2];if(l)mark(l,ok);if(ok)s++});if(id==='q-exit'){S.locked[id]=true;save();$$(`#b-${id} input`).forEach(i=>i.disabled=true);const b=$(`[data-act=check][data-ex="${id}"]`);if(b)b.disabled=true}if(id==='l-mcq')showTranscript()}
+ else if(ex.type==='sort'){const a=S.ans[id]||[];ex.items.forEach(([t,k],i)=>{const r=$(`#b-${id} .row1[data-i="${i}"]`);if(a[i]==null){r.classList.remove('right','wrong');return}const ok=a[i]===k;mark(r,ok);if(ok)s++})}
+ else if(ex.type==='insp'){const a=S.ans[id]||{v:[],c:[]};ex.items.forEach(([t,k,bad],i)=>{const r=$(`#b-${id} .row1[data-i="${i}"]`);const v=a.v[i];if(!v){r.classList.remove('right','wrong');return}let ok;if(!k)ok=v==='ok';else{const c=expand(a.c[i]||'');const e=expand(k),b2=expand(bad);ok=v==='wrong'&&(c===e||(c.includes(e)&&!c.includes(b2)))}mark(r,ok);if(ok)s++})}
+ else if(ex.type==='court'){const a=S.ans[id]||[];$$(`#b-${id} select`).forEach(sel=>{const i=+sel.dataset.i;if(a[i]==null){sel.classList.remove('right','wrong');return}const ok=a[i]===i;mark(sel,ok);if(ok)s++})}
+ else if(ex.type==='comp'){const a=S.ans[id]||[];ex.items.forEach(([d,w1,w2],i)=>{const r=$(`#b-${id} .row1[data-i="${i}"]`);if(!a[i]){r.classList.remove('right','wrong');return}const ok=a[i][0]===w1&&a[i][1]===w2;mark(r,ok);if(ok)s++})}
+ else if(ex.type==='par'){const a=S.ans[id]||[];ex.items.forEach(([q,k],i)=>{const r=$(`#b-${id} .row1[data-i="${i}"]`);const v=String(a[i]||'').replace(/\D/g,'');if(!v){r.classList.remove('right','wrong');return}const ok=v===k;mark(r,ok);if(ok)s++})}
+ else if(ex.type==='rooms'){s=roomScore();m=8}
+ else if(ex.type==='diary'){s=diaryCrit().filter(c=>c.ok).length;m=6}
+ if(!silent)setScore(id,s,m)}
+function clearMarks(id){$$(`#b-${id} .right,#b-${id} .wrong`).forEach(e=>e.classList.remove('right','wrong'))}
+
+/* ---------- conditional detector (prison break) ---------- */
+const TYPEN=['zero','first','second','third'];
+const FORM=['if/when + present simple, present simple','if + present simple, will + infinitive','if + past simple, would + infinitive','if + past perfect, would have + past participle'];
+function classify(sen){const raw=String(sen||'').trim();if(wc(raw)<6)return{t:-1,msg:'Write a full sentence of at least 6 words.'};
+ let t=' '+norm(raw).replace(/[’]/g,"'")+' ';const m=t.match(/\b(if|unless|when|as soon as)\b/);if(!m)return{t:-1,msg:'Use if, when or unless.'};
+ let ifc,main;const before=t.slice(0,m.index).trim();
+ if(before.length<2||(/,$/.test(before)&&wc(before)<=3)){const c=t.indexOf(',',m.index);if(c<0)return{t:-1,msg:'Put a comma after the if-clause when it comes first.'};ifc=t.slice(m.index,c);main=t.slice(c+1)}else{main=before;ifc=t.slice(m.index)}
+ ifc=expand(ifc.replace(/'d\b/g,' had'));main=expand(main.replace(/'d have\b/g,' would have').replace(/'d\b/g,' would'));
+ const will=/\b(will|shall)\b|\bgoing to\b/,would=/\b(would|could|might)\b/,mh=/\b(would|could|might)( not)? have \w+/;
+ if(will.test(ifc))return{t:-1,msg:'No will in the if-clause! Use the present simple there.'};
+ if(/\bwould\b/.test(ifc))return{t:-1,msg:'No would in the if-clause! Use a past form there.'};
+ if(/\bhad( not)? \w+/.test(ifc)&&mh.test(main))return{t:3};
+ if(mh.test(main))return{t:-1,msg:'With would have in the main clause, you need had + past participle in the if-clause.'};
+ if(would.test(main))return{t:2};
+ if(will.test(main))return{t:1};
+ return{t:0}}
+function roomCheck(r,i){const v=S.rooms[r.n+'-'+i]||'';if(!v.trim())return{ok:false,msg:''};if(expand(v)===expand(r.ex))return{ok:false,msg:'Write your own sentence, not the example.'};
+ const o=S.rooms[r.n+'-'+(1-i)]||'';if(o.trim()&&expand(o)===expand(v))return{ok:false,msg:'Your two sentences are the same.'};
+ const c=classify(v);if(c.t<0)return{ok:false,msg:c.msg};if(c.t!==r.type)return{ok:false,msg:`This looks like a ${TYPEN[c.t]} conditional. You need the ${TYPEN[r.type]}: ${FORM[r.type]}.`};return{ok:true,msg:'Correct pattern – door code accepted.'}}
+const roomOpen=r=>[0,1].every(i=>roomCheck(r,i).ok);
+const roomScore=()=>ROOMS.reduce((a,r)=>a+[0,1].filter(i=>roomCheck(r,i).ok).length,0);
+function diaryStats(){const t=S.txt.diary||'';const sents=t.split(/(?<=[.!?])\s+|\n+/).filter(x=>x.trim());const n=[0,0,0,0];for(const s of sents){const c=classify(s);if(c.t>=0)n[c.t]++}
+ const low=' '+t.toLowerCase().replace(/[’]/g,"'")+' ';const used=UNITWORDS.filter(w=>new RegExp('\\b'+w.replace(/ /g,'\\s+')+'(s|es|ed|d|ing)?\\b').test(low));return{w:wc(t),n,used}}
+function diaryCrit(){const d=diaryStats();return[{l:'150–220 words',ok:d.w>=150&&d.w<=220},...[0,1,2,3].map(i=>({l:`2× ${TYPEN[i]} conditional`,ok:d.n[i]>=2})),{l:'6 words from the unit',ok:d.used.length>=6}]}
+
+/* ---------- drawings ---------- */
+function person(x,y,c,skin='#e0b48f',extra=''){return `<g transform="translate(${x},${y})"><path d="M-14 26 Q-14 8 0 8 Q14 8 14 26Z" fill="${c}"/><circle cy="-3" r="10" fill="${skin}"/>${extra}</g>`}
+function marker(n,x,y,tx,ty){return `<g><line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}" stroke="#b3261e" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#b3261e"/><circle cx="${x}" cy="${y}" r="13" fill="#b3261e" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Source Sans 3,sans-serif">${n}</text></g>`}
+function courtSVG(){const wood='#8b5a2b',wood2='#a8733e',wig='<g fill="#f4f1ea" stroke="#bdb6a6" stroke-width="1"><circle cx="-9" cy="-6" r="5"/><circle cx="9" cy="-6" r="5"/><circle cx="-9" cy="2" r="5"/><circle cx="9" cy="2" r="5"/><path d="M-11 -9 Q0 -20 11 -9 L11 -5 L-11 -5Z"/></g>';const cap='<rect x="-11" y="-16" width="22" height="7" rx="2" fill="#1b2333"/>';
+ let g='';for(let i=0;i<9;i++)g+=person(70+i*62,382,['#5b6170','#7a5c8a','#3f7d6e','#8a5a00','#4a6fa5'][i%5]);
+ let jur='';for(let i=0;i<4;i++)jur+=person(62+i*36,138,['#6b4f3a','#3f7d6e','#4a6fa5','#7a5c8a'][i]);
+ return `<svg viewBox="0 0 640 430" role="img" aria-label="Drawing of a courtroom with numbered markers 1 to 12"><rect width="640" height="175" fill="#c9b48a"/><g stroke="#b39c6e" stroke-width="2">${[60,140,220,420,500,580].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="175"/>`).join('')}</g><rect y="175" width="640" height="255" fill="#d9c9a3"/>
+ ${person(320,62,'#7d1f1a','#e0b48f',wig)}<rect x="220" y="80" width="200" height="50" rx="3" fill="${wood}"/><rect x="220" y="80" width="200" height="8" fill="${wood2}"/>
+ ${person(320,140,'#2c3343')}<rect x="255" y="148" width="130" height="26" rx="2" fill="${wood2}"/>
+ ${person(522,118,'#4a6fa5')}<rect x="492" y="128" width="62" height="48" rx="2" fill="${wood}"/>
+ ${jur}<rect x="38" y="150" width="148" height="52" rx="2" fill="${wood}"/><rect x="38" y="150" width="148" height="7" fill="${wood2}"/>
+ ${person(232,240,'#1b2333')}<rect x="180" y="252" width="110" height="24" rx="2" fill="${wood2}"/>
+ ${person(408,240,'#1b2333')}<rect x="352" y="252" width="110" height="24" rx="2" fill="${wood2}"/>
+ ${person(320,325,'#8b8f99')}<rect x="274" y="334" width="92" height="32" rx="2" fill="${wood}"/><g stroke="${wood}" stroke-width="3">${[282,298,314,330,346,358].map(x=>`<line x1="${x}" y1="312" x2="${x}" y2="334"/>`).join('')}<line x1="274" y1="312" x2="366" y2="312"/></g>
+ ${person(246,325,'#1b2333','#c99a74',cap)}
+ ${g}<rect x="40" y="398" width="560" height="14" rx="3" fill="${wood}"/><rect x="40" y="414" width="560" height="10" rx="3" fill="${wood2}"/>
+ ${marker(1,462,104,420,104)}${marker(2,268,34,306,52)}${marker(3,412,160,385,160)}${marker(4,592,166,554,160)}${marker(5,566,92,532,110)}${marker(6,112,228,112,202)}${marker(7,112,98,98,128)}${marker(8,152,246,180,258)}${marker(9,492,246,462,258)}${marker(10,392,320,366,340)}${marker(11,210,300,236,318)}${marker(12,618,370,600,392)}</svg>`}
+const SIL='<svg class="sil" viewBox="0 0 150 200" aria-hidden="true"><path d="M75 18c22 0 36 16 36 40s-14 46-36 46-36-22-36-46 14-40 36-40Z" fill="#3a3f4b"/><path d="M8 200c4-52 30-78 67-80 37 2 63 28 67 80Z" fill="#3a3f4b"/></svg>';
+
+/* ---------- stations ---------- */
+const head=(st,lead)=>`<div class="st-head"><div><h2>${esc(st.t)}</h2><p class="lead">${lead}</p></div><div class="chips">${st.lpd.map(l=>`<span class="chip">${l}</span>`).join('')}</div></div>`;
+const ST=Object.fromEntries(STATIONS.map(s=>[s.id,s]));
+function vBooking(){const s=S.student;return head(ST.booking,'Welcome to Case File 5. Book yourself in, read your learning goals, then work through the stations from left to right. Your progress is saved in this browser. At the end, you download your case file as a PDF and hand it in.')+
+ `<div class="hero"><div class="chart" aria-hidden="false"><div class="ticks">${['6\'6"','6\'0"','5\'6"','5\'0"','4\'6"','4\'0"','3\'6"','3\'0"','2\'6"','2\'0"'].map(t=>`<span>${t}</span>`).join('')}</div>${SIL}<div class="placard" aria-live="polite"><div class="l1"><span>BLACKWATER P.D.</span><span>${new Date().toLocaleDateString('en-GB')}</span></div><div class="nm" id="pName">${esc(s.name||'YOUR NAME HERE')}</div><div class="l1"><span id="pCls">${esc(s.cls?('Class '+s.cls):'Class ——')}</span><span>Unit 5</span></div><div class="nr" id="pNr">${esc(s.id||'#——')}</div></div></div>
+ <div class="sheet clip"><h3>Booking form</h3><form class="form" id="bookF"><label>First name and surname<input id="fName" required value="${esc(s.name||'')}" autocomplete="name"></label><div class="grid2" style="gap:12px"><label>Class<input id="fCls" required value="${esc(s.cls||'')}" placeholder="e.g. 6 SPB"></label><label>Class number<input id="fNr" inputmode="numeric" value="${esc(s.nr||'')}"></label></div><button class="btn pri" type="submit">${s.id?'Update my file':'Book me in'}</button></form>
+ <h3 style="margin-top:22px">Your learning goals</h3><ul class="goals">${GOALS.map(([l,g])=>`<li><span class="chip">${l}</span><span>${esc(g)}</span></li>`).join('')}</ul></div></div>
+ <div class="sheet"><h3>Your route</h3><div class="route">${STATIONS.filter(x=>!x.staff&&x.id!=='booking').map((x,i)=>`<a href="#${x.id}"><b>${i+1}. ${esc(x.t)}</b><span>${{'cell-block-a':'Prison words: flashcards, matching, gap fill','courtroom':'Label a courtroom, punishments, human rights','grammar-lab':'Zero, first, second and third conditional','reading-room':'Article: Halden Prison in Norway','radio-room':'Listening: the Alcatraz escape, 1962','literature-cell':'Oscar Wilde: The Ballad of Reading Gaol','prison-break':'Escape game + creative writing','tribunal':'Group speaking: strange laws & bizarre cases','exit-quiz':'15 questions, one attempt','release':'Self-assessment + PDF export'}[x.id]}</span></a>`).join('')}</div></div>`}
+function vCellA(){return head(ST['cell-block-a'],'Before you can survive inside, you need to speak the language. Start with the flashcards, then prove you know the words.')+
+ `<div class="sheet"><header style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">Flashcards – behind bars</h3><div class="decknav"><button class="btn sm" data-act="deck" data-d="-1" aria-label="Previous card">◀</button><button class="btn sm" data-act="deck" data-d="1" aria-label="Next card">▶</button></div></header><p class="instr">Click a card to see the Dutch translation, the definition and an example. Swipe or use the arrows.</p><div class="deck" id="deck" tabindex="0">${VOC_A.map(([w,nl,d,e])=>`<button class="card" data-act="flip"><span class="w">${esc(w)}</span><span class="front-hint note">Click to turn over</span><span class="back"><span class="nl">${esc(nl)}</span><br>${esc(d)}<br><span class="ex">“${esc(e)}”</span></span></button>`).join('')}</div></div>`+exHTML(PAIRS_A)+exHTML(GAP_A)}
+function vCourt(){return head(ST.courtroom,'Order in court! Learn who is who in an English courtroom, build the names of punishments and translate two (made-up) bizarre court stories.')+exHTML(COURTEX)+`<div class="grid2">${exHTML(WHO)}${exHTML(COMP)}</div>`+exHTML(GAP_TR)+exHTML(GAP_HR)}
+function vGram(){return head(ST['grammar-lab'],'Four cells, four conditionals. Read the grammar card, then complete each cell. How likely is the situation? The scale tells you.')+
+ `<div class="sheet"><h3>How real is it?</h3><div class="scale" aria-hidden="true">${GCARDS.map(c=>`<span style="left:${c.pos}%">${c.n}</span>`).join('')}</div><p class="note" style="display:flex;justify-content:space-between"><span>always true / real</span><span>imaginary</span></p></div>
+ <div class="cells">${GCARDS.map(c=>`<div class="gcard" style="--c:${c.c}"><h4><span>${c.n} conditional</span></h4><div class="f">${c.f}</div><p><b>Use:</b> ${c.use}</p><p><i>${esc(c.ex)}</i></p><ul>${c.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')}</div>`+
+ `<div class="grid2">${exHTML(G0)}${exHTML(G1)}</div><div class="grid2">${exHTML(G2)}${exHTML(G3)}</div>`+exHTML(SORT)+exHTML(HALVES)+exHTML(INSP)+
+ `<div class="sheet"><h3>Watch & review</h3><p class="note">Still not sure? These videos and websites explain the conditionals again. The YouTube links open a search for the named video.</p><div class="links">${LINKS.map(([a,b,u])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(a)}</b><span>${esc(b)}</span></a>`).join('')}</div></div>`}
+function vRead(){return head(ST['reading-room'],'Read the article about Norway\'s Halden Prison. Hover over or tap the dotted words for a Dutch translation. Then answer the questions.')+
+ `<div class="sheet clip"><h3>Halden: the prison that tries not to feel like one</h3><p class="note">Written for this app, based on published reports.</p><div class="article">${ARTICLE.map((p,i)=>`<p data-n="¶${i+1}">${p}</p>`).join('')}</div></div>`+exHTML(READ_Q)+exHTML(READ_P)}
+function vRadio(){const lim=S.plays>=2&&!TEACHER;return head(ST['radio-room'],'San Francisco, 12 June 1962. A news bulletin interrupts the evening programme. Read the questions first, then listen. You can play the bulletin twice.')+
+ `<div class="sheet"><div class="radio"><div class="dial" id="dial">KRCF<br>evening<br>news</div><div><b style="font-family:Zilla Slab,serif;font-size:20px">Radio bulletin – Alcatraz</b><p style="margin:2px 0 8px;opacity:.85" id="plays">Plays used: ${S.plays} of 2</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="play" id="playBtn" ${lim?'disabled':''}>▶ Play bulletin</button><button class="btn" data-act="stop">■ Stop</button></div></div></div><p class="note" id="audioMsg">The bulletin is read by a computer voice. The transcript appears after you check your answers.</p><div id="trans" style="${S.sc['l-mcq']?'':'display:none'}"><h4>Transcript</h4>${RADIO.map(([w,t])=>`<p><b>${w==='A'?'Anchor':'Reporter'}:</b> ${esc(t)}</p>`).join('')}</div><div class="keyblock"><b>Teacher:</b> the transcript is shown to pupils after they check. Read it aloud yourself if audio is unavailable. Plays are unlimited in teacher mode.</div></div>`+exHTML(LIST_Q)}
+function showTranscript(){const t=$('#trans');if(t)t.style.display=''}
+function vLit(){return head(ST['literature-cell'],'In 1895 the Irish writer Oscar Wilde was sent to Reading Gaol for two years, because of his relationship with a man – a crime in Britain at the time. While he was there, a fellow prisoner – a young soldier – was hanged for murder. Afterwards he wrote <i>The Ballad of Reading Gaol</i> (1898). Read three stanzas.')+
+ `<div class="grid2"><div class="sheet clip">${POEM.map(p=>`<p class="poem"><small>${p.part}</small>${esc(p.txt)}</p>`).join('')}<p class="note">Oscar Wilde, <i>The Ballad of Reading Gaol</i>, 1898 (public domain).</p></div><div class="sheet"><h3>Glossary</h3><div class="gloss">${GLOSS.map(([a,b])=>`<span><b>${esc(a)}</b>: ${esc(b)}</span>`).join('')}</div></div></div>`+exHTML(LIT_Q)+
+ `<article class="sheet"><header style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>Your interpretation</h3><span class="chip">LPD 7</span></header><p class="instr">There are no wrong answers here, but explain your ideas. Your answers go into your case file.</p>${LIT_OPEN.map(([k,q])=>`<label style="display:block;margin-bottom:14px"><b>${esc(q)}</b><textarea rows="3" data-txt="${k}">${esc(S.txt[k]||'')}</textarea></label>`).join('')}</article>`}
+function vBreak(){return head(ST['prison-break'],'Blackwater Island Penitentiary. You have been wrongly convicted, and tonight you and your cellmate Ray are getting out. Every locked door opens with the right kind of conditional. Then write your escape diary.')+
+ `<div class="sheet"><div class="rooms">${ROOMS.map((r,ri)=>{const prev=ri===0||roomOpen(ROOMS[ri-1]);const open=roomOpen(r);return `<div class="room ${prev?'':'locked'}" id="room-${r.n}"><div class="door ${open?'open':''}"><span class="num">Door ${r.n}</span><span class="lock"></span></div><div><h3>${r.n}. ${esc(r.t)} <span class="chip">${TYPEN[r.type]} conditional</span></h3><p>${esc(r.scene)}</p><p><b>Task:</b> ${r.task}<br><span class="note">Example: ${esc(r.ex)}</span></p>${[0,1].map(i=>{const c=roomCheck(r,i);return `<label style="display:block;margin-top:8px">Sentence ${i+1}<input class="inp" data-room="${r.n}-${i}" value="${esc(S.rooms[r.n+'-'+i]||'')}" ${prev?'':'disabled'}></label><p class="fb ${c.ok?'ok':c.msg?'no':''}" id="fb-${r.n}-${i}">${esc(c.msg)}</p>`}).join('')}<button class="btn pri" data-act="door" data-n="${r.n}" ${prev?'':'disabled'}>Try the door</button></div></div>`}).join('')}</div><footer style="display:flex;gap:10px;align-items:center;margin-top:14px"><span class="res" id="res-pb-rooms">${resHTML('pb-rooms')}</span><span class="note">The door checker tests the verb pattern only – your teacher also reads whether your sentences make sense.</span></footer></div>`+
+ `<article class="sheet clip" id="ex-pb-diary"><header style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>The Escape Diary</h3><span class="chip">LPD 3 · LPD 4+ · LPD 9</span></header><p class="instr">You are free – for now. Write your diary entry (150–200 words) about the night of the escape. Include: the prison rules (zero), your plan (first), your daydreams (second) and what went wrong for Ray (third). Use at least two sentences of each type and six words from the unit.</p><textarea rows="12" data-txt="diary" placeholder="Dear diary, I'm writing this from a small hut in the woods …">${esc(S.txt.diary||'')}</textarea><div class="counters" id="dcount"></div><div class="used" id="dused"></div><footer style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><button class="btn pri" data-act="check" data-ex="pb-diary">Run self-check</button><span class="res" id="res-pb-diary">${resHTML('pb-diary')}</span></footer></article>`}
+function diaryUI(){const d=diaryStats();const cs=[['Words',d.w,d.w>=150&&d.w<=220,'150–200'],...[0,1,2,3].map(i=>[TYPEN[i][0].toUpperCase()+TYPEN[i].slice(1),d.n[i],d.n[i]>=2,'min. 2']),['Unit words',d.used.length,d.used.length>=6,'min. 6']];
+ const c=$('#dcount');if(c)c.innerHTML=cs.map(([l,n,ok,t])=>`<div class="counter ${ok?'met':''}"><span class="note">${l}</span><b>${n}</b><span class="note">${t}</span></div>`).join('');
+ const u=$('#dused');if(u)u.innerHTML=UNITWORDS.map(w=>`<span class="${d.used.includes(w)?'on':''}">${esc(w)}</span>`).join('')}
+function vTri(){return head(ST.tribunal,'Court is in session. In groups of five or six you either put a strange law on trial (A) or judge a bizarre real court case (B). Choose a card, divide the roles, prepare for 10 minutes and act it out.')+
+ `<div class="sheet"><div class="toggle" role="group" aria-label="Option"><button data-act="opt" data-v="A" aria-pressed="${S.tri.opt==='A'}">A · Strange laws on trial</button><button data-act="opt" data-v="B" aria-pressed="${S.tri.opt==='B'}">B · You be the judge</button><button class="btn sm" data-act="draw" style="border-radius:99px">🎲 Draw a random card</button></div><div class="cases" id="cards"></div></div><div id="card"></div>
+ <div class="grid2"><div class="sheet"><h3>Roles</h3><div class="roles">${ROLES.map(([r,d])=>`<div class="role"><b>${r}</b>${esc(d)}</div>`).join('')}</div></div><div class="sheet"><h3>Timer</h3><div class="timer" id="timer"><span class="t" id="tT">05:00</span><div class="seg">${[3,5,8,10].map(m=>`<button data-act="tset" data-m="${m}">${m}′</button>`).join('')}</div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn pri" data-act="tgo">Start / pause</button><button class="btn" data-act="treset">Reset</button></div><h3 style="margin-top:18px">Procedure</h3><ol style="margin:0;padding-left:20px;font-size:15px"><li>Judge opens the session (1 min)</li><li>Prosecutor and defence: opening statements (1 min each)</li><li>Witnesses are questioned by both sides (4 min)</li><li>Closing statements (1 min each)</li><li>Jury questions and vote; judge gives the verdict (2 min)</li></ol></div></div>
+ <div class="sheet"><h3>Phrase bank</h3><table class="rub stack"><thead><tr><th>Function</th><th>Useful phrases</th></tr></thead><tbody>${PHRASES.map(([a,b])=>`<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="sheet"><h3>Speaking rubric</h3><div class="scroll"><table class="rub stack"><thead><tr><th>Criterion</th><th>1 – not yet</th><th>2 – almost</th><th>3 – good</th><th>4 – excellent</th></tr></thead><tbody>${RUBRIC.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+ <article class="sheet clip"><header style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>My role and notes</h3><span class="chip">LPD 3 · LPD 5</span></header><label class="form" style="max-width:340px">My role<select data-tri="role"><option value="">– choose –</option>${ROLES.map(([r])=>`<option ${S.tri.role===r?'selected':''}>${r}</option>`).join('')}</select></label><p class="instr">Prepare your part in keywords and full sentences (at least 30 words). Use two conditionals.</p><textarea rows="6" data-txt="tri">${esc(S.txt.tri||'')}</textarea></article>`}
+function cardsUI(){const list=S.tri.opt==='A'?LAWS:CASES;$('#cards').innerHTML=list.map(c=>`<button class="case" data-act="card" data-id="${c.id}" aria-pressed="${S.tri.card===c.id}"><b>${esc(c.t)}</b><span>${esc(c.where)}</span></button>`).join('');
+ const c=[...LAWS,...CASES].find(x=>x.id===S.tri.card);const box=$('#card');if(!c){box.innerHTML='';return}const isCase=c.id[0]==='C';const v=S.tri;
+ box.innerHTML=`<div class="sheet clip"><header style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${esc(c.t)}</h3><span class="chip">${esc(c.where)}</span></header><p>${esc(c.facts)}</p><p><b>${isCase?'The question for the court':'Debate'}:</b> ${esc(c.q)}</p>${isCase?`<div class="grid2"><label><b>Aggravating circumstances</b> <span class="note">(make it worse)</span><textarea rows="3" data-tri="agg">${esc(v.agg||'')}</textarea></label><label><b>Mitigating circumstances</b> <span class="note">(make it less serious)</span><textarea rows="3" data-tri="mit">${esc(v.mit||'')}</textarea></label></div><div class="grid2" style="margin-top:10px"><label class="form">Our verdict<select data-tri="ver"><option value="">– choose –</option>${['For the person who went to court','Against the person who went to court','Guilty','Not guilty'].map(o=>`<option ${v.ver===o?'selected':''}>${o}</option>`).join('')}</select></label><label class="form">Our decision / punishment<input class="inp" data-tri="pun" value="${esc(v.pun||'')}"></label></div><div class="keyblock"><b>Real verdict:</b> ${esc(c.verdict)}<br><i>Debrief with the third conditional: "If the jury had …, she would have …"</i></div>`:`<label class="form">Our decision<select data-tri="ver"><option value="">– choose –</option>${['Keep the law','Change the law','Abolish the law'].map(o=>`<option ${v.ver===o?'selected':''}>${o}</option>`).join('')}</select></label><div class="keyblock"><b>Teacher:</b> facts checked against the sources in the Staff Room. Push for second conditionals in the debate.</div>`}</div>`}
+function vQuiz(){const lk=S.locked['q-exit'];return head(ST['exit-quiz'],'Last stop before your release. Fifteen questions about the vocabulary, the grammar, the article and the bulletin. You only get one attempt.')+exHTML(QUIZ,{noRetry:true,label:lk?'Locked':'Submit (one attempt)'})}
+function vRelease(){return head(ST.release,'Almost free. Check your score, rate your learning goals and download your case file as a PDF to hand in.')+
+ `<div class="grid2"><div class="sheet"><h3>Your record</h3><div id="relSum">${summaryTable()}</div></div><div class="sheet clip"><h3>Self-assessment</h3><div class="rows">${GOALS.map(([l,g],i)=>`<div class="row1"><span><span class="chip">${l}</span> ${esc(g)}</span><div class="seg" role="group" aria-label="Rating">${['Not yet','Almost','Yes!'].map((o,oi)=>`<button data-act="self" data-i="${i}" data-v="${oi}" aria-pressed="${S.self[i]===oi}">${o}</button>`).join('')}</div></div>`).join('')}</div></div></div>
+ <div class="sheet"><h3>Release papers</h3><p>Your PDF contains your name, all your answers (✓ / ✗ for checked exercises), your scores, your diary, your interpretation of the poem, your tribunal notes and your self-assessment.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" data-act="pdf">Download my case file (PDF)</button><button class="btn" data-act="copy">Copy my work as text</button></div><p class="note" id="pdfMsg"></p><hr style="border:0;border-top:1px dashed var(--line);margin:18px 0"><p class="note">Finished and handed in? You can clear your work from this browser.</p><button class="btn sm" data-act="wipe" id="wipeBtn">Clear my work on this device</button></div>`}
+function vStaff(){return head(ST['staff-room'],'Teacher view. Answer keys are now shown in red on every exercise, and the real verdicts appear on the tribunal cards.')+
+ `<div class="grid2"><div class="sheet"><h3>Learning goals (leerplan Engels III-Eng-da, KOV 2024)</h3><table class="rub stack"><thead><tr><th>LPD</th><th>Where</th></tr></thead><tbody>${[['LPD 1','Reading Room (main idea, writer\'s aim), Radio Room'],['LPD 2','Reading Room details + evidence, Radio Room, gap-fill texts'],['LPD 3','Escape Diary, tribunal notes and arguments'],['LPD 4+','Prison Break game and diary'],['LPD 5','The Tribunal (group interaction)'],['LPD 6','Halden vs US, UK courtroom, strange laws abroad vs Belgium, Wilde\'s Britain'],['LPD 7','Literature Cell: The Ballad of Reading Gaol'],['LPD 8','Cell Block A, Courtroom, Human Rights Desk, exit quiz'],['LPD 9','Grammar Lab, escape rooms, exit quiz'],['LPD 10','Glossaries, hints, door feedback, self-check, self-assessment, review links']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table><p class="note">Level: exercises use ERK A2+ as guideline; the reading text, poem and tribunal stretch towards B1.</p></div>
+ <div class="sheet"><h3>Practical</h3><ul style="padding-left:18px"><li>Pupils' work is saved only in their own browser. Ask them to hand in the PDF (Release Papers), e.g. via Smartschool.</li><li>The exit quiz locks after one attempt. <button class="btn sm" data-act="unlockq">Unlock exit quiz on this device</button></li><li>The listening bulletin can be played twice. <button class="btn sm" data-act="resetplays">Reset plays on this device</button></li><li>Escape-room doors check the verb pattern automatically; meaning and spelling still need your eye.</li><li>Leave teacher mode by closing the tab or <button class="btn sm" data-act="tout">Exit teacher mode</button></li></ul></div></div>
+ <div class="sheet"><h3>All tribunal verdicts</h3><table class="rub stack"><thead><tr><th>Case</th><th>Real outcome</th></tr></thead><tbody>${CASES.map(c=>`<tr><td><b>${esc(c.t)}</b><br>${esc(c.where)}</td><td>${esc(c.verdict)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="sheet"><h3>Sources for laws, cases and the poem</h3><ul style="padding-left:18px">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`}
+const VIEWS={'booking':vBooking,'cell-block-a':vCellA,'courtroom':vCourt,'grammar-lab':vGram,'reading-room':vRead,'radio-room':vRadio,'literature-cell':vLit,'prison-break':vBreak,'tribunal':vTri,'exit-quiz':vQuiz,'release':vRelease,'staff-room':vStaff};
+
+/* ---------- build ---------- */
+function renderTabs(){$('#tabs').innerHTML=STATIONS.map((s,i)=>`<a href="#${s.id}" class="${s.staff?'staff':''}"><span class="dot"></span>${s.staff?'':(i===0?'':i+'. ')}${esc(s.t)}</a>`).join('')}
+function renderStation(id){const sec=$('#s-'+id);sec.innerHTML=VIEWS[id]();
+ for(const eid of ORDER){const e=EX[eid];if(e&&e.st===id&&S.sc[eid]&&BODY[e.type])check(eid,true)}
+ if(id==='prison-break')diaryUI();if(id==='tribunal'){cardsUI();tDraw()}}
+function build(){renderTabs();$('#main').innerHTML=STATIONS.map(s=>`<section class="st" id="s-${s.id}" aria-label="${esc(s.t)}"></section>`).join('');STATIONS.forEach(s=>renderStation(s.id));document.body.classList.toggle('teacher',TEACHER);route();renderStatus();fitTop()}
+function route(){let h=location.hash.slice(1);if(!ST[h]||(ST[h].staff&&!TEACHER))h='booking';$$('section.st').forEach(s=>s.classList.toggle('on',s.id==='s-'+h));$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'));const a=$(`#tabs a[href="#${h}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0)}
+function fitTop(){document.documentElement.style.setProperty('--toph',$('#top').offsetHeight+'px')}
+addEventListener('hashchange',route);addEventListener('resize',fitTop);
+
+/* ---------- timer ---------- */
+const T={len:300,left:300,int:null};
+function tDraw(){const e=$('#tT');if(!e)return;const m=Math.floor(T.left/60),s=T.left%60;e.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#timer').classList.toggle('end',T.left===0)}
+function tGo(){if(T.int){clearInterval(T.int);T.int=null;return}if(T.left===0)T.left=T.len;T.int=setInterval(()=>{T.left=Math.max(0,T.left-1);tDraw();if(T.left===0){clearInterval(T.int);T.int=null;toast('Time is up! Judge, close the session.')}},1000)}
+
+/* ---------- audio ---------- */
+let TTS=null,DL=null;
+try{if(window.claude&&typeof claude.use==='function'){claude.use('tts').then(t=>{TTS=t}).catch(()=>{});claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}}catch(e){}
+function dial(on){const d=$('#dial');if(d)d.classList.toggle('live',on)}
+async function play(){if(S.plays>=2&&!TEACHER)return;S.plays++;save();$('#plays').textContent=`Plays used: ${S.plays} of 2`;if(S.plays>=2&&!TEACHER)$('#playBtn').disabled=true;dial(true);
+ const msg=$('#audioMsg');
+ if(TTS){try{await TTS.speak(RADIO.map(([w,t])=>({text:t,voice:w==='A'?'rounded':'glassy',language:'en'})))}catch(e){if(e&&e.code&&e.code!=='viewer_stopped')msg.textContent='The voice could not play here ('+e.code+'). Ask your teacher to read the bulletin aloud.'}dial(false);return}
+ if('speechSynthesis' in window){const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const pick=(re)=>vs.find(v=>re.test(v.lang+v.name))||vs[0];const vA=pick(/en-GB/),vR=pick(/en-US/);speechSynthesis.cancel();
+  RADIO.forEach(([w,t],i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=w==='A'?'en-GB':'en-US';const v=w==='A'?vA:vR;if(v)u.voice=v;u.rate=.92;u.pitch=w==='A'?1:.9;if(i===RADIO.length-1)u.onend=()=>dial(false);speechSynthesis.speak(u)});return}
+ dial(false);msg.textContent='Audio is not available in this browser. Ask your teacher to read the bulletin aloud.'}
+function stop(){try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}dial(false)}
+
+/* ---------- report / pdf ---------- */
+function exLines(ex){const out=[];const checked=!!S.sc[ex.id];const mk=ok=>checked?(ok?'  [OK]':'  [X]'):'';
+ if(ex.type==='gap'){const a=S.ans[ex.id]||[];ex._ans.forEach((k,i)=>out.push(`${i+1}. ${a[i]||'—'}${a[i]?mk(same(a[i],k)):''}`))}
+ else if(ex.type==='pairs'){const a=S.ans[ex.id]||{};ex.left.forEach((w,i)=>out.push(`${w} → ${a[i]!=null?ex.right[a[i]]:'—'}${a[i]!=null?mk(a[i]===i):''}`))}
+ else if(ex.type==='mcq'){const a=S.ans[ex.id]||[];ex.qs.forEach(([q,o,k],i)=>out.push(`${i+1}. ${a[i]!=null?o[a[i]]:'—'}${a[i]!=null?mk(a[i]===k):''}`))}
+ else if(ex.type==='sort'){const a=S.ans[ex.id]||[];ex.items.forEach(([t,k],i)=>out.push(`${i+1}. type ${a[i]??'—'}${a[i]!=null?mk(a[i]===k):''}`))}
+ else if(ex.type==='insp'){const a=S.ans[ex.id]||{v:[],c:[]};ex.items.forEach(([t,k],i)=>out.push(`${i+1}. ${a.v[i]||'—'}${a.v[i]==='wrong'?' – '+(a.c[i]||''):''}`))}
+ else if(ex.type==='court'){const a=S.ans[ex.id]||[];COURT.forEach((c,i)=>out.push(`${i+1}. ${a[i]!=null?COURT[a[i]]:'—'}${a[i]!=null?mk(a[i]===i):''}`))}
+ else if(ex.type==='comp'){const a=S.ans[ex.id]||[];ex.items.forEach(([d,w1,w2],i)=>out.push(`${L(i).toLowerCase()}. ${a[i]?a[i].join(' '):'—'}${a[i]?mk(a[i][0]===w1&&a[i][1]===w2):''}`))}
+ else if(ex.type==='par'){const a=S.ans[ex.id]||[];ex.items.forEach(([q,k],i)=>out.push(`${q}: ¶${a[i]||'—'}`))}
+ else if(ex.type==='rooms'){ROOMS.forEach(r=>[0,1].forEach(i=>{const v=S.rooms[r.n+'-'+i];out.push(`Door ${r.n} (${TYPEN[r.type]}): ${v||'—'}${v?(roomCheck(r,i).ok?'  [OK]':'  [X]'):''}`)}))}
+ return out}
+function report(){const s=S.student,x=stats();const R=[];const H=t=>R.push({h:1,t}),H2=t=>R.push({h:2,t}),P=t=>R.push({t});
+ H('Case File 5 – In the Big House');P(`Name: ${s.name||'—'}   Class: ${s.cls||'—'}   Nr: ${s.nr||'—'}   Inmate no.: ${s.id||'—'}`);P(`Exported: ${new Date().toLocaleString('en-GB')}`);P(`Tasks completed: ${x.done}/${x.tot}   Total score: ${x.s}/${x.m} (${x.score}%)`);
+ for(const st of STATIONS){if(st.staff)continue;const ids=ORDER.filter(id=>(EX[id]||TASKS[id]).st===st.id);if(!ids.length)continue;H(st.t);
+  for(const id of ids){const e=EX[id];if(e){const r=S.sc[id];H2(`${e.t} – ${r?r.s+'/'+r.m:'not checked'}${S.att[id]?' ('+S.att[id]+' tries)':''}`);if(e.type==='diary'){P(S.txt.diary||'—');P('Self-check: '+diaryCrit().map(c=>(c.ok?'[OK] ':'[X] ')+c.l).join(' · '))}else exLines(e).forEach(P)}
+   else if(id==='p-open'){H2('My interpretation');LIT_OPEN.forEach(([k,q])=>{P('Q: '+q);P('A: '+(S.txt[k]||'—'))})}
+   else if(id==='tri-notes'){const c=[...LAWS,...CASES].find(c=>c.id===S.tri.card);H2('Tribunal');P(`Option: ${S.tri.opt==='A'?'A – Strange laws on trial':'B – You be the judge'}   Card: ${c?c.t:'—'}   Role: ${S.tri.role||'—'}`);if(S.tri.agg)P('Aggravating: '+S.tri.agg);if(S.tri.mit)P('Mitigating: '+S.tri.mit);if(S.tri.ver)P('Our verdict/decision: '+S.tri.ver+(S.tri.pun?' – '+S.tri.pun:''));P('Notes: '+(S.txt.tri||'—'))}
+   else if(id==='self'){H2('Self-assessment');GOALS.forEach(([l,g],i)=>P(`${l}: ${g} → ${['Not yet','Almost','Yes!'][S.self[i]]||'—'}`))}}}
+ return R}
+const reportText=()=>report().map(r=>r.h===1?'\n== '+r.t+' ==':r.h===2?'\n- '+r.t:r.t).join('\n').trim();
+const CP={0x20AC:128,0x2026:133,0x2018:145,0x2019:146,0x201C:147,0x201D:148,0x2022:149,0x2013:150,0x2014:151,0x2122:153};
+function pdfStr(t){let o='';for(const ch of String(t).replace(/→/g,'->').replace(/[✓]/g,'OK')){const c=ch.codePointAt(0);let b=c<32?32:(c<127||(c>=160&&c<256))?c:CP[c]||63;const x=String.fromCharCode(b);o+=(x==='\\'||x==='('||x===')')?'\\'+x:x}return o}
+function makePDF(rows,who){const W=595.28,H=841.89,M=48,cv=document.createElement('canvas').getContext('2d');
+ const meas=(t,sz,b)=>{cv.font=(b?'bold ':'')+sz+'px Helvetica, Arial, sans-serif';return cv.measureText(t).width};
+ const wrap=(t,sz,b)=>{const out=[];for(const para of String(t).split('\n')){let line='';for(const w of para.split(/\s+/)){const tryL=line?line+' '+w:w;if(meas(tryL,sz,b)>W-2*M&&line){out.push(line);line=w}else line=tryL}out.push(line)}return out};
+ const pages=[];let ops=[],y=0;
+ const newPage=()=>{if(ops.length)pages.push(ops);ops=[`0.106 0.137 0.2 rg 0 ${H-40} ${W} 40 re f`,`1 1 1 rg BT /F2 10 Tf ${M} ${H-25} Td (${pdfStr('CASE FILE 5 – IN THE BIG HOUSE')}) Tj ET`,`1 1 1 rg BT /F1 10 Tf ${W-M-meas(who,10)} ${H-25} Td (${pdfStr(who)}) Tj ET`];y=H-72};
+ const need=h=>{if(y-h<56)newPage()};
+ const txt=(t,x,sz,b,col)=>ops.push(`${col||'0.106 0.137 0.2'} rg BT /${b?'F2':'F1'} ${sz} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${pdfStr(t)}) Tj ET`);
+ newPage();
+ for(const r of rows){if(r.h===1){need(34);y-=10;txt(r.t,M,15,true,'0.70 0.15 0.12');ops.push(`0.70 0.15 0.12 RG 0.8 w ${M} ${(y-5).toFixed(2)} m ${W-M} ${(y-5).toFixed(2)} l S`);y-=24}
+  else{const b=r.h===2,sz=b?11.5:10.5;for(const ln of wrap(r.t,sz,b)){need(16);txt(ln,M,sz,b);y-=b?16:14}if(b)y-=2}}
+ pages.push(ops);
+ const objs=[];const add=s=>{objs.push(s);return objs.length};
+ add('<< /Type /Catalog /Pages 2 0 R >>');add('');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ const kids=[];pages.forEach((p,i)=>{p.push(`0.45 0.45 0.45 rg BT /F1 9 Tf ${W-M-60} 30 Td (${pdfStr('page '+(i+1)+' / '+pages.length)}) Tj ET`);const st=p.join('\n');const c=add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${c} 0 R >>`))});
+ objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+ let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return new Blob([u],{type:'application/pdf'})}
+async function pdf(){const msg=$('#pdfMsg');msg.textContent='Preparing your case file …';let blob;
+ try{blob=makePDF(report(),(S.student.name||'')+'  '+(S.student.id||''))}catch(e){msg.textContent='The PDF could not be made here. Use "Copy my work as text".';return}
+ const fn=('Case File 5 '+(S.student.name||'pupil')+' '+(S.student.cls||'')).replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,' ')+'.pdf';
+ if(DL){try{await DL.save({filename:fn,data:blob});msg.textContent='Saved: '+fn}catch(e){msg.textContent=e&&e.code==='declined'?'Download cancelled.':'The download did not work here ('+(e&&e.code||'error')+'). Try "Copy my work as text".'}return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);msg.textContent='Downloaded: '+fn}catch(e){msg.textContent='The download did not work here. Try "Copy my work as text".'}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.ex;
+ if(a==='check'){check(id);if(id==='pb-diary')diaryUI()}
+ else if(a==='retry'){clearMarks(id)}
+ else if(a==='pl'){const i=+b.dataset.i;PSEL[id]=PSEL[id]===i?undefined:i;rerender(id);clearMarks(id)}
+ else if(a==='pr'){const r=+b.dataset.i;const m=S.ans[id]=S.ans[id]||{};const l=PSEL[id];for(const k in m)if(m[k]===r)delete m[k];if(l!=null)m[l]=r;PSEL[id]=undefined;save();rerender(id);clearMarks(id)}
+ else if(a==='sort'){const m=S.ans[id]=S.ans[id]||[];m[+b.dataset.i]=+b.dataset.v;save();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));b.closest('.row1').classList.remove('right','wrong')}
+ else if(a==='insp'){const m=S.ans[id]=S.ans[id]||{v:[],c:[]};const i=+b.dataset.i;m.v[i]=b.dataset.v;save();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const inp=b.closest('.row1').querySelector('.inp');inp.style.display=b.dataset.v==='wrong'?'':'none';b.closest('.row1').classList.remove('right','wrong');if(b.dataset.v==='wrong')inp.focus()}
+ else if(a==='flip')b.classList.toggle('flip');
+ else if(a==='deck'){const dk=$('#deck');dk.scrollBy({left:(+b.dataset.d)*(dk.clientWidth*.9),behavior:'smooth'})}
+ else if(a==='rap'){const o=!$('#rap').classList.contains('open');$('#rap').classList.toggle('open',o);$('#scrim').classList.toggle('on',o)}
+ else if(a==='door'){const n=+b.dataset.n;const r=ROOMS.find(x=>x.n===n);[0,1].forEach(i=>{const c=roomCheck(r,i);const f=$(`#fb-${n}-${i}`);f.textContent=c.msg||'Write a sentence first.';f.className='fb '+(c.ok?'ok':'no')});check('pb-rooms');if(roomOpen(r)){renderStation('prison-break');toast(n<4?`Door ${n} is open! On to door ${n+1}.`:'All doors open. Now write your escape diary!');const nx=$('#room-'+(n+1)+' input');if(nx)nx.focus()}else toast('The door stays shut. Read the feedback under your sentences.')}
+ else if(a==='opt'){S.tri.opt=b.dataset.v;S.tri.card=null;save();$$('[data-act=opt]').forEach(x=>x.setAttribute('aria-pressed',x===b));cardsUI()}
+ else if(a==='card'){S.tri.card=b.dataset.id;save();cardsUI();renderStatus()}
+ else if(a==='draw'){const list=S.tri.opt==='A'?LAWS:CASES;S.tri.card=list[Math.floor(Math.random()*list.length)].id;save();cardsUI();toast('Your card: '+[...LAWS,...CASES].find(c=>c.id===S.tri.card).t)}
+ else if(a==='tset'){T.len=T.left=(+b.dataset.m)*60;if(T.int){clearInterval(T.int);T.int=null}tDraw()}
+ else if(a==='tgo')tGo();else if(a==='treset'){if(T.int){clearInterval(T.int);T.int=null}T.left=T.len;tDraw()}
+ else if(a==='play')play();else if(a==='stop')stop();
+ else if(a==='self'){S.self[+b.dataset.i]=+b.dataset.v;save();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderStatus()}
+ else if(a==='pdf')pdf();
+ else if(a==='copy'){navigator.clipboard.writeText(reportText()).then(()=>toast('Copied! Paste it into a document.'),()=>toast('Copying was blocked in this browser.'))}
+ else if(a==='wipe'){if(b.dataset.armed){try{localStorage.removeItem(KEY)}catch(e){}location.hash='booking';location.reload()}else{b.dataset.armed='1';b.textContent='Click again to delete everything';b.classList.add('red');setTimeout(()=>{delete b.dataset.armed;b.textContent='Clear my work on this device';b.classList.remove('red')},4000)}}
+ else if(a==='staff'){$('#dlg').classList.add('on');$('#dlgMsg').textContent='';$('#dlgCode').value='';$('#dlgCode').focus()}
+ else if(a==='dlgclose')$('#dlg').classList.remove('on');
+ else if(a==='unlockq'){delete S.locked['q-exit'];delete S.sc['q-exit'];delete S.ans['q-exit'];save();renderStation('exit-quiz');renderStatus();toast('Exit quiz unlocked on this device.')}
+ else if(a==='resetplays'){S.plays=0;save();renderStation('radio-room');toast('Listening plays reset.')}
+ else if(a==='tout'){TEACHER=false;try{sessionStorage.removeItem('cf5t')}catch(e){}build();location.hash='booking'}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.classList.contains('gap')){const m=S.ans[t.dataset.ex]=S.ans[t.dataset.ex]||[];m[+t.dataset.i]=t.value;t.classList.remove('right','wrong');save()}
+ else if(t.dataset.txt){S.txt[t.dataset.txt]=t.value;save();if(t.dataset.txt==='diary')diaryUI();if(t.dataset.txt==='tri'||t.dataset.txt.startsWith('lit'))renderStatus()}
+ else if(t.dataset.room){S.rooms[t.dataset.room]=t.value;save();const f=$('#fb-'+t.dataset.room);if(f){f.textContent='';f.className='fb'}}
+ else if(t.dataset.tri&&t.tagName!=='SELECT'){S.tri[t.dataset.tri]=t.value;save()}
+ else if(t.classList.contains('inp')&&t.dataset.c!=null){const m=S.ans[t.dataset.ex]=S.ans[t.dataset.ex]||{v:[],c:[]};m.c[+t.dataset.c]=t.value;t.closest('.row1').classList.remove('right','wrong');save()}
+ else if(t.classList.contains('inp')&&t.dataset.ex){const m=S.ans[t.dataset.ex]=S.ans[t.dataset.ex]||[];m[+t.dataset.i]=t.value;t.closest('.row1').classList.remove('right','wrong');save()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.type==='radio'&&t.dataset.ex){const m=S.ans[t.dataset.ex]=S.ans[t.dataset.ex]||[];m[+t.dataset.q]=+t.value;t.closest('fieldset').querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));save()}
+ else if(t.tagName==='SELECT'&&t.dataset.ex==='c-court'){const m=S.ans['c-court']=S.ans['c-court']||[];m[+t.dataset.i]=t.value===''?null:+t.value;t.classList.remove('right','wrong');save()}
+ else if(t.tagName==='SELECT'&&t.dataset.ex==='c-comp'){const m=S.ans['c-comp']=S.ans['c-comp']||[];const i=+t.dataset.i;m[i]=m[i]||['',''];m[i][+t.dataset.p]=t.value;if(!m[i][0]&&!m[i][1])m[i]=null;t.closest('.row1').classList.remove('right','wrong');save()}
+ else if(t.tagName==='SELECT'&&t.dataset.tri){S.tri[t.dataset.tri]=t.value;save();renderStatus()}});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='bookF'){const name=$('#fName').value.trim(),cls=$('#fCls').value.trim(),nr=$('#fNr').value.trim();if(!name||!cls){toast('Fill in your name and class.');return}
+  const id='#'+(cls.replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,4)||'X')+'-'+(nr||'0').padStart(2,'0')+'-'+(fnv(name)%900+100);S.student={name,cls,nr,id};save();
+  $('#pName').textContent=name;$('#pCls').textContent='Class '+cls;$('#pNr').textContent=id;$('#bName').textContent=name;$('#bNr').textContent=id;toast('Booked in as '+id+'. Head to Cell Block A!')}
+ else if(e.target.id==='dlgF'){const v=$('#dlgCode').value.trim().toUpperCase();if(fnv(v).toString(16)===CODEHASH){TEACHER=true;try{sessionStorage.setItem('cf5t','1')}catch(x){}$('#dlg').classList.remove('on');build();location.hash='staff-room';route();toast('Teacher mode on.')}else $('#dlgMsg').textContent='That code is not correct.'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#dlg').classList.remove('on');$('#rap').classList.remove('open');$('#scrim').classList.remove('on')}
+ if(e.target.id==='deck'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth*.9,behavior:'smooth'})}});
+
+build();
+if(S.student.name){$('#bName').textContent=S.student.name;$('#bNr').textContent=S.student.id}
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
