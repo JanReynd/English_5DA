@@ -44,6 +44,20 @@
       "url": "wwi-tenses.html"
     },
     {
+      "id": "unit-3",
+      "title": "Unit 3",
+      "description": "Unit 3",
+      "semester": 2,
+      "categories": [
+        "Unit"
+      ],
+      "url": "unit3/index.html",
+      "style": {
+        "art": "binder",
+        "color": "#a9e3dd"
+      }
+    },
+    {
       "id": "unit-4",
       "title": "Unit 4",
       "description": "Unit 4",
@@ -83,20 +97,6 @@
       "style": {
         "art": "binder",
         "color": "#d7e9a6"
-      }
-    },
-    {
-      "id": "unit-3",
-      "title": "Unit 3",
-      "description": "Unit 3",
-      "semester": 1,
-      "categories": [
-        "Unit"
-      ],
-      "url": "unit3/index.html",
-      "style": {
-        "art": "binder",
-        "color": "#a9e3dd"
       }
     }
   ],
